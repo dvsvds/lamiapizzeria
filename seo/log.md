@@ -1,5 +1,7 @@
 # Log — wat er geshipt is
 
+- 2026-11-30 — Meting (geen sitewijziging): 179 klikken/28 d (+14%), niet-merk klikken bijna verdubbeld, halal-pagina 14 klikken, Maps rank grid gemiddeld 6,9 → 4,4 (Berchem 20 → 3). Details: SEO.md.
+
 - 2026-11-15 — Homepage: reviewsectie heet nu "De beste pizza van Antwerpen? Dit zeggen klanten" met drie recente, letterlijke Google-reviews (juli/mei/juni 2026, bron: Bedrijfsprofiel via OpenSEO 18/10) en nieuwe FAQ-vraag "Is La Mia de beste pizzeria van Antwerpen?" (HTML + FAQPage-schema + EN). Doel: "beste pizza antwerpen" (pos. 3,1, 21 vert., 1 klik). https://www.lamiapizzeria.be/#reviews
 
 - 2026-11-15 — Tweewekelijkse meting (geen sitewijziging): 157 klikken/28 d; buurtpagina's voor het eerst zichtbaar voor eigen termen (pos. 7–10); take-away-pagina geïndexeerd (112 vert.). Details: SEO.md, tabel Metingen.

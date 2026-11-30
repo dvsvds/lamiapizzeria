@@ -1,21 +1,22 @@
 query,intent,monthly volume,difficulty,target URL,status,current position,last checked
-pizza antwerpen,lokaal/bestellen,4400,onbekend,/,live,"3,2 (316 vert., 1 klik)",2026-11-14
-take away antwerpen,lokaal/afhalen,1300,onbekend,/take-away-antwerpen,live,"pagina geïndexeerd (112 vert., pos. 5,9) maar nog niet voor deze term",2026-11-14
+pizza antwerpen,lokaal/bestellen,4400,onbekend,/,live,"4,7 (347 vert., 2 klikken)",2026-11-29
+take away antwerpen,lokaal/afhalen,1300,onbekend,/take-away-antwerpen,live,"pagina 563 vert./1 klik (pos. 6,4); voor deze term zelf nog niet zichtbaar",2026-11-29
 take away,lokaal/afhalen,onbekend,onbekend,/take-away-antwerpen,live,"4,2 op de homepage (112 vert., 0 klikken)",2026-10-31
 takeaway,lokaal/afhalen,onbekend,onbekend,/take-away-antwerpen,live,"3,6 op de homepage (79 vert., 0 klikken)",2026-10-31
-pizzeria antwerpen,lokaal,1000,onbekend,/,live,"7,2 (144 vert., 2 klikken)",2026-10-31
-pizza berchem,lokaal/bezorgen,480,onbekend,/pizza-berchem,live,"9,2 (9 vert.; eerste keer zichtbaar voor eigen term)",2026-11-14
-pizza wilrijk,lokaal/bezorgen,480,onbekend,/pizza-wilrijk,live,"32 (okt 8–20); niet zichtbaar 4–31 okt",2026-10-31
-pizza edegem,lokaal/bezorgen,260,onbekend,/pizza-edegem,live,"8,6 (8 vert.)",2026-11-14
-pizza hoboken,lokaal/bezorgen,260,onbekend,/pizza-hoboken,live,"2,1 (109 vert., 4 klikken; homepage)",2026-10-31
-pizza antwerpen zuid,lokaal/bezorgen,210,onbekend,/pizza-antwerpen-zuid,live,"7,0 (4 vert.)",2026-11-14
-pizza bestellen antwerpen,bestellen,170,onbekend,/order.html,live,"8,1 (15 vert.)",2026-10-31
-pizzeria wilrijk,lokaal,110,onbekend,/pizza-wilrijk,live,"10,3 (4 vert., 1 klik)",2026-11-14
-pizza kiel,lokaal/bezorgen,90,onbekend,/pizza-kiel,live,"2,7 (15 vert., 1 klik)",2026-10-31
-halal pizza antwerpen,lokaal/halal,40,onbekend,/halal-pizza-antwerpen,live,"1 (1 vertoning)",2026-10-31
-beste pizza antwerpen,informatief/vergelijken,onbekend,onbekend,/,gap,"3,1 (21 vert., 1 klik; geen blok dat de vraag beantwoordt)",2026-11-14
-pizza near me,lokaal,onbekend,onbekend,/,live,"1,8 (79 vert., 0 klikken; Maps-type zoekopdracht)",2026-10-31
+pizzeria antwerpen,lokaal,1000,onbekend,/,live,"5,2 (296 vert., 1 klik)",2026-11-29
+pizza berchem,lokaal/bezorgen,480,onbekend,/pizza-berchem,live,"10,4 (103 vert., 0 klikken)",2026-11-29
+pizza wilrijk,lokaal/bezorgen,480,onbekend,/pizza-wilrijk,live,"11,8 (12 vert.)",2026-11-29
+pizza edegem,lokaal/bezorgen,260,onbekend,/pizza-edegem,live,"11,1 (93 vert.)",2026-11-29
+pizza hoboken,lokaal/bezorgen,260,onbekend,/pizza-hoboken,live,"2,8 (127 vert., 2 klikken; homepage)",2026-11-29
+pizza antwerpen zuid,lokaal/bezorgen,210,onbekend,/pizza-antwerpen-zuid,live,"8,2 (32 vert.)",2026-11-29
+pizza bestellen antwerpen,bestellen,170,onbekend,/order.html,live,"7,9 (43 vert., 2 klikken)",2026-11-29
+pizzeria wilrijk,lokaal,110,onbekend,/pizza-wilrijk,live,"9,7 (26 vert., 1 klik)",2026-11-29
+pizza kiel,lokaal/bezorgen,90,onbekend,/pizza-kiel,live,"3,5 (38 vert., 1 klik)",2026-11-29
+halal pizza antwerpen,lokaal/halal,40,onbekend,/halal-pizza-antwerpen,live,"3,9 (7 vert.); pagina 674 vert./14 klikken",2026-11-29
+beste pizza antwerpen,informatief/vergelijken,onbekend,onbekend,/,live,"2,2 (22 vert., 1 klik; reviewblok + FAQ sinds 15/11)",2026-11-29
+pizza near me,lokaal,onbekend,onbekend,/,live,"1,4 (261 vert., 1 klik; Maps-type zoekopdracht)",2026-11-29
 pizza abdijstraat,lokaal,onbekend,onbekend,/,live,"5,9 (75 vert., 1 klik)",2026-10-31
 restaurant abdijstraat,lokaal,onbekend,onbekend,/,live,"8,0 (44 vert., 1 klik)",2026-10-31
 la mia pizzeria,merk,onbekend,onbekend,/,live,"4,2 (82 vert., 22 klikken)",2026-10-31
-pizza abdijstraat,lokaal,onbekend,onbekend,/,live,"4,9 (56 vert., 5 klikken; nieuw)",2026-11-14
+pizza abdijstraat,lokaal,onbekend,onbekend,/,live,"2,3 (48 vert., 8 klikken)",2026-11-29
+pizza halal,lokaal/halal,onbekend,onbekend,/halal-pizza-antwerpen,live,"8,0 (41 vert.)",2026-11-29
