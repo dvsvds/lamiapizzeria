@@ -37,6 +37,9 @@ schijf/volume).
 | `GA_MEASUREMENT_ID` | Google Analytics 4 meet-ID (`G-…`); `uit` = geen Analytics | `G-KEFEYWN9YG` |
 | `GOOGLE_SITE_VERIFICATION` | Verificatiecode Google Search Console | *(leeg)* |
 | `GTM_CONTAINER_ID` | Google Tag Manager container-ID (`GTM-…`); `uit` = geen Tag Manager | standaard uit `analytics.js` |
+| `GOOGLE_*`, `GBP_*`, `ANTHROPIC_API_KEY` | Reviewbot: automatisch antwoorden op Google-reviews | uit |
+
+Zie **`REVIEWS.md`** voor het instellen van de reviewbot.
 
 Zie **`SEO.md`** voor het stap-voor-stap koppelen van Google Analytics, Search
 Console en het Google Bedrijfsprofiel.

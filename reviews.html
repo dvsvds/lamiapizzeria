@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reviews — La Mia Pizzeria</title>
+<meta name="robots" content="noindex,nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#f4f1ee;--panel:#fff;--panel-2:#faf7f4;--line:#e6ded7;--line-2:#d4c9c0;--ink:#1b1512;--muted:#60554f;--muted-2:#8b807a;--gold:#a9741a;--coral:#c0291f;--green:#2f7d45;--red:#c6342b;--blue:#2f79ab}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Manrope',"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
+  h1,h2{font-family:'Anton','Arial Narrow',Impact,sans-serif;font-weight:400;letter-spacing:.5px;text-transform:uppercase}
+  button{font-family:inherit;cursor:pointer}
+  header{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:.7rem;padding:.6rem 1rem;background:#fff;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  header h1{color:var(--coral);font-size:1.4rem;margin-right:auto}
+  .tbtn{border:1px solid var(--line-2);background:var(--panel);border-radius:10px;padding:.5rem .8rem;font-weight:800;font-size:.82rem;color:inherit;text-decoration:none}
+  .tbtn:hover{border-color:var(--gold);color:var(--gold)}
+  .tbtn.on{border-color:var(--green);color:var(--green)}
+  .tbtn.primary{background:var(--gold);border-color:var(--gold);color:#241708}
+  .tbtn[disabled]{opacity:.5;cursor:default}
+  .wrap{max-width:900px;margin:0 auto;padding:1rem 1rem 4rem}
+  .status{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem;margin-bottom:1rem;font-size:.85rem;line-height:1.6;color:var(--muted)}
+  .status b{color:var(--ink)}
+  .status .bad{color:var(--red);font-weight:700}
+  .tabs{display:flex;gap:.4rem;margin-bottom:.8rem;flex-wrap:wrap}
+  .tabs button{border:1px solid var(--line-2);background:var(--panel);border-radius:999px;padding:.35rem .8rem;font-weight:800;font-size:.8rem}
+  .tabs button.act{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;margin-bottom:.7rem}
+  .card .top{display:flex;gap:.6rem;align-items:baseline;flex-wrap:wrap;margin-bottom:.35rem}
+  .card .who{font-weight:800}
+  .card .stars{color:var(--gold);letter-spacing:1px}
+  .card .stars.low{color:var(--red)}
+  .card .when{color:var(--muted-2);font-size:.75rem}
+  .card .badge{margin-left:auto;font-size:.68rem;font-weight:800;border-radius:6px;padding:.1rem .45rem;background:var(--panel-2);border:1px solid var(--line-2)}
+  .badge.concept{background:#fff4dc;border-color:#e8c97a}
+  .badge.fout{background:#fde4e1;border-color:var(--red);color:var(--red)}
+  .badge.geplaatst,.badge.beantwoord{background:#e4f3e8;border-color:var(--green);color:var(--green)}
+  .card .txt{white-space:pre-wrap;font-size:.92rem;margin-bottom:.6rem}
+  .card .txt.none{color:var(--muted-2);font-style:italic}
+  .card textarea{width:100%;min-height:110px;border:1px solid var(--line-2);border-radius:10px;padding:.6rem;font:inherit;font-size:.9rem;background:var(--panel-2)}
+  .card .reply{white-space:pre-wrap;font-size:.88rem;background:var(--panel-2);border-left:3px solid var(--green);padding:.5rem .7rem;border-radius:6px}
+  .card .err{color:var(--red);font-size:.8rem;font-weight:700;margin:.3rem 0}
+  .card .acts{display:flex;gap:.4rem;margin-top:.5rem;flex-wrap:wrap}
+  .empty{color:var(--muted-2);text-align:center;padding:3rem 1rem;font-weight:600}
+  .login{position:fixed;inset:0;background:var(--bg);z-index:50;display:none;align-items:center;justify-content:center}
+  .login .box{background:#fff;border:1px solid var(--line-2);border-radius:18px;max-width:320px;width:100%;padding:1.6rem;text-align:center}
+  .login h2{color:var(--coral);margin-bottom:.8rem}
+  .login input{width:100%;border:1px solid var(--line-2);border-radius:12px;padding:.8rem;font-size:1.4rem;text-align:center;letter-spacing:.4em}
+  .login button{width:100%;margin-top:.8rem;background:var(--gold);border:0;border-radius:12px;padding:.8rem;font-weight:800}
+  .login .lerr{color:var(--red);font-size:.82rem;margin-top:.6rem;min-height:1rem}
+  .toast{position:fixed;bottom:1rem;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:.6rem 1rem;border-radius:10px;font-weight:700;opacity:0;transition:.2s;pointer-events:none}
+  .toast.show{opacity:1}
+</style>
+</head>
+<body>
+<header>
+  <h1>⭐ Google-reviews</h1>
+  <a class="tbtn" href="beheer.html">← Beheer</a>
+  <button class="tbtn" id="btnAuto">Automatisch plaatsen: …</button>
+  <button class="tbtn primary" id="btnSync">↻ Nu ophalen</button>
+</header>
+
+<div class="wrap">
+  <div class="status" id="status">Laden…</div>
+  <div class="tabs" id="tabs">
+    <button data-f="todo" class="act">Na te kijken</button>
+    <button data-f="done">Beantwoord</button>
+    <button data-f="skip">Overgeslagen</button>
+  </div>
+  <div id="list"></div>
+</div>
+
+<div class="login" id="login">
+  <div class="box">
+    <h2>Reviews</h2>
+    <input id="loginPin" type="password" inputmode="numeric" placeholder="PIN" autocomplete="off">
+    <button id="loginBtn">Inloggen</button>
+    <div class="lerr" id="loginErr"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  'use strict';
+  var $=function(s){return document.querySelector(s);};
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function toast(m){ var t=$('#toast'); t.textContent=m; t.classList.add('show'); clearTimeout(t._t); t._t=setTimeout(function(){t.classList.remove('show');},2200); }
+  function api(method,url,body){
+    return fetch(url,{method:method,headers:body?{'Content-Type':'application/json'}:undefined,body:body?JSON.stringify(body):undefined,credentials:'same-origin'})
+      .then(function(r){ return r.text().then(function(t){ var j={}; try{ j=t?JSON.parse(t):{}; }catch(e){} return {ok:r.ok,status:r.status,data:j}; }); })
+      .catch(function(){ return {ok:false,status:0,data:{error:'Geen verbinding met de server'}}; });
+  }
+  function when(iso){ if(!iso) return ''; var d=new Date(iso); return d.toLocaleDateString('nl-BE',{day:'numeric',month:'short',year:'numeric'}); }
+
+  var DATA={reviews:[],status:{}}, filter='todo';
+  var LABEL={nieuw:'nieuw',concept:'concept',fout:'fout',geplaatst:'geplaatst',beantwoord:'al beantwoord',overgeslagen:'overgeslagen'};
+
+  function load(){
+    return api('GET','/api/admin/reviews').then(function(r){
+      if(r.status===401){ $('#login').style.display='flex'; return; }
+      DATA=r.data; render();
+    });
+  }
+  function render(){
+    var s=DATA.status||{};
+    var lines=[];
+    lines.push('Google: '+(s.google?'<b>gekoppeld</b>':'<span class="bad">niet gekoppeld</span> (zie REVIEWS.md)'));
+    lines.push('Claude: '+(s.claude?'<b>klaar</b> ('+esc(s.model)+')':'<span class="bad">ANTHROPIC_API_KEY ontbreekt</span>'));
+    lines.push('Ophalen: elke '+esc(s.pollMinutes)+' min'+(s.lastRun?' · laatst '+new Date(s.lastRun).toLocaleTimeString('nl-BE',{hour:'2-digit',minute:'2-digit'}):''));
+    lines.push('Automatisch plaatsen: <b>'+(s.auto?'aan':'uit')+'</b> — enkel voor nieuwe reviews met '+esc(s.autoMinStars)+'+ sterren. Lagere scores wachten altijd op jou.');
+    if(s.lastError) lines.push('<span class="bad">Laatste fout: '+esc(s.lastError)+'</span>');
+    $('#status').innerHTML=lines.join('<br>');
+    var b=$('#btnAuto'); b.textContent='🤖 Automatisch plaatsen: '+(s.auto?'AAN':'UIT'); b.classList.toggle('on',!!s.auto);
+
+    var rows=(DATA.reviews||[]).filter(function(r){
+      if(filter==='todo') return r.status==='concept'||r.status==='fout'||r.status==='nieuw';
+      if(filter==='done') return r.status==='geplaatst'||r.status==='beantwoord';
+      return r.status==='overgeslagen';
+    });
+    if(!rows.length){ $('#list').innerHTML='<div class="empty">'+(filter==='todo'?'Niets na te kijken 🎉':'Nog niets hier.')+'</div>'; return; }
+    $('#list').innerHTML=rows.map(function(r){
+      var st='★★★★★'.slice(0,r.stars)+'☆☆☆☆☆'.slice(0,5-r.stars);
+      var open=(r.status==='concept'||r.status==='fout'||r.status==='nieuw');
+      var h='<div class="card" data-id="'+esc(r.review_id)+'">'+
+        '<div class="top"><span class="who">'+esc(r.author||'Anoniem')+'</span><span class="stars'+(r.stars<=3?' low':'')+'">'+st+'</span>'+
+        '<span class="when">'+when(r.created_at)+'</span><span class="badge '+esc(r.status)+'">'+esc(LABEL[r.status]||r.status)+(r.auto?' (auto)':'')+'</span></div>'+
+        '<div class="txt'+(r.comment?'':' none')+'">'+(r.comment?esc(r.comment):'Geen tekst, enkel sterren')+'</div>';
+      if(r.error && open) h+='<div class="err">'+esc(r.error)+'</div>';
+      if(open){
+        h+='<textarea placeholder="Antwoord…">'+esc(r.draft||'')+'</textarea>'+
+          '<div class="acts"><button class="tbtn primary" data-a="publish">✅ Plaatsen op Google</button>'+
+          '<button class="tbtn" data-a="draft">✨ Nieuw concept</button>'+
+          '<button class="tbtn" data-a="skip">Overslaan</button></div>';
+      } else if(r.google_reply){
+        h+='<div class="reply">'+esc(r.google_reply)+'</div>';
+      }
+      return h+'</div>';
+    }).join('');
+  }
+
+  $('#list').addEventListener('click',function(e){
+    var btn=e.target.closest('button[data-a]'); if(!btn) return;
+    var card=btn.closest('.card'), id=card.getAttribute('data-id'), a=btn.getAttribute('data-a');
+    var ta=card.querySelector('textarea');
+    if(a==='publish'){
+      if(!ta.value.trim()) return toast('Schrijf eerst een antwoord');
+      if(!confirm('Dit antwoord publiek op Google plaatsen?')) return;
+    }
+    btn.disabled=true;
+    api('POST','/api/admin/reviews/'+encodeURIComponent(id)+'/'+a, a==='publish'?{text:ta.value}:{}).then(function(r){
+      btn.disabled=false;
+      if(!r.ok) return toast(r.data.error||'Mislukt');
+      if(a==='draft'){ ta.value=r.data.draft; toast('Nieuw concept klaar'); return; }
+      toast(a==='publish'?'Geplaatst op Google':'Overgeslagen'); load();
+    });
+  });
+  $('#tabs').addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b) return;
+    filter=b.getAttribute('data-f');
+    document.querySelectorAll('#tabs button').forEach(function(x){x.classList.toggle('act',x===b);});
+    render();
+  });
+  $('#btnSync').onclick=function(){
+    var b=this; b.disabled=true; b.textContent='↻ Bezig…';
+    api('POST','/api/admin/reviews/sync').then(function(r){
+      b.disabled=false; b.textContent='↻ Nu ophalen';
+      toast(r.ok?(r.data.busy?'Is al bezig':'Klaar: '+r.data.drafts+' nieuwe concepten, '+r.data.posted+' geplaatst'):(r.data.error||'Mislukt'));
+      load();
+    });
+  };
+  $('#btnAuto').onclick=function(){
+    var on=!(DATA.status&&DATA.status.auto);
+    if(on && !confirm('Antwoorden op nieuwe reviews met '+DATA.status.autoMinStars+'+ sterren voortaan automatisch plaatsen, zonder nakijken?')) return;
+    api('POST','/api/admin/reviews/auto',{on:on}).then(load);
+  };
+  function doLogin(){
+    api('POST','/api/login',{pin:$('#loginPin').value}).then(function(r){
+      if(r.ok){ $('#login').style.display='none'; $('#loginPin').value=''; load(); }
+      else $('#loginErr').textContent=(r.data&&r.data.error)||'Verkeerde PIN';
+    });
+  }
+  $('#loginBtn').onclick=doLogin;
+  $('#loginPin').addEventListener('keydown',function(e){ if(e.key==='Enter') doLogin(); });
+  load();
+})();
+</script>
+</body>
+</html>

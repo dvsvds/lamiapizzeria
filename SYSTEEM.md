@@ -108,6 +108,12 @@ het beheerscherm).
 - **CSV-export** (`/api/admin/export`) — één regel per bestelling met alle
   bedragen en BTW, klaar voor Excel of je boekhouder.
 
+### Reviewbot ✅
+
+- **`reviews.html`** (knop **⭐ Reviews** in het beheer): Claude schrijft
+  antwoorden op nieuwe Google-reviews. Jij kijkt ze na en plaatst ze, of laat
+  4–5 sterren automatisch plaatsen. Instellen: zie **`REVIEWS.md`**.
+
 ### API
 
 - `GET /api/menu` — het menu (enkel beschikbare producten) — publiek
@@ -140,6 +146,8 @@ om de database de allereerste keer te vullen.
 ```
 server.js         Backend (Node, ingebouwde http + sqlite) — geen dependencies
 lib/catalogue.js  Canonieke kaart (enkel voor de eerste seed)
+lib/reviewbot.js  Reviewbot: Google-reviews ophalen en beantwoorden (zie REVIEWS.md)
+reviews.html      Reviews nakijken en beantwoorden
 beheer.html       Beheerscherm menu & prijzen
 order.html        Webshop (klant)          — wordt in fase 2 gekoppeld
 pos.html          Kassa (personeel)        — wordt in fase 3 gekoppeld
