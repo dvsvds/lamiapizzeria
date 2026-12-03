@@ -454,6 +454,42 @@ function baseUrl(req) {
   return proto + '://' + host;
 }
 // Mollie REST-API aanroepen via ingebouwde https (geen externe library nodig)
+/* ---- Minimumprijs van één webshopregel ----
+   Volgt de prijslogica van order.html (readOpts / pizzabouwer). Houd de
+   bedragen hier gelijk met PIZZA_SURCHARGE, EXTRA_BY_SIZE en DRINK_SIZES daar.
+   Geeft null voor een product dat niet (meer) op de kaart staat. */
+var WEB_SURCHARGE = 6;                       // levering: + € 6 per pizza/pasta
+var WEB_SIZES = ['Small', 'Medium', 'Large'];
+var WEB_EXTRA_BY_SIZE = [0.5, 1, 1.5];       // extra topping op een pizza
+var WEB_DRINK_EXTRA = { 'Fles 50cl': 0.5, 'Fles 1,5L': 1.5 };
+function webMinPrice(prod, name, opts, type) {
+  var cat, base;
+  var si = -1;
+  opts.forEach(function (o) { var i = WEB_SIZES.indexOf(o); if (i >= 0 && si < 0) si = i; });
+  var extras = opts.filter(function (o) { return o.charAt(0) === '+'; }).length;
+  if (!prod) {
+    // pizzabouwer: basisprijs per maat + minstens € 1 per topping
+    if (name !== 'Eigen pizza' || si < 0) return null;
+    cat = 'pizza'; base = [8, 9, 10][si] + (opts.length - 1) * 1;
+  } else {
+    if (!prod.available) return null;
+    cat = prod.cat;
+    var sizes = prod.sizes ? JSON.parse(prod.sizes) : null;
+    if (prod.type === 'promo' || prod.cat === 'promo') base = prod.price;
+    else if (prod.type === 'pizza' && sizes && sizes.length >= 3) {
+      if (si < 0) si = 1;
+      base = sizes[si] + extras * WEB_EXTRA_BY_SIZE[si];
+    } else if (prod.type === 'pizza' && sizes && sizes.length) base = sizes[0];
+    else if (prod.type === 'pasta') base = prod.price + extras * 1.5;
+    else if (prod.type === 'drink') {
+      base = prod.price;
+      opts.forEach(function (o) { if (WEB_DRINK_EXTRA[o]) base += WEB_DRINK_EXTRA[o]; });
+    } else base = sizes && sizes.length ? Math.min.apply(null, sizes) : prod.price;
+  }
+  if (type === 'leveren' && (cat === 'pizza' || cat === 'pasta')) base += WEB_SURCHARGE;
+  return Math.round(base * 100) / 100;
+}
+
 function mollie(method, apiPath, body) {
   return new Promise(function (resolve, reject) {
     var data = body ? JSON.stringify(body) : null;
@@ -964,12 +1000,13 @@ async function handleApi(req, res, urlPath) {
       var qty = Math.max(1, parseInt(it.qty, 10) || 1);
       var unit = Math.max(0, parseFloat(it.unit) || 0);
       var name = String(it.name || '').slice(0, 120);
-      var prod = db.prepare('SELECT cat, price, sizes FROM products WHERE name=?').get(name);
+      var prod = db.prepare('SELECT cat, type, price, sizes, available FROM products WHERE name=?').get(name);
       if ((prod && prod.cat === 'promo') || it.cat === 'promo') hasPromo = true;
-      // webshop: prijs valideren tegen de kaart (voorkomt gemanipuleerde lage prijzen)
-      if (source === 'web' && prod) {
-        var minPrice = prod.sizes ? Math.min.apply(null, JSON.parse(prod.sizes)) : prod.price;
-        if (unit < minPrice - 0.01) priceError = name;
+      // webshop: de server rekent zelf de minimumprijs uit (maat, extra's, formaat,
+      // leveringstoeslag). Een lagere of onbekende regel wordt geweigerd.
+      if (source === 'web') {
+        var minPrice = webMinPrice(prod, name, Array.isArray(it.opts) ? it.opts.map(String) : [], type);
+        if (minPrice === null || unit < minPrice - 0.01) priceError = name;
       }
       subtotal += unit * qty;
       return {
@@ -980,7 +1017,7 @@ async function handleApi(req, res, urlPath) {
         unit: Math.round(unit * 100) / 100, qty: qty
       };
     });
-    if (priceError) return sendJson(res, 400, { error: 'Ongeldige prijs voor ' + priceError });
+    if (priceError) return sendJson(res, 400, { error: 'De prijs van "' + priceError + '" klopt niet meer met de kaart. Herlaad de pagina en probeer opnieuw.' });
     // promo's gelden enkel bij afhalen; de webshop mag ze niet bij een levering plaatsen
     if (source === 'web' && type === 'leveren' && hasPromo) {
       return sendJson(res, 400, { error: 'Promo’s kunnen enkel afgehaald worden, niet geleverd.' });
@@ -1502,6 +1539,14 @@ async function handleApi(req, res, urlPath) {
    ========================================================================== */
 var server = http.createServer(function (req, res) {
   var urlPath = req.url || '/';
+  // standaard-beveiligingsheaders op elk antwoord (verandert niets aan het uitzicht)
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+  res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+  if (process.env.RAILWAY_ENVIRONMENT || process.env.NODE_ENV === 'production') {
+    res.setHeader('Strict-Transport-Security', 'max-age=31536000');
+  }
   if (urlPath.indexOf('/api/') === 0 || urlPath === '/api') {
     handleApi(req, res, urlPath).catch(function (e) {
       console.error(e);
