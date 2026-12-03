@@ -182,6 +182,7 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
 </script>
 <style>
   @font-face{font-family:'Anton';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/anton.woff2) format('woff2')}
+  @font-face{font-family:'Permanent Marker';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/permanent-marker.woff2) format('woff2')}
   @font-face{font-family:'Manrope';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/manrope.woff2) format('woff2')}
   /* ---- Licht thema = standaard (wit + rood) ---- */
   :root{
@@ -1079,6 +1080,132 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
   :root[data-theme="dark"] .story-text h2,:root[data-theme="dark"] .deal-card h3{color:var(--cream)}
   :root[data-theme="dark"] .deal-card .dc-price{color:var(--gold)}
   :root[data-theme="dark"] .story-text .kicker{color:var(--coral)}
+  /* ===================================================================
+     OPFRISBEURT 12/2026 — "minder AI, meer New York".
+     Geen kickers boven elke kop, geen gloeiende schaduwen, geen emoji's;
+     koppen links, harde contrasten tussen secties (wit / zwart / rood),
+     en de tijdlijn "Van deeg tot deur" met een krullende rode lijn.
+     =================================================================== */
+  :root{--ink-2:#f4f3f2;--line:#e4e0dd;--radius:10px;--sh-sm:none;--sh:0 4px 8px rgba(0,0,0,.10);--night:#121010}
+  :root[data-theme="dark"]{--ink-2:#1b1918;--night:#0b0a09}
+  /* ---- knoppen: plat en stevig, zoals een uithangbord ---- */
+  .btn{border-radius:6px;box-shadow:none;padding:.9rem 1.5rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;font-size:.92rem;transition:background-color .15s ease,color .15s ease,border-color .15s ease}
+  .btn-primary,.btn-yellow,.hero .btn-yellow{box-shadow:none}
+  .btn-primary:hover{background:var(--red-dark)}
+  .btn-yellow:hover{background:#ffd84a}
+  .btn-ghost{border-width:2px}
+  /* ---- header ---- */
+  header{box-shadow:none}
+  .nav-links a.promo{border:0;padding:0;border-radius:0}
+  .nav-links a.nav-cta{border-radius:6px}
+  .nav-links a.btn-primary.nav-cta{background:transparent;color:var(--cream);padding-inline:.4rem;border:0}
+  .nav-links a.btn-primary.nav-cta:hover{color:var(--red)}
+  /* ---- secties: koppen links, geen kicker ---- */
+  .section-head{text-align:left;max-width:none;margin:0 0 2.4rem}
+  .section-head h2{font-size:clamp(2.6rem,6.4vw,4.6rem);line-height:.95;letter-spacing:.01em;margin:0 0 .8rem;text-wrap:balance}
+  .section-head p{max-width:60ch;color:var(--muted);font-size:1.05rem;text-wrap:pretty}
+  .kicker{display:none}
+  section{padding:clamp(4rem,9vw,7rem) 0}
+  /* ---- hero: links uitgelijnd, geen embleem of stempels ---- */
+  .hero{text-align:left;padding:clamp(6rem,14vw,10rem) 0 clamp(4.5rem,9vw,7rem)}
+  .hero::before{background:linear-gradient(90deg,rgba(12,9,8,.86) 0%,rgba(12,9,8,.62) 45%,rgba(12,9,8,.15) 100%)}
+  .hero::after{display:none}
+  .hero h1{font-size:clamp(3.6rem,10vw,6rem);line-height:.9;letter-spacing:.005em;color:#fff;text-shadow:none;margin-bottom:1.1rem;max-width:12ch}
+  .hero .h1-sub{display:block;font-family:'Manrope',"Segoe UI",Helvetica,Arial,sans-serif;font-weight:700;font-size:clamp(1rem,2.2vw,1.25rem);
+    text-transform:none;letter-spacing:0;color:var(--yellow);margin-top:.9rem;line-height:1.3}
+  .hero .tagline{font-style:normal;font-weight:700;color:#fff;text-shadow:none;margin-bottom:.6rem}
+  .hero p.lead{margin:0 0 2rem;max-width:52ch;color:#e9e1da;text-shadow:none;font-size:1.08rem}
+  .hero-cta{justify-content:flex-start}
+  .hero .btn-ghost{color:#fff;border-color:rgba(255,255,255,.7)}
+  .hero .btn-ghost:hover{background:#fff;color:#121010;border-color:#fff}
+  .hero-rating{margin-top:2rem;color:#e9e1da;font-size:.95rem}
+  .hero-rating b{color:#fff}
+  .hero-rating .stars{color:var(--yellow);margin-right:.3rem}
+  /* ---- deals op rood, als een pizzadoos ---- */
+  .promos{background:var(--red)}
+  .promos .section-head h2,.promos .section-head p,.promos .menu-note,.promos .menu-note b{color:#fff}
+  .promos .tex-paper::after,.promos::after{display:none}
+  .deal-card{border-radius:var(--radius);box-shadow:none}
+  .deal-card:hover{transform:none;box-shadow:none}
+  .deal-card .dc-btn{border-radius:6px}
+  .deal-card .dc-badge{box-shadow:none;border-radius:4px;background:#121010}
+  .promos .slider-nav{justify-content:flex-start}
+  .promos .slider-nav button{background:transparent;border:2px solid rgba(255,255,255,.75);color:#fff}
+  .promos .slider-nav button:hover{background:#fff;color:var(--red)}
+  /* ---- menukaart ---- */
+  .m-acc{box-shadow:none;border-radius:var(--radius)}
+  .m-acc>summary.m-cat{font-family:'Anton','Arial Narrow',Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em;font-size:1.35rem;color:var(--cream)}
+  .m-acc>summary.m-cat:hover{color:var(--red)}
+  /* ---- verhaal: zwart blok ---- */
+  .story{background:var(--night);color:#ece4dd}
+  .story .story-text h2{color:#fff;font-size:clamp(2.6rem,6vw,4.4rem);line-height:.95}
+  .story .story-text p{color:#cfc5bd;max-width:58ch}
+  .story-img{border-radius:4px;box-shadow:none}
+  .si-tag{background:#121010;color:#fff;border-radius:4px;box-shadow:none;font-weight:700}
+  .story .stats{gap:2.4rem;border-top:1px solid rgba(255,255,255,.18);padding-top:1.4rem}
+  .story .stat b{color:var(--yellow)}
+  .story .stat span{color:#cfc5bd}
+  /* ---- reviews ---- */
+  .rev{box-shadow:none;border:0;border-top:3px solid var(--cream);border-radius:0;background:transparent;padding:1.4rem 0 0}
+  .rev p{font-size:1.08rem;color:var(--cream);font-style:normal}
+  .rev-grid{gap:2rem}
+  /* ---- bezorgen ---- */
+  .zones .wrap{text-align:left}
+  .zones .btn{margin:0}
+  .zone-list{margin:0 0 1.6rem;max-width:none}
+  .zone-list li{text-align:left;border-radius:var(--radius);box-shadow:none}
+  .zone-list li a{border-radius:var(--radius)}
+  .zone-note{text-align:left;max-width:64ch;margin-left:0}
+  /* ---- bezoek ---- */
+  .info-card{box-shadow:none}
+  .info-card h3{color:var(--cream)}
+  .visit .row .ic:empty{display:none}
+  .visit .tags span{border-radius:4px}
+  .faq-list{margin:0;max-width:820px}
+  /* ---- slotband ---- */
+  .cta-band{background:var(--red);text-align:left}
+  .cta-band::before,.cta-band::after{display:none}
+  .cta-band h2{font-size:clamp(2.6rem,6.4vw,4.6rem);line-height:.95;max-width:14ch}
+  .cta-band p{margin:0 0 1.8rem;color:#fff}
+  /* ---- zwevende bestelknop: enkel op gsm (desktop heeft de knop in de header) ---- */
+  .fab,:root[data-theme="dark"] .fab{border-radius:6px;box-shadow:0 4px 8px rgba(0,0,0,.18);background:var(--yellow);color:#1a1206;text-transform:uppercase;font-weight:800;letter-spacing:.04em}
+  .promos .menu-note{text-align:left}
+  @media(min-width:901px){.fab{display:none}}
+
+  /* ===================== Van deeg tot deur ===================== */
+  .dtd{background:var(--ink);overflow:hidden}
+  .dtd-track{position:relative}
+  .dtd-line{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:0}
+  .dtd-line path{fill:none;stroke:var(--red);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+  .dtd-step{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:clamp(3rem,10vw,9rem);align-items:center;margin-bottom:clamp(4rem,11vw,9rem)}
+  .dtd-step:last-of-type{margin-bottom:0}
+  .dtd-step:nth-of-type(odd) .polaroid{order:2}
+  .dtd-step:nth-of-type(odd) .dtd-txt{text-align:right;justify-self:end}
+  .dtd-txt{max-width:30rem}
+  .dtd-txt h3{font-size:clamp(3.2rem,8vw,5.6rem);line-height:.9;color:var(--cream);margin:.1rem 0 .9rem}
+  .dtd-h{display:inline-block}
+  .dtd-txt p{color:var(--muted);font-size:1.06rem;max-width:44ch;text-wrap:pretty}
+  .dtd-step:nth-of-type(odd) .dtd-txt p{margin-left:auto}
+  .dtd-txt .btn{margin-top:1.3rem}
+  .dtd-note{display:inline-block;font-family:'Permanent Marker','Comic Sans MS',cursive;color:var(--red);font-size:clamp(1.35rem,2.6vw,1.8rem);line-height:1;transform:rotate(-5deg);transform-origin:left bottom}
+  .dtd-step:nth-of-type(odd) .dtd-note{transform:rotate(4deg);transform-origin:right bottom}
+  .polaroid{margin:0;background:#fff;padding:12px 12px 46px;box-shadow:0 3px 8px rgba(0,0,0,.16);max-width:440px;width:100%;justify-self:center;transform:rotate(-2.5deg)}
+  .dtd-step:nth-of-type(odd) .polaroid{transform:rotate(2deg)}
+  .polaroid img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:#ddd}
+  :root[data-theme="dark"] .polaroid{background:#f2eeea}
+  @media(max-width:760px){
+    .dtd-track{padding-left:30px}
+    .dtd-step{grid-template-columns:1fr;gap:1.4rem}
+    .dtd-step:nth-of-type(odd) .polaroid{order:0}
+    .dtd-step:nth-of-type(odd) .dtd-txt{text-align:left;justify-self:start}
+    .dtd-step:nth-of-type(odd) .dtd-txt p{margin-left:0}
+    .dtd-step:nth-of-type(odd) .dtd-note{transform:rotate(-5deg);transform-origin:left bottom}
+    .polaroid{justify-self:start;max-width:340px;padding:9px 9px 34px}
+  }
+  @media(max-width:900px){
+    .hero h1{max-width:none}
+    .hero::before{background:linear-gradient(rgba(12,9,8,.55),rgba(12,9,8,.78))}
+  }
 </style>
 <meta name="twitter:image" content="https://www.lamiapizzeria.be/images/hero.jpg">
 <script src="analytics.js" defer></script>
@@ -1096,7 +1223,7 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
       <a href="#menu">Menu</a>
       <a href="#promos" class="promo">Promo's</a>
       <a href="#bezorgen">Bezorgen</a><a href="take-away-antwerpen">Take away</a><a href="#bezoek">Bezoek</a>
-      <a href="order.html" class="btn btn-yellow nav-cta">🛵 Bestellen</a><a href="tel:+3236442331" class="btn btn-primary nav-cta">📞 03 644 23 31</a>
+      <a href="order.html" class="btn btn-yellow nav-cta">Bestellen</a><a href="tel:+3236442331" class="btn btn-primary nav-cta">03 644 23 31</a>
     </nav>
     <button class="lang-toggle" id="langToggle" aria-label="Switch language / taal wisselen">EN</button>
     <button class="theme-toggle" id="themeToggle" aria-label="Wissel licht of donker thema">🌙</button>
@@ -1104,13 +1231,6 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
   </div>
 </header>
 
-<!-- DOMINO'S-STYLE ORDER BAR -->
-<div class="orderbar">
-  <div class="wrap">
-    <span class="ob-label">🍕 Bestel online</span>
-    <a href="order.html" class="btn btn-yellow">Start je bestelling →</a>
-  </div>
-</div>
 
 <!-- HERO -->
 <section class="hero" id="top">
@@ -1119,22 +1239,15 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
     <source data-src="images/hero.webm" type="video/webm">
     <source data-src="images/hero.mp4" type="video/mp4">
   </video>
-  <span class="stamp stamp-1" style="transform:rotate(-9deg)">Elke dag vers deeg</span>
-  <span class="stamp stamp-2" style="transform:rotate(7deg)">100% Halal</span>
-  <span class="stamp round stamp-3" style="transform:rotate(-6deg)">NY<br>Style</span>
   <div class="wrap">
-    <div class="hero-badge"><picture><source srcset="images/logo-badge-660.webp" type="image/webp"><img src="images/logo-badge-660.png" width="660" height="660" fetchpriority="high" decoding="async" alt="La Mia Pizzeria — Pizza, Pasta &amp; More"></picture></div>
-    <h1><span class="eyebrow">New York pizza · Antwerpen</span>La Mia Pizzeria</h1>
+    <h1>La Mia Pizzeria<span class="h1-sub">New York pizza · Antwerpen</span></h1>
     <p class="tagline">Pizza, Pasta &amp; More</p>
     <p class="lead">Echte New Yorkse pizza's met huisgemaakt deeg en dagverse toppings, midden in Antwerpen. Afhalen of laten bezorgen, elke dag van de week.</p>
     <div class="hero-cta">
-      <a href="order.html" class="btn btn-yellow">🛵 Bestel online</a>
-      <a href="#menu" class="btn btn-ghost">🍕 Bekijk het menu</a>
+      <a href="order.html" class="btn btn-yellow">Bestel online</a>
+      <a href="#menu" class="btn btn-ghost">Bekijk het menu</a>
     </div>
-    <div class="rating-badge">
-      <span class="stars">★★★★★</span>
-      <span><b>4,6</b> op basis van 280+ Google-reviews</span>
-    </div>
+    <p class="hero-rating"><span class="stars" aria-hidden="true">★★★★★</span> <span><b>4,6</b> op basis van 280+ Google-reviews</span></p>
   </div>
 </section>
 
@@ -1142,7 +1255,6 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
 <section class="promos tex-paper" id="promos">
   <div class="wrap">
     <div class="section-head">
-      <span class="kicker">Exclusieve deals</span>
       <h2>Onze afhaaldeals</h2>
       <p>Deze deals zijn enkel voor afhaal. Bestel online, telefonisch of aan de toog.</p>
     </div>
@@ -1251,13 +1363,12 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
 <section id="menu">
   <div class="wrap">
     <div class="section-head">
-      <span class="kicker">Ons aanbod</span>
       <h2>Het menu</h2>
       <p>Onze volledige kaart. Klik een categorie open om alle gerechten en prijzen te bekijken.</p>
     </div>
 
     <div class="byo">
-      <h3>🍕 Stel je eigen pizza samen</h3>
+      <h3>Stel je eigen pizza samen</h3>
       <div class="byo-sizes"><span>Small <b>€ 8</b></span><span>Medium <b>€ 9</b></span><span>Large <b>€ 10</b></span></div>
       <!-- Eén tarief voor elke topping, enkel afhankelijk van het formaat.
            Zelfde bedragen als in de kassa en de webshop. -->
@@ -1267,7 +1378,7 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
       <div class="byo-row"><b>Extra kazen</b> · ricotta, parmezaan, feta, mozzarella, geitenkaas, goudse kaas, gorgonzola, gele cheddar</div>
     </div>
 
-            <details class="m-acc"><summary class="m-cat">🍕 Klassieke pizza's</summary>
+            <details class="m-acc"><summary class="m-cat">Klassieke pizza's</summary>
 
     <div class="m-legend">Prijzen: Small · Medium · Large</div>
     <div class="m-cols">
@@ -1315,7 +1426,7 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
       <div class="m-row"><div><div class="m-name">Calzone</div><div class="m-desc">Stromboli met ricotta, uit de steenoven</div></div><div class="m-price">9</div></div>
     </div>
         </details>
-        <details class="m-acc"><summary class="m-cat">🍝 Pasta</summary>
+        <details class="m-acc"><summary class="m-cat">Pasta</summary>
 
     <div class="m-cols">
       <div class="m-row"><div><div class="m-name">Scampi Roomsaus</div><div class="m-desc">Champignons, tagliatelle</div></div><div class="m-price">€ 14</div></div>
@@ -1333,7 +1444,7 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
       <div class="m-row"><div><div class="m-name">Ravioli Ricotta &amp; Spinazie</div><div class="m-desc">Ricotta, spinazie, roomsaus</div></div><div class="m-price">€ 14</div></div>
     </div>
         </details>
-        <details class="m-acc"><summary class="m-cat">🍔 Hamburger met friet</summary>
+        <details class="m-acc"><summary class="m-cat">Hamburger met friet</summary>
 
     <div class="m-legend">Met salade, komkommer, tomaat &amp; saus · met kaas +€ 0,50</div>
     <div class="m-cols">
@@ -1345,7 +1456,7 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
       <div class="m-row"><div class="m-name">Mexicano</div><div class="m-price">€ 4,50</div></div>
     </div>
         </details>
-        <details class="m-acc"><summary class="m-cat">🥙 Broodjes met friet</summary>
+        <details class="m-acc"><summary class="m-cat">Broodjes met friet</summary>
 
     <div class="m-legend">Met salade, komkommer, tomaat &amp; saus</div>
     <div class="m-cols">
@@ -1359,7 +1470,7 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
       <div class="m-row"><div class="m-name">Falafel</div><div class="m-price">€ 7</div></div>
     </div>
         </details>
-        <details class="m-acc"><summary class="m-cat">🍟 Kapsalon</summary>
+        <details class="m-acc"><summary class="m-cat">Kapsalon</summary>
 
     <div class="m-legend">Friet, kaas, salade, olijven, maïs, komkommer, tomaat, ui &amp; saus</div>
     <div class="m-cols">
@@ -1372,7 +1483,7 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
       <div class="m-row"><div class="m-name">Visfilet</div><div class="m-price">€ 9</div></div>
     </div>
         </details>
-        <details class="m-acc"><summary class="m-cat">🧄 New lookbrood</summary>
+        <details class="m-acc"><summary class="m-cat">New lookbrood</summary>
 
     <div class="m-cols">
       <div class="m-row"><div class="m-name">Lookbrood kaas</div><div class="m-price">€ 5</div></div>
@@ -1383,7 +1494,7 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
       <div class="m-row"><div class="m-name">Lookbrood cream spinazie &amp; kaas</div><div class="m-price">€ 7</div></div>
     </div>
         </details>
-        <details class="m-acc"><summary class="m-cat">🍗 Snacks</summary>
+        <details class="m-acc"><summary class="m-cat">Snacks</summary>
 
     <div class="m-cols">
       <div class="m-row"><div class="m-name">Kiptenders (3 st.)</div><div class="m-price">€ 3</div></div>
@@ -1403,7 +1514,7 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
       <div class="m-row"><div class="m-name">Mexicano</div><div class="m-price">€ 3</div></div>
     </div>
         </details>
-        <details class="m-acc"><summary class="m-cat">🍟 Frieten &amp; sauzen</summary>
+        <details class="m-acc"><summary class="m-cat">Frieten &amp; sauzen</summary>
 
     <div class="m-cols">
       <div class="m-row"><div class="m-name">Frieten klein</div><div class="m-price">€ 3</div></div>
@@ -1412,7 +1523,7 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
       <div class="m-row"><div><div class="m-name">Extra saus</div><div class="m-desc">Alle sauzen apart verkrijgbaar</div></div><div class="m-price">€ 0,50</div></div>
     </div>
         </details>
-        <details class="m-acc"><summary class="m-cat">🍰 Nagerechten</summary>
+        <details class="m-acc"><summary class="m-cat">Nagerechten</summary>
 
     <div class="m-cols">
       <div class="m-row"><div class="m-name">Brownie</div><div class="m-price">€ 5</div></div>
@@ -1424,7 +1535,7 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
       <div class="m-row"><div class="m-name">Speciaal nagerecht</div><div class="m-price">€ 5</div></div>
     </div>
         </details>
-        <details class="m-acc"><summary class="m-cat">🍦 IJs</summary>
+        <details class="m-acc"><summary class="m-cat">IJs</summary>
 
     <div class="m-cols">
       <div class="m-row"><div><div class="m-name">Ben &amp; Jerry's <span class="pop">Nieuw</span></div><div class="m-desc">Amerikaans roomijs</div></div><div class="m-price">€ 7</div></div>
@@ -1433,7 +1544,7 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
       <div class="m-row"><div><div class="m-name">Waterijs / kinderijs</div><div class="m-desc">Nogger, Calippo &amp; meer</div></div><div class="m-price">€ 2</div></div>
     </div>
         </details>
-        <details class="m-acc"><summary class="m-cat">🥤 Drankjes</summary>
+        <details class="m-acc"><summary class="m-cat">Drankjes</summary>
 
     <div class="m-cols">
       <div class="m-row"><div><div class="m-name">Frisdrank blik</div><div class="m-desc">Cola, Cola Zero, Fanta, Sprite, Ice Tea</div></div><div class="m-price">€ 2,50</div></div>
@@ -1446,7 +1557,7 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
       <div class="m-row"><div><div class="m-name">Grote fles 1,5L</div><div class="m-desc">Cola, Fanta …</div></div><div class="m-price">€ 4</div></div>
     </div>
         </details>
-    <p class="halal-note">🥩 <b>Al ons vlees is 100% halal.</b> Onze pepperoni, salami, ham en spek zijn halal varianten. <a href="halal-pizza-antwerpen" style="text-decoration:underline">Meer over halal pizza</a></p>
+    <p class="halal-note"><b>Al ons vlees is 100% halal.</b> Onze pepperoni, salami, ham en spek zijn halal varianten. <a href="halal-pizza-antwerpen" style="text-decoration:underline">Meer over halal pizza</a></p>
     <p class="menu-note">Pizza's ook glutenvrij of veganistisch op aanvraag. Voedselallergie? Meld het ons even. Alle prijzen in euro; het menu kan wijzigen.</p>
   </div>
 </section>
@@ -1455,7 +1566,6 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
 <section class="story" id="over">
   <div class="wrap story-grid">
     <div class="story-text">
-      <span class="kicker">Ons verhaal</span>
       <h2>New York komt naar Antwerpen</h2>
       <p>La Mia Pizzeria is een pizzeria in New York-stijl in Antwerpen. Ons deeg is huisgemaakt, de ingrediënten die we gebruiken zijn dagvers en onze passie voor pizza delen we maar al te graag.</p>
       <p>Of je nu afhaalt of neerstrijkt in onze gezellige zaak aan de Abdijstraat 226a: we serveren je graag de lekkerste pizza die je ooit gegeten hebt. Elke dag van de week.</p>
@@ -1465,45 +1575,61 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
       </div>
     </div>
     <div class="story-img" style="background-image:url('images/interior.webp')" role="img" aria-label="Het interieur van La Mia Pizzeria">
-      <span class="si-tag">📍 Abdijstraat 226a, Antwerpen</span>
+      <span class="si-tag">Abdijstraat 226a, Antwerpen</span>
     </div>
   </div>
 </section>
 
-<section class="story flip">
-  <div class="wrap story-grid">
-    <div class="story-text">
-      <span class="kicker">Uit de oven</span>
-      <h2>Elke dag vers deeg</h2>
-      <p>We maken ons deeg elke ochtend zelf en laten het rustig rijzen. Daarna gaat het de hete oven in, tot de bodem krokant is en de mozzarella net begint te blakeren. Dat is wat een echte New Yorkse pizza zo goed maakt.</p>
-      <p>Onze toppings snijden we dagelijks vers. Van klassieke Margherita tot Pollo met basilicumpesto: alles wordt pas belegd als je bestelt.</p>
-      <a href="#menu" class="btn btn-primary">Bekijk de hele kaart →</a>
-    </div>
-    <div class="story-img" style="background-image:url('images/oven.webp')" role="img" aria-label="Pizza in de houtoven">
-      <span class="si-tag">🔥 Vers gebakken, elke dag</span>
-    </div>
-  </div>
-</section>
-
-<!-- GALLERY -->
-<section class="gallery">
+<!-- VAN DEEG TOT DEUR: tijdlijn met krullende lijn (getekend door het script onderaan) -->
+<section class="dtd" id="van-deeg-tot-deur">
   <div class="wrap">
     <div class="section-head">
-      <span class="kicker">Uit onze oven</span>
-      <h2>Vers &amp; ambachtelijk</h2>
+      <h2>Van deeg tot deur</h2>
+      <p>Zo komt jouw pizza tot bij jou. Elke dag opnieuw, in deze volgorde.</p>
     </div>
-    <div class="shots-track" id="shotsTrack">
-      <div class="shot" style="background-image:url('images/pizza-whole.webp')" role="img" aria-label="Hele New York style pizza van bovenaf"></div>
-      <div class="shot" style="background-image:url('images/slice-card.webp')" role="img" aria-label="New York pizza met kaassliert"></div>
-      <div class="shot" style="background-image:url('images/flatlay.webp')" role="img" aria-label="Pizzafeest van bovenaf"></div>
-      <div class="shot" style="background-image:url('images/pasta.webp')" role="img" aria-label="Romige pasta met scampi en champignons"></div>
-      <div class="shot" style="background-image:url('images/snacks.webp')" role="img" aria-label="Krokante snacks met dip"></div>
-      <div class="shot" style="background-image:url('images/oven.webp')" role="img" aria-label="Pizza in de houtoven"></div>
-      <div class="shot" style="background-image:url('images/dessert.webp')" role="img" aria-label="Huisgemaakte tiramisù"></div>
-    </div>
-    <div class="slider-nav">
-      <button type="button" id="shotsPrev" aria-label="Vorige foto's">‹</button>
-      <button type="button" id="shotsNext" aria-label="Volgende foto's">›</button>
+    <div class="dtd-track" id="dtdTrack">
+      <svg class="dtd-line" id="dtdSvg" aria-hidden="true" focusable="false"><path id="dtdPath" d=""/></svg>
+      <article class="dtd-step">
+        <figure class="polaroid"><img src="images/hero.webp" alt="Pizza's op de toog bij La Mia Pizzeria" width="1200" height="800" loading="lazy" decoding="async"></figure>
+        <div class="dtd-txt">
+          <span class="dtd-note">elke ochtend</span>
+          <h3><span class="dtd-h">Deeg</span></h3>
+          <p>We maken ons deeg elke ochtend zelf. Daarna krijgt het de tijd om rustig te rijzen.</p>
+        </div>
+      </article>
+      <article class="dtd-step">
+        <figure class="polaroid"><img src="images/pizza-whole.webp" alt="Hele New York style pizza van bovenaf" width="1200" height="800" loading="lazy" decoding="async"></figure>
+        <div class="dtd-txt">
+          <span class="dtd-note">100% halal</span>
+          <h3><span class="dtd-h">Beleg</span></h3>
+          <p>De toppings snijden we dagelijks vers, en al het vlees is halal. Je pizza wordt pas belegd als jij bestelt.</p>
+        </div>
+      </article>
+      <article class="dtd-step">
+        <figure class="polaroid"><img src="images/oven.webp" alt="Pizza in de hete oven" width="1200" height="800" loading="lazy" decoding="async"></figure>
+        <div class="dtd-txt">
+          <span class="dtd-note">krokant!</span>
+          <h3><span class="dtd-h">Oven</span></h3>
+          <p>De hete oven in, tot de bodem krokant is en de mozzarella net begint te blakeren.</p>
+        </div>
+      </article>
+      <article class="dtd-step">
+        <figure class="polaroid"><img src="images/slice-card.webp" alt="New York pizza met kaassliert" width="1200" height="800" loading="lazy" decoding="async"></figure>
+        <div class="dtd-txt">
+          <span class="dtd-note">NY style</span>
+          <h3><span class="dtd-h">Slice</span></h3>
+          <p>Een echte New Yorkse pizza: groot, met een krokante rand. In small, medium of large, vanaf € 8.</p>
+        </div>
+      </article>
+      <article class="dtd-step">
+        <figure class="polaroid"><img src="images/promo-card.webp" alt="Pizzadozen klaar om mee te nemen" width="1200" height="800" loading="lazy" decoding="async"></figure>
+        <div class="dtd-txt">
+          <span class="dtd-note">open tot laat</span>
+          <h3><span class="dtd-h">Aan je deur</span></h3>
+          <p>Afhalen aan de Abdijstraat 226a, of warm aan je deur tot 8 km rond de zaak.</p>
+          <a href="order.html" class="btn btn-primary">Bestel online</a>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -1512,19 +1638,15 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
 <section id="reviews">
   <div class="wrap">
     <div class="section-head">
-      <span class="kicker">Wat klanten zeggen</span>
       <h2>De beste pizza van Antwerpen? Dit zeggen klanten</h2>
       <p>4,6 op 5 op Google, uit meer dan 280 beoordelingen. Drie recente, letterlijk overgenomen.</p>
     </div>
-    <div class="rev-scores">
-      <div class="score-card"><div class="big">4,6</div><div class="stars">★★★★★</div><div class="src">Google · 280+ reviews</div></div>
-    </div>
     <div class="rev-grid">
-      <div class="rev"><div class="stars">★★★★★</div><p>"De penne pizza en de godfather pizza's zijn chef kiss!! 🤩💯"</p><div class="who">Khadija M. <span>Google-review · juli 2026</span></div></div>
+      <div class="rev"><div class="stars">★★★★★</div><p>"De penne pizza en de godfather pizza's zijn chef kiss!!  "</p><div class="who">Khadija M. <span>Google-review · juli 2026</span></div></div>
       <div class="rev"><div class="stars">★★★★★</div><p>"Heel vriendelijke bediening! Zeer belangrijk. En lekker eten, smaakvol en grote porties!"</p><div class="who">Nella <span>Local Guide · Google · mei 2026</span></div></div>
       <div class="rev"><div class="stars">★★★★★</div><p>"Versgemaakte lekkere pizza, super vriendelijke man!"</p><div class="who">Benedicte B. <span>Google-review · juni 2026</span></div></div>
     </div>
-    <p style="text-align:center;margin-top:2rem"><a href="https://www.google.com/maps/place/LA+MIA+PIZZERIA/@51.1861375,4.3874416,17z" target="_blank" rel="noopener" class="btn btn-ghost">Lees alle reviews op Google →</a></p>
+    <p style="margin-top:2rem"><a href="https://www.google.com/maps/place/LA+MIA+PIZZERIA/@51.1861375,4.3874416,17z" target="_blank" rel="noopener" class="btn btn-ghost">Lees alle reviews op Google →</a></p>
   </div>
 </section>
 
@@ -1533,7 +1655,6 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
 <section class="zones" id="bezorgen">
   <div class="wrap">
     <div class="section-head">
-      <span class="kicker">Bezorgen &amp; afhalen</span>
       <h2>Pizza bezorgen in Antwerpen</h2>
       <p>Vanuit de Abdijstraat in Antwerpen-Zuid bezorgen we warm aan huis in de buurten rondom. Bestel online voor levering en krijg 10% korting op je hele bestelling.</p>
     </div>
@@ -1546,26 +1667,25 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
       <li><a href="pizza-berchem"><strong>Berchem</strong><span>Pizza bezorgen in Berchem</span></a></li>
     </ul>
     <p class="zone-note">We leveren tot 8 km rond de zaak, minimum € 20 na korting. Liever afhalen? Je bestelling staat klaar aan de Abdijstraat 226a, open tot 02:00 (zondag tot 01:30). <a href="take-away-antwerpen">Alles over afhalen →</a></p>
-    <a href="order.html" class="btn btn-yellow">🛵 Bestel voor levering →</a>
+    <a href="order.html" class="btn btn-yellow">Bestel voor levering →</a>
   </div>
 </section>
 
 <section class="visit" id="bezoek">
   <div class="wrap">
     <div class="section-head">
-      <span class="kicker">Kom langs</span>
       <h2>Bezoek &amp; openingsuren</h2>
       <p>Je vindt ons in de Abdijstraat in Antwerpen-Zuid (2020).</p>
     </div>
     <div class="visit-grid">
       <div class="info-card">
         <h3>Contact &amp; ligging</h3>
-        <div class="row"><span class="ic">📍</span><div><strong style="color:var(--cream)">Abdijstraat 226a</strong><br>2020 Antwerpen</div></div>
-        <div class="row"><span class="ic">📞</span><div><a href="tel:+3236442331">+32 3 644 23 31</a></div></div>
-        <div class="row"><span class="ic">✉️</span><div><a href="mailto:info.lamiapizzeria@mail.com">info.lamiapizzeria@mail.com</a></div></div>
-        <div class="row"><span class="ic">🌐</span><div><a href="https://www.lamiapizzeria.be">lamiapizzeria.be</a></div></div>
-        <div class="row"><span class="ic">🧭</span><div><a href="https://www.google.com/maps/search/?api=1&query=La+Mia+Pizzeria+Abdijstraat+226a+2020+Antwerpen">Route via Google Maps →</a></div></div>
-        <div class="tags"><span>🥡 Afhalen</span><span>🛵 Bezorgen</span><span>🪑 Terras</span><span>🌱 Veggie opties</span><span>📶 Wifi</span></div>
+        <div class="row"><span class="ic"></span><div><strong style="color:var(--cream)">Abdijstraat 226a</strong><br>2020 Antwerpen</div></div>
+        <div class="row"><span class="ic"></span><div><a href="tel:+3236442331">+32 3 644 23 31</a></div></div>
+        <div class="row"><span class="ic"></span><div><a href="mailto:info.lamiapizzeria@mail.com">info.lamiapizzeria@mail.com</a></div></div>
+        <div class="row"><span class="ic"></span><div><a href="https://www.lamiapizzeria.be">lamiapizzeria.be</a></div></div>
+        <div class="row"><span class="ic"></span><div><a href="https://www.google.com/maps/search/?api=1&query=La+Mia+Pizzeria+Abdijstraat+226a+2020+Antwerpen">Route via Google Maps →</a></div></div>
+        <div class="tags"><span>Afhalen</span><span>Bezorgen</span><span>Terras</span><span>Veggie opties</span><span>Wifi</span></div>
       </div>
       <div class="info-card">
         <h3>Openingsuren</h3>
@@ -1590,7 +1710,6 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
 <section class="faq-home" id="faq">
   <div class="wrap">
     <div class="section-head">
-      <span class="kicker">Veelgestelde vragen</span>
       <h2>Goed om te weten</h2>
     </div>
     <div class="faq-list">
@@ -1609,9 +1728,9 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
 <!-- CTA naar bestelpagina -->
 <section class="cta-band">
   <div class="wrap">
-    <h2>Trek in een echte New York pizza? 🍕</h2>
+    <h2>Trek in een echte New York pizza?</h2>
     <p>Kies uit onze kaart en reken snel af op onze bestelpagina.</p>
-    <a href="order.html" class="btn btn-yellow">🛵 Bestel online →</a>
+    <a href="order.html" class="btn btn-yellow">Bestel online →</a>
   </div>
 </section>
 <footer class="tex-brick">
@@ -1629,7 +1748,7 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
     <!-- De link naar de kassa stond hier publiek in de voettekst. Personeel opent
          de kassa via een bladwijzer op het toestel zelf; klanten hoeven hem niet
          te zien. -->
-    <p class="fine">© <span id="yr"></span> La Mia Pizzeria · New York style pizza in Antwerpen · Website door <a href="https://web-makers.be/" target="_blank" rel="noopener">WebMakers</a></p>
+    <p class="fine"><span id="yr"></span> La Mia Pizzeria · New York style pizza in Antwerpen · Website door <a href="https://web-makers.be/" target="_blank" rel="noopener">WebMakers</a></p>
   </div>
 </footer>
 
@@ -1637,7 +1756,7 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
 <div class="promo-pop" id="promoPop" role="dialog" aria-label="Promotie">
   <div class="pp-card" id="ppCard">
     <button class="pp-close" id="ppClose" aria-label="Sluiten">✕</button>
-    <div class="pp-head"><span class="pp-ic" id="ppIc">🔥</span><div class="pp-title" id="ppTitle"></div></div>
+    <div class="pp-head"><span class="pp-ic" id="ppIc"></span><div class="pp-title" id="ppTitle"></div></div>
     <div class="pp-text" id="ppText"></div>
     <div class="pp-list" id="ppList" style="display:none"></div>
     <div class="pp-dots" id="ppDots"></div>
@@ -1706,7 +1825,7 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
   setTimeout(openPop, 4000);
 })();
 </script>
-<a href="order.html" class="fab" aria-label="Bestel online">🛵 Bestel online</a>
+<a href="order.html" class="fab" aria-label="Bestel online">Bestel online</a>
 
 <script>
   document.getElementById('yr').textContent = new Date().getFullYear();
@@ -1992,6 +2111,17 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
     }
     var s=d.join(''); return /^[A-ZÀ-Ý]/.test(t)?s.charAt(0).toUpperCase()+s.slice(1):s;
   }
+  /* sleutels ook zonder emoji (de emoji's zijn uit de opmaak gehaald) */
+  (function(){ var E=/(?:\p{Extended_Pictographic}\uFE0F?(?:\u200D\p{Extended_Pictographic}\uFE0F?)*)\s*/gu;
+    Object.keys(DICT).forEach(function(k){ var nk=k.replace(E,'').trim(); if(nk&&nk!==k&&DICT[nk]===undefined) DICT[nk]=String(DICT[k]).replace(E,'').trim(); }); })();
+  // === Tijdlijn "Van deeg tot deur" (4/12/2026) ===
+  [["van deeg tot deur","From dough to door"],["zo komt jouw pizza tot bij jou. elke dag opnieuw, in deze volgorde.","This is how your pizza gets to you. Every day, in this order."],
+   ["elke ochtend","every morning"],["deeg","Dough"],["we maken ons deeg elke ochtend zelf. daarna krijgt het de tijd om rustig te rijzen.","We make our own dough every morning. Then it gets time to rise slowly."],
+   ["beleg","Toppings"],["de toppings snijden we dagelijks vers, en al het vlees is halal. je pizza wordt pas belegd als jij bestelt.","We cut the toppings fresh every day, and all the meat is halal. Your pizza is only topped once you order."],
+   ["krokant!","crispy!"],["oven","Oven"],["de hete oven in, tot de bodem krokant is en de mozzarella net begint te blakeren.","Into the hot oven, until the base is crisp and the mozzarella just starts to blister."],
+   ["slice","Slice"],["een echte new yorkse pizza: groot, met een krokante rand. in small, medium of large, vanaf € 8.","A real New York pizza: big, with a crispy crust. In small, medium or large, from € 8."],
+   ["open tot laat","open late"],["aan je deur","At your door"],["afhalen aan de abdijstraat 226a, of warm aan je deur tot 8 km rond de zaak.","Pick up at Abdijstraat 226a, or hot at your door up to 8 km from the shop."]
+  ].forEach(function(p){ if(DICT[p[0]]===undefined) DICT[p[0]]=p[1]; });
   var PLACE = {
     "Naam":"Name","Telefoonnummer":"Phone number","Leveradres (straat, nr, postcode)":"Delivery address (street, no, postcode)",
     "Gewenst uur (bv. 19:30)":"Preferred time (e.g. 7:30pm)","Opmerkingen (maten, extra's, allergieën...)":"Notes (sizes, extras, allergies...)"
@@ -2071,6 +2201,78 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
   // Elke minuut bijwerken zodat de status live blijft.
   setInterval(refresh, 60000);
 })();
+</script>
+<script>
+  /* ---- Van deeg tot deur: krullende rode lijn van stap naar stap ----
+     De lijn wordt berekend uit de echte posities van de koppen (dus ze
+     klopt op elk scherm) en tekent zich mee terwijl je scrolt. Wie geen
+     beweging wil, krijgt meteen de volledige lijn. */
+  (function(){
+    var track=document.getElementById('dtdTrack'), svg=document.getElementById('dtdSvg'), path=document.getElementById('dtdPath');
+    if(!track||!svg||!path||!svg.getBoundingClientRect) return;
+    var still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var len=0;
+    function punten(){
+      var t=track.getBoundingClientRect(), w=t.width, cx=w/2, smal=window.innerWidth<=760, p=[];
+      var steps=[].slice.call(track.querySelectorAll('.dtd-step'));
+      steps.forEach(function(st,i){
+        var h=st.querySelector('.dtd-h').getBoundingClientRect(), r=st.getBoundingClientRect();
+        var y=h.top-t.top+h.height*0.45, top=r.top-t.top, bot=r.bottom-t.top;
+        var nxt=steps[i+1]?steps[i+1].getBoundingClientRect().top-t.top:null;
+        if(smal){
+          if(i===0) p.push([12,y-70]);
+          p.push([10,y]);
+          if(nxt!==null) p.push([i%2?4:28,(bot+nxt)/2]);
+          else p.push([16,bot-10]);
+          return;
+        }
+        var ax=(i%2===0)?h.right-t.left+28:h.left-t.left-28;   // naast de kop, aan de kant van de middengang
+        if(i===0) p.push([cx-w*0.16,y-150],[cx,y-70]);
+        p.push([ax,y]);
+        if(nxt!==null){
+          var dir=(i%2===0)?-1:1;                                // zwaai onder de tekst van deze stap door
+          p.push([cx,bot-50],[cx+dir*w*0.22,(bot+nxt)/2],[cx,nxt+50]);
+        } else p.push([cx,bot-40],[cx+w*0.06,bot]);
+      });
+      return {p:p, w:w, smal:smal};
+    }
+    // vloeiende curve door alle punten (Catmull-Rom, omgezet naar Bézier)
+    function curve(p){
+      var d='M'+p[0][0].toFixed(1)+','+p[0][1].toFixed(1);
+      for(var i=0;i<p.length-1;i++){
+        var p0=p[i-1]||p[i], p1=p[i], p2=p[i+1], p3=p[i+2]||p2;
+        d+=' C'+(p1[0]+(p2[0]-p0[0])/6).toFixed(1)+','+(p1[1]+(p2[1]-p0[1])/6).toFixed(1)+' '+
+              (p2[0]-(p3[0]-p1[0])/6).toFixed(1)+','+(p2[1]-(p3[1]-p1[1])/6).toFixed(1)+' '+p2[0].toFixed(1)+','+p2[1].toFixed(1);
+      }
+      return d;
+    }
+    function teken(){
+      var r=punten(); if(r.p.length<2) return;
+      var d=curve(r.p);
+      svg.setAttribute('viewBox','0 0 '+r.w+' '+track.offsetHeight);
+      path.setAttribute('d',d);
+      len=path.getTotalLength?path.getTotalLength():0;
+      path.style.strokeDasharray=len;
+      voortgang();
+    }
+    function voortgang(){
+      if(!len) return;
+      if(still){ path.style.strokeDashoffset=0; return; }
+      var t=track.getBoundingClientRect(), vh=window.innerHeight;
+      var f=(vh*0.75-t.top)/t.height;                 // getekend tot net onder het midden van het scherm
+      f=Math.max(0,Math.min(1,f));
+      path.style.strokeDashoffset=len*(1-f);
+    }
+    var raf=0;
+    window.addEventListener('scroll',function(){ if(!raf) raf=requestAnimationFrame(function(){ raf=0; voortgang(); }); },{passive:true});
+    window.addEventListener('resize',function(){ clearTimeout(teken.t); teken.t=setTimeout(teken,120); });
+    // na het laden van lettertypes en foto's opnieuw meten (koppen verschuiven dan nog)
+    if(document.fonts&&document.fonts.ready) document.fonts.ready.then(teken);
+    [].forEach.call(track.querySelectorAll('img'),function(im){ if(!im.complete) im.addEventListener('load',teken); });
+    window.addEventListener('load',teken);
+    var lt=document.getElementById('langToggle'); if(lt) lt.addEventListener('click',function(){ setTimeout(teken,50); });
+    teken();
+  })();
 </script>
 </body>
 </html>
