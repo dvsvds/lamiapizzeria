@@ -1150,7 +1150,8 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
 
     <!-- Plakkende categorie-navigatie (springt naar de sectie) -->
     <div class="cat-filter" id="catFilter2">
-      <button type="button" class="cf active" data-c="pizza">Pizza's</button>
+      <button type="button" class="cf active" data-c="promo">Promoties</button>
+      <button type="button" class="cf" data-c="pizza">Pizza's</button>
       <button type="button" class="cf" data-c="pasta">Pasta's</button>
       <button type="button" class="cf" data-c="burger">Burgers</button>
       <button type="button" class="cf" data-c="broodje">Broodjes</button>
@@ -1161,7 +1162,6 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
       <button type="button" class="cf" data-c="dessert">Desserts</button>
       <button type="button" class="cf" data-c="ijs">IJs</button>
       <button type="button" class="cf" data-c="drink">Drankjes</button>
-      <button type="button" class="cf" data-c="promo">Promoties</button>
     </div>
 
     <!-- Menu (secties) + mandje -->
@@ -1585,6 +1585,7 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
     function cards(){
       curFilter='all';
       grid.innerHTML='';
+      var pbtn=filter.querySelector('.cf[data-c="promo"]'); if(pbtn){ pbtn.style.display=(mode==='leveren')?'none':''; if(mode==='leveren'&&pbtn.classList.contains('active')){ pbtn.classList.remove('active'); var nx=filter.querySelector('.cf[data-c="pizza"]'); if(nx) nx.classList.add('active'); } }
       catList().forEach(function(cat){
         if(mode==='leveren' && cat.c==='promo') return; // promo's enkel bij afhalen
         var items=PRODUCTS.filter(function(p){return p.c===cat.c;});
