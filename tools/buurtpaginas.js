@@ -313,7 +313,37 @@ var CSS = [
   'footer img{height:80px;width:auto;margin:0 auto 1rem;display:block}',
   'footer a{color:#ffd36a;text-decoration:none}',
   'footer p+p{margin-top:.4rem}',
-  '.fine{font-size:.78rem;color:#8c8073;margin-top:1rem}'
+  '.fine{font-size:.78rem;color:#8c8073;margin-top:1rem}',
+  "/* ===== Opfrisbeurt 12/2026: zelfde stijl als de homepage (minder AI, rood i.p.v. geel) ===== */",
+  ":root,:root[data-theme=\"dark\"]{--yellow:#c6342b;--red-licht:#ff5a48;--radius:10px;--sh-sm:none}",
+  ":root{--ink-2:#f4f3f2;--line:#e4e0dd}",
+  ":root[data-theme=\"dark\"]{--ink-2:#1b1918}",
+  ".btn{border-radius:6px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;font-size:.9rem;padding:.9rem 1.5rem;transition:background-color .15s ease,color .15s ease,border-color .15s ease}",
+  ".btn:hover{transform:none}",
+  ".btn-yellow,.nav-links .btn{background:var(--red);color:#fff}.btn-yellow:hover,.nav-links .btn:hover{background:var(--red-dark);color:#fff}",
+  ".btn-ghost{border-color:rgba(255,255,255,.7);color:#fff}.btn-ghost:hover{background:#fff;color:#121010;border-color:#fff}",
+  "header{backdrop-filter:none}",
+  ".nav-links a:hover{color:var(--red)}",
+  ".hero{text-align:left;background:linear-gradient(90deg,rgba(12,9,8,.86) 0%,rgba(12,9,8,.62) 50%,rgba(12,9,8,.2) 100%),url(images/hero.webp) center 40%/cover no-repeat #1b1512}",
+  ".crumbs a{color:#fff;text-decoration:underline;text-underline-offset:3px}",
+  ".hero h1{text-shadow:none;font-size:clamp(2.6rem,7.5vw,5rem);line-height:.92;max-width:14ch}",
+  ".hero .h1-sub{display:block;font-family:'Manrope','Segoe UI',Helvetica,Arial,sans-serif;font-weight:700;font-size:clamp(1rem,2.2vw,1.2rem);text-transform:none;letter-spacing:0;color:var(--red-licht);margin-top:.9rem;line-height:1.3}",
+  ".hero .lead{margin:0 0 1.8rem;max-width:56ch}",
+  ".hero-cta,.chips{justify-content:flex-start}",
+  ".chips li{border-radius:4px}",
+  "h2{color:var(--cream);font-size:clamp(2.2rem,5.4vw,3.6rem);line-height:.95;text-wrap:balance}",
+  ".card{box-shadow:none}",
+  ".card h3{color:var(--cream)}",
+  ".facts li{position:relative;padding-left:1.1rem}",
+  ".facts li::before{content:\"\";position:absolute;left:0;top:.62em;width:7px;height:7px;background:var(--red)}",
+  ".wijken li,.andere a{border-radius:4px}",
+  ".pizzas li{border-radius:var(--radius)}",
+  ".cta-band{text-align:left}",
+  ".cta-band h2{font-size:clamp(2.4rem,6vw,4.2rem);max-width:14ch}",
+  ".cta-band p{margin:0 0 1.6rem}",
+  ".cta-band .btn-yellow{background:#fff;color:var(--red)}.cta-band .btn-yellow:hover{background:#121010;color:#fff}",
+  "footer a{color:#fff}",
+  "@media(max-width:720px){.hero{background:linear-gradient(rgba(12,9,8,.6),rgba(12,9,8,.8)),url(images/hero.webp) center 40%/cover no-repeat #1b1512}}"
 ].join('\n');
 
 /* ============================================================================
@@ -357,18 +387,18 @@ function header() {
 function hero(p, eyebrow, crumb) {
   return '<section class="hero">\n  <div class="wrap">\n' +
     '    <p class="crumbs"><a href="/">La Mia Pizzeria</a> › ' + esc(crumb) + '</p>\n' +
-    '    <h1><span class="eyebrow">' + esc(eyebrow) + '</span>' + esc(p.h1) + '</h1>\n' +
+    '    <h1>' + esc(p.h1) + '<span class="h1-sub">' + esc(eyebrow) + '</span></h1>\n' +
     '    <p class="lead">' + esc(p.lead) + '</p>\n' +
     '    <div class="hero-cta">\n' +
-    '      <a href="order.html" class="btn btn-yellow">🛵 Bestel online</a>\n' +
-    '      <a href="tel:' + FEIT.tel + '" class="btn btn-ghost">📞 ' + FEIT.telTekst + '</a>\n' +
+    '      <a href="order.html" class="btn btn-yellow">Bestel online</a>\n' +
+    '      <a href="tel:' + FEIT.tel + '" class="btn btn-ghost">' + FEIT.telTekst + '</a>\n' +
     '    </div>\n' +
     '    <ul class="chips"><li>' + FEIT.korting + ' korting bij online levering</li><li>Afhalen of bezorgen</li><li>100% halal</li><li>Open tot 02:00 (zo. 01:30)</li></ul>\n' +
     '  </div>\n</section>\n';
 }
 
 function feitenKaart(afstand, naam) {
-  var rij = function (ic, html) { return '      <li><span>' + ic + '</span><span>' + html + '</span></li>\n'; };
+  var rij = function (ic, html) { return '      <li><span>' + html + '</span></li>\n'; };
   return '<div class="card">\n    <h3>Bezorgen in ' + esc(naam) + '</h3>\n    <ul class="facts">\n' +
     (afstand ? rij('📍', '<b>± ' + afstand + ' km</b> in vogelvlucht van onze zaak') : '') +
     rij('🛵', '<b>' + FEIT.korting + ' korting</b> op je hele online bestelling voor levering') +
@@ -411,7 +441,7 @@ function staart() {
   return '<section class="cta-band">\n  <div class="wrap">\n' +
     '    <h2>Trek in een echte New York pizza?</h2>\n' +
     '    <p>Kies uit het menu, betaal online en krijg ' + FEIT.korting + ' korting als we bij je bezorgen.</p>\n' +
-    '    <a href="order.html" class="btn btn-yellow">🛵 Bestel online →</a>\n' +
+    '    <a href="order.html" class="btn btn-yellow">Bestel online →</a>\n' +
     '  </div>\n</section>\n' +
     '<footer>\n  <div class="wrap">\n' +
     '    <a href="/"><img src="images/logo.webp" alt="La Mia Pizzeria" width="559" height="447" loading="lazy"></a>\n' +
@@ -464,20 +494,17 @@ function buurtPagina(b) {
   return kop(b) + header() + hero(b, 'New York pizza · ' + b.naam + ' ' + b.postcode, crumb) +
     '<main>\n' +
     '<section class="blok">\n  <div class="wrap cols">\n  <div class="prose">\n' +
-    '    <span class="kicker">Bezorgen &amp; afhalen</span>\n' +
     '    <h2>Pizza bestellen in ' + esc(b.naam) + '</h2>\n' +
     b.tekst.map(function (t) { return '    <p>' + esc(t) + '</p>\n'; }).join('') +
     '    <ul class="wijken" aria-label="Waar we bezorgen in ' + esc(b.naam) + '">\n' +
     b.wijken.map(function (w) { return '      <li>' + esc(w) + '</li>\n'; }).join('') +
     '    </ul>\n  </div>\n  ' + feitenKaart(afstand, b.naam) + '\n  </div>\n</section>\n' +
     '<section class="blok alt">\n  <div class="wrap prose">\n' +
-    '    <span class="kicker">In de buurt</span>\n' +
     '    <h2>' + esc(b.extra[0]) + '</h2>\n' +
     b.extra[1].map(function (t) { return '    <p>' + esc(t) + '</p>\n'; }).join('') +
     '    <p>' + esc(b.afhalen) + '</p>\n' +
     '  </div>\n</section>\n' +
     '<section class="blok">\n  <div class="wrap">\n' +
-    '    <span class="kicker">Van ons menu</span>\n' +
     '    <h2>Wat bestel je in ' + esc(b.naam) + '?</h2>\n' +
     // De server vult dit blok met de pizza's die in deze postcodes het vaakst
     // besteld worden (server.js: populairBlok). Te weinig bestellingen → deze tekst blijft.
@@ -487,12 +514,11 @@ function buurtPagina(b) {
     '    <a href="/#menu" class="btn btn-red">Bekijk het volledige menu met prijzen</a>\n' +
     '  </div>\n</section>\n' +
     '<section class="blok alt">\n  <div class="wrap cols">\n  <div>\n' +
-    '    <span class="kicker">Veelgestelde vragen</span>\n' +
     '    <h2>Vragen uit ' + esc(b.naam) + '</h2>\n' + faqHtml(vragen) +
     '    <p class="muted" style="margin-top:1rem">Meer over halal, bezorgkosten en openingsuren: <a href="/#faq">veelgestelde vragen</a>.</p>\n' +
     '  </div>\n  <div>\n  ' + urenKaart() + '\n  </div>\n  </div>\n</section>\n' +
     '<section class="blok">\n  <div class="wrap">\n' +
-    '    <span class="kicker">Ook in de buurt</span>\n    <h2>We bezorgen ook in</h2>\n' + andereLinks(b.slug) +
+    '    <h2>We bezorgen ook in</h2>\n' + andereLinks(b.slug) +
     '  </div>\n</section>\n</main>\n' + staart();
 }
 
@@ -509,25 +535,22 @@ function halalPagina() {
   return kop(p) + header() + hero(p, 'New York pizza · 100% halal', crumb) +
     '<main>\n' +
     '<section class="blok">\n  <div class="wrap cols">\n  <div class="prose">\n' +
-    '    <span class="kicker">100% halal</span>\n' +
     '    <h2>Halal, ook de pepperoni</h2>\n' +
     '    <p>Een New York style pizza draait om pepperoni, salami en spek. Bij veel pizzeria\'s is dat net het vlees dat niet halal is. Bij ons wel: we werken enkel met halal vlees, voor elke pizza, pasta, burger en snack op de kaart.</p>\n' +
     '    <p>Zo kies je gewoon wat je lekker vindt, zonder eerst te moeten vragen wat er precies op ligt. Op onze drankkaart staat bovendien geen alcohol.</p>\n' +
     '    <p>We bakken in de Abdijstraat in Antwerpen en bezorgen tot 8 km rond de zaak. Afhalen kan tot 02:00 (zondag tot 01:30).</p>\n' +
     '  </div>\n  ' + feitenKaart(null, 'Antwerpen') + '\n  </div>\n</section>\n' +
     '<section class="blok alt">\n  <div class="wrap">\n' +
-    '    <span class="kicker">Van ons menu</span>\n' +
     '    <h2>Pizza\'s met halal vlees</h2>\n' +
     '    <p class="muted" style="max-width:62ch">Al deze pizza\'s zijn er in small, medium en large. Een greep uit de kaart:</p>\n' +
     pizzaLijst(HALAL_PIZZAS) +
     '    <a href="/#menu" class="btn btn-red">Bekijk het volledige menu met prijzen</a>\n' +
     '  </div>\n</section>\n' +
     '<section class="blok">\n  <div class="wrap cols">\n  <div>\n' +
-    '    <span class="kicker">Veelgestelde vragen</span>\n' +
     '    <h2>Over halal bij La Mia</h2>\n' + faqHtml(vragen) +
     '  </div>\n  <div>\n  ' + urenKaart() + '\n  </div>\n  </div>\n</section>\n' +
     '<section class="blok alt">\n  <div class="wrap">\n' +
-    '    <span class="kicker">Bezorggebied</span>\n    <h2>Halal pizza bezorgen in</h2>\n' + andereLinks(p.slug) +
+    '    <h2>Halal pizza bezorgen in</h2>\n' + andereLinks(p.slug) +
     '  </div>\n</section>\n</main>\n' + staart();
 }
 
@@ -543,7 +566,7 @@ function takeawayPagina() {
     ['Waar staat de zaak precies?', 'Abdijstraat 226a, 2020 Antwerpen, op het Kiel, vlak bij het Olympisch Stadion en het Kielpark. Hoboken, Wilrijk en het Zuid liggen op een paar minuten rijden.']
   ].concat(gedeeldeVragen().filter(function (v) { return v[0] !== 'Wat kost bezorgen?'; }));
   p.ld = ldVoor(p, crumb, vragen);
-  var rij = function (ic, html) { return '      <li><span>' + ic + '</span><span>' + html + '</span></li>\n'; };
+  var rij = function (ic, html) { return '      <li><span>' + html + '</span></li>\n'; };
   var kaart = '<div class="card">\n    <h3>Afhalen bij La Mia</h3>\n    <ul class="facts">\n' +
     rij('📍', '<b>Abdijstraat 226a</b>, 2020 Antwerpen (Kiel)') +
     rij('🥡', 'Pizza en pasta <b>' + FEIT.leverprijs + ' goedkoper</b> dan bij levering') +
@@ -555,14 +578,12 @@ function takeawayPagina() {
   return kop(p) + header() + hero(p, 'New York pizza · take away', crumb) +
     '<main>\n' +
     '<section class="blok">\n  <div class="wrap cols">\n  <div class="prose">\n' +
-    '    <span class="kicker">Take away</span>\n' +
     '    <h2>Pizza afhalen in Antwerpen</h2>\n' +
     '    <p>Take away is hoe de meeste klanten van La Mia Pizzeria hun pizza eten: even langskomen aan de Abdijstraat, de doos meenemen en thuis of in het park opeten. Je krijgt dezelfde New York style pizza met huisgemaakt deeg als in de zaak, in small, medium of large, en daarnaast pasta, burgers, kapsalon, wings en desserts.</p>\n' +
     '    <p>Afhalen is ook de voordeligste keuze. Pizza\'s en pasta\'s kosten bij afhaal ' + FEIT.leverprijs + ' minder dan bij levering, en de afhaaldeals (twee large pizza\'s voor € 21, een familiedeal met drie large pizza\'s, looksaus en frisdrank voor € 40) bestaan enkel voor wie zelf komt.</p>\n' +
     '    <p>Al ons vlees is 100% halal, ook de pepperoni, salami, ham en spek. En we zijn laat open: tot 02:00, op zondag tot 01:30, dus ook na een late shift of een avond in de stad kan je nog iets komen halen.</p>\n' +
     '  </div>\n  ' + kaart + '\n  </div>\n</section>\n' +
     '<section class="blok alt">\n  <div class="wrap prose">\n' +
-    '    <span class="kicker">Zo werkt het</span>\n' +
     '    <h2>Online bestellen, afhalen aan de toog</h2>\n' +
     '    <p><b>1. Bestel online.</b> Open de <a href="order.html">webshop</a>, kies "afhalen" en stel je bestelling samen. Je ziet meteen de afhaalprijzen en alle deals.</p>\n' +
     '    <p><b>2. Betaal meteen.</b> Reken af met Bancontact of kaart. Zodra de betaling binnen is, gaat je bestelling naar de keuken en beginnen we met bakken.</p>\n' +
@@ -570,7 +591,6 @@ function takeawayPagina() {
     '    <p>Grote bestelling voor een feestje, een werkploeg of een verjaardag? Bestel ze online op voorhand, dan staat alles tegelijk klaar wanneer je toekomt.</p>\n' +
     '  </div>\n</section>\n' +
     '<section class="blok">\n  <div class="wrap">\n' +
-    '    <span class="kicker">Enkel bij afhaal</span>\n' +
     '    <h2>Afhaaldeals</h2>\n' +
     '    <p class="muted" style="max-width:62ch">Deze deals krijg je alleen als je zelf komt afhalen. Je kiest zelf welke pizza\'s erin gaan.</p>\n' +
     '<ul class="pizzas">\n' + AFHAALDEALS.map(function (d) {
@@ -580,11 +600,10 @@ function takeawayPagina() {
     '    <a href="order.html" class="btn btn-red">Bestel voor afhalen</a>\n' +
     '  </div>\n</section>\n' +
     '<section class="blok alt">\n  <div class="wrap cols">\n  <div>\n' +
-    '    <span class="kicker">Veelgestelde vragen</span>\n' +
     '    <h2>Over afhalen bij La Mia</h2>\n' + faqHtml(vragen) +
     '  </div>\n  <div>\n  ' + urenKaart() + '\n  </div>\n  </div>\n</section>\n' +
     '<section class="blok">\n  <div class="wrap">\n' +
-    '    <span class="kicker">Liever laten bezorgen?</span>\n    <h2>We bezorgen ook in</h2>\n' + andereLinks(p.slug) +
+    '    <h2>We bezorgen ook in</h2>\n' + andereLinks(p.slug) +
     '  </div>\n</section>\n</main>\n' + staart();
 }
 

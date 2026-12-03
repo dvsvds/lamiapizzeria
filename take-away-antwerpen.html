@@ -90,6 +90,36 @@ footer img{height:80px;width:auto;margin:0 auto 1rem;display:block}
 footer a{color:#ffd36a;text-decoration:none}
 footer p+p{margin-top:.4rem}
 .fine{font-size:.78rem;color:#8c8073;margin-top:1rem}
+/* ===== Opfrisbeurt 12/2026: zelfde stijl als de homepage (minder AI, rood i.p.v. geel) ===== */
+:root,:root[data-theme="dark"]{--yellow:#c6342b;--red-licht:#ff5a48;--radius:10px;--sh-sm:none}
+:root{--ink-2:#f4f3f2;--line:#e4e0dd}
+:root[data-theme="dark"]{--ink-2:#1b1918}
+.btn{border-radius:6px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;font-size:.9rem;padding:.9rem 1.5rem;transition:background-color .15s ease,color .15s ease,border-color .15s ease}
+.btn:hover{transform:none}
+.btn-yellow,.nav-links .btn{background:var(--red);color:#fff}.btn-yellow:hover,.nav-links .btn:hover{background:var(--red-dark);color:#fff}
+.btn-ghost{border-color:rgba(255,255,255,.7);color:#fff}.btn-ghost:hover{background:#fff;color:#121010;border-color:#fff}
+header{backdrop-filter:none}
+.nav-links a:hover{color:var(--red)}
+.hero{text-align:left;background:linear-gradient(90deg,rgba(12,9,8,.86) 0%,rgba(12,9,8,.62) 50%,rgba(12,9,8,.2) 100%),url(images/hero.webp) center 40%/cover no-repeat #1b1512}
+.crumbs a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.hero h1{text-shadow:none;font-size:clamp(2.6rem,7.5vw,5rem);line-height:.92;max-width:14ch}
+.hero .h1-sub{display:block;font-family:'Manrope','Segoe UI',Helvetica,Arial,sans-serif;font-weight:700;font-size:clamp(1rem,2.2vw,1.2rem);text-transform:none;letter-spacing:0;color:var(--red-licht);margin-top:.9rem;line-height:1.3}
+.hero .lead{margin:0 0 1.8rem;max-width:56ch}
+.hero-cta,.chips{justify-content:flex-start}
+.chips li{border-radius:4px}
+h2{color:var(--cream);font-size:clamp(2.2rem,5.4vw,3.6rem);line-height:.95;text-wrap:balance}
+.card{box-shadow:none}
+.card h3{color:var(--cream)}
+.facts li{position:relative;padding-left:1.1rem}
+.facts li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;background:var(--red)}
+.wijken li,.andere a{border-radius:4px}
+.pizzas li{border-radius:var(--radius)}
+.cta-band{text-align:left}
+.cta-band h2{font-size:clamp(2.4rem,6vw,4.2rem);max-width:14ch}
+.cta-band p{margin:0 0 1.6rem}
+.cta-band .btn-yellow{background:#fff;color:var(--red)}.cta-band .btn-yellow:hover{background:#121010;color:#fff}
+footer a{color:#fff}
+@media(max-width:720px){.hero{background:linear-gradient(rgba(12,9,8,.6),rgba(12,9,8,.8)),url(images/hero.webp) center 40%/cover no-repeat #1b1512}}
 </style>
 <script type="application/ld+json">
 {
@@ -340,11 +370,11 @@ footer p+p{margin-top:.4rem}
 <section class="hero">
   <div class="wrap">
     <p class="crumbs"><a href="/">La Mia Pizzeria</a> › Take away in Antwerpen</p>
-    <h1><span class="eyebrow">New York pizza · take away</span>Take away pizza in Antwerpen</h1>
+    <h1>Take away pizza in Antwerpen<span class="h1-sub">New York pizza · take away</span></h1>
     <p class="lead">Online bestellen, afhalen aan de Abdijstraat 226a op het Kiel en thuis warm opeten. Afhalen is bij ons de goedkoopste manier om pizza te eten: lagere prijzen dan bij levering en deals die je enkel bij afhaal krijgt.</p>
     <div class="hero-cta">
-      <a href="order.html" class="btn btn-yellow">🛵 Bestel online</a>
-      <a href="tel:+3236442331" class="btn btn-ghost">📞 03 644 23 31</a>
+      <a href="order.html" class="btn btn-yellow">Bestel online</a>
+      <a href="tel:+3236442331" class="btn btn-ghost">03 644 23 31</a>
     </div>
     <ul class="chips"><li>10% korting bij online levering</li><li>Afhalen of bezorgen</li><li>100% halal</li><li>Open tot 02:00 (zo. 01:30)</li></ul>
   </div>
@@ -353,7 +383,6 @@ footer p+p{margin-top:.4rem}
 <section class="blok">
   <div class="wrap cols">
   <div class="prose">
-    <span class="kicker">Take away</span>
     <h2>Pizza afhalen in Antwerpen</h2>
     <p>Take away is hoe de meeste klanten van La Mia Pizzeria hun pizza eten: even langskomen aan de Abdijstraat, de doos meenemen en thuis of in het park opeten. Je krijgt dezelfde New York style pizza met huisgemaakt deeg als in de zaak, in small, medium of large, en daarnaast pasta, burgers, kapsalon, wings en desserts.</p>
     <p>Afhalen is ook de voordeligste keuze. Pizza's en pasta's kosten bij afhaal € 6 minder dan bij levering, en de afhaaldeals (twee large pizza's voor € 21, een familiedeal met drie large pizza's, looksaus en frisdrank voor € 40) bestaan enkel voor wie zelf komt.</p>
@@ -362,19 +391,18 @@ footer p+p{margin-top:.4rem}
   <div class="card">
     <h3>Afhalen bij La Mia</h3>
     <ul class="facts">
-      <li><span>📍</span><span><b>Abdijstraat 226a</b>, 2020 Antwerpen (Kiel)</span></li>
-      <li><span>🥡</span><span>Pizza en pasta <b>€ 6 goedkoper</b> dan bij levering</span></li>
-      <li><span>🎁</span><span><b>Afhaaldeals vanaf € 21</b>, enkel voor afhaal</span></li>
-      <li><span>🕑</span><span>Open <b>tot 02:00</b> (zondag 01:30)</span></li>
-      <li><span>💳</span><span>Online betalen, of cash of kaart in de zaak</span></li>
-      <li><span>🪑</span><span>Ter plaatse eten kan, binnen of op het terras</span></li>
+      <li><span><b>Abdijstraat 226a</b>, 2020 Antwerpen (Kiel)</span></li>
+      <li><span>Pizza en pasta <b>€ 6 goedkoper</b> dan bij levering</span></li>
+      <li><span><b>Afhaaldeals vanaf € 21</b>, enkel voor afhaal</span></li>
+      <li><span>Open <b>tot 02:00</b> (zondag 01:30)</span></li>
+      <li><span>Online betalen, of cash of kaart in de zaak</span></li>
+      <li><span>Ter plaatse eten kan, binnen of op het terras</span></li>
     </ul>
   </div>
   </div>
 </section>
 <section class="blok alt">
   <div class="wrap prose">
-    <span class="kicker">Zo werkt het</span>
     <h2>Online bestellen, afhalen aan de toog</h2>
     <p><b>1. Bestel online.</b> Open de <a href="order.html">webshop</a>, kies "afhalen" en stel je bestelling samen. Je ziet meteen de afhaalprijzen en alle deals.</p>
     <p><b>2. Betaal meteen.</b> Reken af met Bancontact of kaart. Zodra de betaling binnen is, gaat je bestelling naar de keuken en beginnen we met bakken.</p>
@@ -384,7 +412,6 @@ footer p+p{margin-top:.4rem}
 </section>
 <section class="blok">
   <div class="wrap">
-    <span class="kicker">Enkel bij afhaal</span>
     <h2>Afhaaldeals</h2>
     <p class="muted" style="max-width:62ch">Deze deals krijg je alleen als je zelf komt afhalen. Je kiest zelf welke pizza's erin gaan.</p>
 <ul class="pizzas">
@@ -404,7 +431,6 @@ footer p+p{margin-top:.4rem}
 <section class="blok alt">
   <div class="wrap cols">
   <div>
-    <span class="kicker">Veelgestelde vragen</span>
     <h2>Over afhalen bij La Mia</h2>
 <div class="faq">
   <details><summary>Hoe bestel ik voor afhalen?</summary><p>Online via de webshop: kies &quot;afhalen&quot;, stel je bestelling samen en betaal met Bancontact of kaart. Je kan ook bellen naar 03 644 23 31 of gewoon aan de toog bestellen.</p></details>
@@ -435,7 +461,6 @@ footer p+p{margin-top:.4rem}
 </section>
 <section class="blok">
   <div class="wrap">
-    <span class="kicker">Liever laten bezorgen?</span>
     <h2>We bezorgen ook in</h2>
 <ul class="andere">
   <li><a href="pizza-kiel">Pizza in Kiel</a></li>
@@ -453,7 +478,7 @@ footer p+p{margin-top:.4rem}
   <div class="wrap">
     <h2>Trek in een echte New York pizza?</h2>
     <p>Kies uit het menu, betaal online en krijg 10% korting als we bij je bezorgen.</p>
-    <a href="order.html" class="btn btn-yellow">🛵 Bestel online →</a>
+    <a href="order.html" class="btn btn-yellow">Bestel online →</a>
   </div>
 </section>
 <footer>
