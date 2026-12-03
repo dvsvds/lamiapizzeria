@@ -1206,6 +1206,18 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
     .hero h1{max-width:none}
     .hero::before{background:linear-gradient(rgba(12,9,8,.55),rgba(12,9,8,.78))}
   }
+  /* ===== Geel vervangen door rood (12/2026) =====
+     --yellow wijst nu naar rood; tekst op die kleur wordt wit. Op donkere
+     achtergronden een lichter rood, zodat het leesbaar blijft. */
+  :root,:root[data-theme="dark"]{--yellow:#c6342b;--red-licht:#ff5a48}
+  .btn-yellow,.hero .btn-yellow,.nav-links a.btn-yellow,:root[data-theme="dark"] .btn-yellow{background:var(--red);color:#fff}
+  .btn-yellow:hover,.hero .btn-yellow:hover{background:var(--red-dark);color:#fff}
+  .cta-band .btn-yellow{background:#fff;color:var(--red)}
+  .cta-band .btn-yellow:hover{background:#121010;color:#fff}
+  .fab,:root[data-theme="dark"] .fab{background:var(--red);color:#fff;border:2px solid #fff}
+  .pc-price,.promo-pop .pp-btn,:root[data-theme="dark"] .promo-pop .pp-btn{color:#fff}
+  .stars{color:var(--red)}
+  .hero .h1-sub,.hero-rating .stars,.story .stat b{color:var(--red-licht)}
 </style>
 <meta name="twitter:image" content="https://www.lamiapizzeria.be/images/hero.jpg">
 <script src="analytics.js" defer></script>
