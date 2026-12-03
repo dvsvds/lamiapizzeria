@@ -194,7 +194,7 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
   .nav-links a.promo{color:var(--gold);border:1px solid var(--gold);padding:.35rem .8rem;border-radius:999px}
   .nav-links a.btn-primary{color:#fff}
   .nav-cta{padding:.55rem 1.15rem;font-size:.88rem}
-  .menu-toggle{display:none;background:none;border:0;font-size:1.6rem;color:var(--coral);cursor:pointer}
+  .menu-toggle{display:none;background:none;border:0;font-size:1.6rem;color:var(--coral);cursor:pointer;width:44px;height:44px;padding:0;line-height:44px;text-align:center}
   .theme-toggle{background:none;border:1px solid var(--line);color:var(--cream);width:40px;height:40px;border-radius:50%;font-size:1.05rem;cursor:pointer;margin-left:.6rem;line-height:1;transition:border-color .15s}
   .theme-toggle:hover{border-color:var(--gold)}
   .lang-toggle{display:inline-flex;align-items:center;gap:.42rem;background:none;border:1px solid var(--line);color:var(--cream);height:40px;padding:0 .8rem;border-radius:999px;font-weight:800;font-size:.8rem;letter-spacing:.05em;cursor:pointer;margin-left:.7rem;transition:border-color .15s,color .15s}
@@ -450,7 +450,7 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
     padding:1.5rem 1.35rem 1.35rem;box-shadow:0 30px 80px rgba(0,0,0,.6);-webkit-overflow-scrolling:touch}
   .promo-pop .pp-card.pp-in{animation:promoSlide .5s cubic-bezier(.34,1.56,.64,1) both}
   @keyframes promoSlide{from{transform:translateY(-64px) scale(.95);opacity:0}to{transform:none;opacity:1}}
-  .promo-pop .pp-close{position:absolute;top:.7rem;right:.95rem;background:none;border:0;color:var(--muted-2);font-size:1.35rem;line-height:1;cursor:pointer;z-index:1}
+  .promo-pop .pp-close{position:absolute;top:.25rem;right:.4rem;width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:none;border:0;color:var(--muted-2);font-size:1.35rem;line-height:1;cursor:pointer;z-index:1}
   .promo-pop .pp-close:hover{color:var(--coral)}
   .promo-pop .pp-head{display:flex;align-items:center;gap:.65rem;margin-bottom:.6rem;padding-right:1.3rem}
   .promo-pop .pp-ic{font-size:2rem;flex:none}
@@ -735,6 +735,7 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
   .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);z-index:300;
     background:var(--red);color:#fff;font-weight:700;font-size:.9rem;padding:.7rem 1.3rem;border-radius:999px;box-shadow:var(--sh);opacity:0;pointer-events:none;transition:.25s}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  @media(max-width:900px){.toast{bottom:86px;white-space:nowrap}}   /* boven de mandknop, niet erover */
 
   /* Mandje-lade (mobiel): backdrop + sluitknop, standaard verborgen op desktop */
   .cart-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:180;opacity:0;pointer-events:none;transition:opacity .3s;display:none}
@@ -802,21 +803,7 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
   .cta-band p{color:#ffe3df;max-width:520px;margin:0 auto 1.6rem}
   .cta-band .btn-yellow{font-size:1.05rem;padding:1rem 2rem}
   /* Gast / account keuze */
-  .auth-cards{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:.5rem}
-  .auth-card{border:1px solid var(--line);border-radius:14px;padding:1.4rem 1.3rem;background:var(--panel);display:flex;flex-direction:column}
-  .auth-card h4{font-family:'Anton',sans-serif;text-transform:uppercase;color:var(--coral);font-size:1.15rem;letter-spacing:.4px;margin-bottom:.3rem}
-  .auth-card .ac-sub{color:var(--muted);font-size:.85rem;margin-bottom:.9rem}
-  .auth-card ul{list-style:none;padding:0;margin:0 0 1rem;text-align:left;flex:1}
-  .auth-card ul li{font-size:.85rem;color:var(--cream);padding:.25rem 0 .25rem 1.3rem;position:relative}
-  .auth-card ul li::before{content:"✓";position:absolute;left:0;color:var(--green,#2e7d32);font-weight:800}
-  .auth-card .btn{width:100%;justify-content:center}
   .auth-or{text-align:center;color:var(--muted-2);font-size:.8rem;margin:.2rem 0}
-  .acct-form label{display:block;font-size:.8rem;color:var(--muted);margin-bottom:.6rem}
-  .acct-form input{width:100%;background:var(--ink);border:1px solid var(--line);border-radius:9px;padding:.6rem .7rem;color:var(--cream);font-family:inherit;font-size:.92rem;margin-top:.25rem}
-  .acct-form input:focus{outline:none;border-color:var(--gold)}
-  .acct-back{background:none;border:0;color:var(--muted);font-size:.82rem;cursor:pointer;margin-top:.6rem}
-  .acct-back:hover{color:var(--coral)}
-  @media(max-width:560px){.auth-cards{grid-template-columns:1fr}}
 
   /* ===================================================================
      LICHTE RE-SKIN (wit + rood) — zelfde behandeling als de homepage.
@@ -872,16 +859,16 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
   .btn-dark:hover{background:#000}
   .fab{background:var(--red);color:#fff;box-shadow:0 10px 28px rgba(198,52,43,.4)}
   .fab:hover{background:var(--red-dark)}
-  .prod-card,.cart,.ov-box,.auth-card,.info-card{box-shadow:var(--sh-sm)}
+  .prod-card,.cart,.ov-box,.info-card{box-shadow:var(--sh-sm)}
   .tex-paper::after{opacity:.14}
   /* Baksteen-raster leest op wit als ruitjespapier — enkel in het donkere thema tonen */
   .tex-brick::before{opacity:0}
 
   /* ---- Invoervelden moeten op wit wél als veld lezen ---- */
   .oi-size,.stepper button,.qstep button,.order-form input,.order-form textarea,
-  #optNote,.co-f input,.co-f textarea,.acct-form input{background:#faf6f3;border-color:var(--line)}
+  #optNote,.co-f input,.co-f textarea{background:#faf6f3;border-color:var(--line)}
   .oi-size:focus,.order-form input:focus,.order-form textarea:focus,
-  .co-f input:focus,.co-f textarea:focus,.acct-form input:focus{border-color:var(--red)}
+  .co-f input:focus,.co-f textarea:focus{border-color:var(--red)}
   .stepper button:hover,.qstep button:hover{border-color:var(--red);color:var(--red)}
   .pb-chip{background:#faf6f3}
   .pb-chip:hover{border-color:var(--red)}
@@ -949,7 +936,7 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
   :root[data-theme="dark"] .qstep button,:root[data-theme="dark"] .order-form input,
   :root[data-theme="dark"] .order-form textarea,:root[data-theme="dark"] #optNote,
   :root[data-theme="dark"] .co-f input,:root[data-theme="dark"] .co-f textarea,
-  :root[data-theme="dark"] .acct-form input,:root[data-theme="dark"] .pb-chip{background:var(--ink);border-color:var(--line)}
+  :root[data-theme="dark"] .pb-chip{background:var(--ink);border-color:var(--line)}
   :root[data-theme="dark"] .cm.on{border-color:var(--gold);color:var(--gold);background:rgba(230,178,76,.12)}
   :root[data-theme="dark"] .oi-price,
   :root[data-theme="dark"] .ct-price,:root[data-theme="dark"] .co-total b{color:var(--gold)}
@@ -1175,45 +1162,6 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
   </div>
 </div>
 
-<!-- Gast / account keuze -->
-<div class="ov" id="authOv" aria-hidden="true">
-  <div class="ov-box ov-wide">
-    <button class="ov-x" id="authX" aria-label="sluiten">✕</button>
-    <h3>Hoe wil je bestellen?</h3>
-    <div class="auth-cards">
-      <div class="auth-card">
-        <h4>Bestellen als gast</h4>
-        <div class="ac-sub">Snel afrekenen zonder account.</div>
-        <ul><li>Geen registratie nodig</li><li>Enkel je contactgegevens</li><li>Meteen klaar</li></ul>
-        <button type="button" class="btn btn-primary" id="authGuest">Verder als gast →</button>
-      </div>
-      <div class="auth-card">
-        <h4>Account aanmaken</h4>
-        <div class="ac-sub">Handig voor de volgende keer.</div>
-        <ul><li>Sneller bestellen volgende keer</li><li>Vorige bestellingen bekijken</li><li>Favoriete pizza's bewaren</li><li>Adresgegevens opslaan</li></ul>
-        <button type="button" class="btn btn-yellow" id="authAcct">Account aanmaken</button>
-      </div>
-    </div>
-    <p class="co-note">Je bent niet verplicht een account te maken.</p>
-  </div>
-</div>
-
-<!-- Account aanmaken -->
-<div class="ov" id="acctOv" aria-hidden="true">
-  <div class="ov-box">
-    <button class="ov-x" id="acctX" aria-label="sluiten">✕</button>
-    <h3>Account aanmaken</h3>
-    <form id="acctForm" class="acct-form">
-      <label>Naam<input name="naam" required></label>
-      <label>E-mail<input name="email" type="email" required></label>
-      <label>Telefoon<input name="tel" type="tel" required></label>
-      <label>Wachtwoord<input name="pw" type="password" required minlength="6"></label>
-      <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:.4rem">Account aanmaken &amp; verder →</button>
-    </form>
-    <button type="button" class="acct-back" id="acctBack">← Terug naar keuze</button>
-  </div>
-</div>
-
 <footer class="tex-brick">
   <div class="wrap">
     <a href="/" class="logo">
@@ -1299,10 +1247,9 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
     else { seen(); }
   });
   var lt=document.getElementById('langToggle'); if(lt) lt.addEventListener('click',function(){ setTimeout(function(){ show(idx); },0); });
-  setTimeout(function(){
-    if(window.__ordersOff) return;   // online bestellen staat uit: geen 'bestel online'-reclame
-    pop.classList.add('show'); show(0); seen();
-  }, 900);
+  // promo pas na 4 s tonen, en nooit tegelijk met de cookiemelding (anders is het hele gsm-scherm bedekt)
+  function openPop(){ if(window.__ordersOff) return; if(document.querySelector('.cookie-bar')){ setTimeout(openPop,600); return; } pop.classList.add('show'); show(0); seen(); }
+  setTimeout(openPop, 4000);
 })();
 </script>
 <button type="button" class="fab" id="cartFab" aria-label="Bekijk mandje">🍕 Bestel nu</button>
@@ -1873,26 +1820,16 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
     });
 
     /* ---------- CHECKOUT ---------- */
-    var coOv=$('#coOv'), authOv=$('#authOv'), acctOv=$('#acctOv'), acct=null;
+    var coOv=$('#coOv');
     function openOv(o){o.classList.add('open');o.setAttribute('aria-hidden','false');}
-    // 'Bestelling afronden' toont eerst de gast/account-keuze
-    toCk.addEventListener('click',function(){ if(!cart.length || (mode==='leveren' && orderTotal()<MIN_ORDER)) return; closeCart(); openOv(authOv); });
-    if(authOv){
-      $('#authX').addEventListener('click',function(){closeOv(authOv);});
-      authOv.addEventListener('click',function(e){if(e.target===authOv)closeOv(authOv);});
-      $('#authGuest').addEventListener('click',function(){acct=null;closeOv(authOv);openCheckout();});
-      $('#authAcct').addEventListener('click',function(){closeOv(authOv);openOv(acctOv);});
-      $('#acctX').addEventListener('click',function(){closeOv(acctOv);});
-      acctOv.addEventListener('click',function(e){if(e.target===acctOv)closeOv(acctOv);});
-      $('#acctBack').addEventListener('click',function(){closeOv(acctOv);openOv(authOv);});
-      $('#acctForm').addEventListener('submit',function(e){e.preventDefault();var f=e.target;acct={naam:f.naam.value,email:f.email.value,tel:f.tel.value};closeOv(acctOv);toast();openCheckout();});
-    }
+    // 'Bestelling afronden' gaat meteen naar het afrekenformulier. (De vroegere
+    // 'account aanmaken'-keuze bewaarde niets en is weggehaald.)
+    toCk.addEventListener('click',function(){ if(!cart.length || (mode==='leveren' && orderTotal()<MIN_ORDER)) return; closeCart(); openCheckout(); });
     function openCheckout(){
       // modus + adres
       [].forEach.call($('#coMode').children,function(b){b.classList.toggle('on',b.getAttribute('data-mode')===mode);});
       $('#coAddr').style.display = mode==='leveren'?'grid':'none';
       renderReview();
-      if(acct){var cf=$('#coForm'); if(cf.naam)cf.naam.value=acct.naam; if(cf.tel)cf.tel.value=acct.tel; if(cf.email)cf.email.value=acct.email;}
       openOv(coOv);
     }
     function renderReview(){
@@ -2045,7 +1982,7 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
     })();
 
     function closeOv(o){o.classList.remove('open');o.setAttribute('aria-hidden','true');}
-    document.addEventListener('keydown',function(e){if(e.key==='Escape'){[ov,authOv,acctOv,coOv,confOv].forEach(function(o){if(o)closeOv(o);});}});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){[ov,coOv,confOv].forEach(function(o){if(o)closeOv(o);});}});
 
     // kleine "toegevoegd"-feedback
     var toastEl;

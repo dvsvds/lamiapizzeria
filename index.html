@@ -281,7 +281,7 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
   .nav-links a.promo{color:var(--gold);border:1px solid var(--gold);padding:.35rem .8rem;border-radius:999px}
   .nav-links a.btn-primary{color:#fff}
   .nav-cta{padding:.55rem 1.15rem;font-size:.88rem}
-  .menu-toggle{display:none;background:none;border:0;font-size:1.6rem;color:var(--coral);cursor:pointer}
+  .menu-toggle{display:none;background:none;border:0;font-size:1.6rem;color:var(--coral);cursor:pointer;width:44px;height:44px;padding:0;line-height:44px;text-align:center}
   .theme-toggle{background:none;border:1px solid var(--line);color:var(--cream);width:40px;height:40px;border-radius:50%;font-size:1.05rem;cursor:pointer;margin-left:.6rem;line-height:1;transition:border-color .15s}
   .theme-toggle:hover{border-color:var(--gold)}
   .lang-toggle{display:inline-flex;align-items:center;gap:.42rem;background:none;border:1px solid var(--line);color:var(--cream);height:40px;padding:0 .8rem;border-radius:999px;font-weight:800;font-size:.8rem;letter-spacing:.05em;cursor:pointer;margin-left:.7rem;transition:border-color .15s,color .15s}
@@ -555,7 +555,7 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
     padding:1.5rem 1.35rem 1.35rem;box-shadow:0 30px 80px rgba(0,0,0,.6);-webkit-overflow-scrolling:touch}
   .promo-pop .pp-card.pp-in{animation:promoSlide .5s cubic-bezier(.34,1.56,.64,1) both}
   @keyframes promoSlide{from{transform:translateY(-64px) scale(.95);opacity:0}to{transform:none;opacity:1}}
-  .promo-pop .pp-close{position:absolute;top:.7rem;right:.95rem;background:none;border:0;color:var(--muted-2);font-size:1.35rem;line-height:1;cursor:pointer;z-index:1}
+  .promo-pop .pp-close{position:absolute;top:.25rem;right:.4rem;width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:none;border:0;color:var(--muted-2);font-size:1.35rem;line-height:1;cursor:pointer;z-index:1}
   .promo-pop .pp-close:hover{color:var(--coral)}
   .promo-pop .pp-head{display:flex;align-items:center;gap:.65rem;margin-bottom:.6rem;padding-right:1.3rem}
   .promo-pop .pp-ic{font-size:2rem;flex:none}
@@ -1701,7 +1701,9 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
     else { seen(); }
   });
   var lt=document.getElementById('langToggle'); if(lt) lt.addEventListener('click',function(){ setTimeout(function(){ show(idx); },0); });
-  setTimeout(function(){ pop.classList.add('show'); show(0); seen(); }, 900);
+  // promo pas na 4 s tonen, en nooit tegelijk met de cookiemelding (anders is het hele gsm-scherm bedekt)
+  function openPop(){ if(window.__ordersOff) return; if(document.querySelector('.cookie-bar')){ setTimeout(openPop,600); return; } pop.classList.add('show'); show(0); seen(); }
+  setTimeout(openPop, 4000);
 })();
 </script>
 <a href="order.html" class="fab" aria-label="Bestel online">🛵 Bestel online</a>
