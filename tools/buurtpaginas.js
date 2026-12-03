@@ -242,13 +242,13 @@ function ldScript(obj) {
    Opmaak (gedeeld door alle buurtpagina's)
    ========================================================================== */
 var CSS = [
-  "@font-face{font-family:'Anton';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/anton.woff2) format('woff2')}",
-  "@font-face{font-family:'Manrope';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/manrope.woff2) format('woff2')}",
+  "@font-face{font-family:'Shrikhand';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/shrikhand.woff2) format('woff2')}",
+  "@font-face{font-family:'Rubik';font-style:normal;font-weight:300 900;font-display:swap;src:url(fonts/rubik.woff2) format('woff2')}",
   ':root{--ink:#fff;--ink-2:#fdf4ef;--panel:#fff;--line:#ebe1d9;--coral:#c0291f;--red:#c6342b;--red-dark:#a3261e;--gold:#a9741a;--yellow:#f5c518;--cream:#1b1512;--muted:#60554f;--muted-2:#8b807a;--bar-bg:rgba(255,255,255,.94);--footer-bg:#171210;--radius:16px;--sh-sm:0 6px 18px rgba(60,30,15,.09);--maxw:1080px}',
   ':root[data-theme="dark"]{--ink:#141110;--ink-2:#1d1917;--panel:#231e1b;--line:#332b26;--coral:#e5372b;--gold:#e6b24c;--cream:#f6ede0;--muted:#b6a99c;--muted-2:#8c8073;--bar-bg:rgba(20,17,16,.9);--footer-bg:#0f0c0b;--sh-sm:0 6px 18px rgba(0,0,0,.35);color-scheme:dark}',
   '*{box-sizing:border-box;margin:0;padding:0}',
-  "body{font-family:'Manrope','Segoe UI',Helvetica,Arial,sans-serif;color:var(--cream);background:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased}",
-  "h1,h2,h3{font-family:'Anton','Arial Narrow',Impact,sans-serif;font-weight:400;letter-spacing:.5px;text-transform:uppercase;line-height:1.05}",
+  "body{font-family:'Rubik','Segoe UI',Helvetica,Arial,sans-serif;color:var(--cream);background:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased}",
+  "h1,h2,h3{font-family:'Shrikhand','Arial Narrow',Impact,sans-serif;font-weight:400;letter-spacing:.5px;text-transform:uppercase;line-height:1.05}",
   'a{color:inherit}',
   '.wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}',
   '.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.6rem;border-radius:999px;font-weight:700;font-size:.98rem;text-decoration:none;border:2px solid transparent;transition:transform .15s ease,background .15s ease}',
@@ -268,7 +268,7 @@ var CSS = [
   /* hero */
   '.hero{position:relative;color:#f6ede0;text-align:center;padding:clamp(3.5rem,9vw,6.5rem) 0 clamp(3rem,8vw,5rem);background:linear-gradient(180deg,rgba(12,8,6,.62),rgba(12,8,6,.78)),url(images/hero.webp) center 40%/cover no-repeat #1b1512}',
   '.crumbs{font-size:.8rem;color:#dccdbb;margin-bottom:1.2rem}.crumbs a{color:#ffd36a;text-decoration:none}',
-  ".eyebrow{display:flex;justify-content:center;align-items:center;gap:.6rem;text-transform:uppercase;letter-spacing:.26em;font-size:.72rem;font-weight:700;color:#ffd36a;margin-bottom:1rem;font-family:'Manrope','Segoe UI',Helvetica,Arial,sans-serif;line-height:1.4}",
+  ".eyebrow{display:flex;justify-content:center;align-items:center;gap:.6rem;text-transform:uppercase;letter-spacing:.26em;font-size:.72rem;font-weight:700;color:#ffd36a;margin-bottom:1rem;font-family:'Rubik','Segoe UI',Helvetica,Arial,sans-serif;line-height:1.4}",
   '.eyebrow::before,.eyebrow::after{content:"";width:30px;height:1px;background:#ffd36a;opacity:.55}',
   '.hero h1{font-size:clamp(2.5rem,7.5vw,4.8rem);color:#fff;text-shadow:0 3px 26px rgba(0,0,0,.55);margin-bottom:1rem}',
   '.hero .lead{max-width:620px;margin:0 auto 1.8rem;color:#e9dccb;font-size:1.05rem}',
@@ -327,7 +327,7 @@ var CSS = [
   ".hero{text-align:left;background:linear-gradient(90deg,rgba(12,9,8,.86) 0%,rgba(12,9,8,.62) 50%,rgba(12,9,8,.2) 100%),url(images/hero.webp) center 40%/cover no-repeat #1b1512}",
   ".crumbs a{color:#fff;text-decoration:underline;text-underline-offset:3px}",
   ".hero h1{text-shadow:none;font-size:clamp(2.6rem,7.5vw,5rem);line-height:.92;max-width:14ch}",
-  ".hero .h1-sub{display:block;font-family:'Manrope','Segoe UI',Helvetica,Arial,sans-serif;font-weight:700;font-size:clamp(1rem,2.2vw,1.2rem);text-transform:none;letter-spacing:0;color:var(--red-licht);margin-top:.9rem;line-height:1.3}",
+  ".hero .h1-sub{display:block;font-family:'Rubik','Segoe UI',Helvetica,Arial,sans-serif;font-weight:700;font-size:clamp(1rem,2.2vw,1.2rem);text-transform:none;letter-spacing:0;color:var(--red-licht);margin-top:.9rem;line-height:1.3}",
   ".hero .lead{margin:0 0 1.8rem;max-width:56ch}",
   ".hero-cta,.chips{justify-content:flex-start}",
   ".chips li{border-radius:4px}",
@@ -343,7 +343,13 @@ var CSS = [
   ".cta-band p{margin:0 0 1.6rem}",
   ".cta-band .btn-yellow{background:#fff;color:var(--red)}.cta-band .btn-yellow:hover{background:#121010;color:#fff}",
   "footer a{color:#fff}",
-  "@media(max-width:720px){.hero{background:linear-gradient(rgba(12,9,8,.6),rgba(12,9,8,.8)),url(images/hero.webp) center 40%/cover no-repeat #1b1512}}"
+  "@media(max-width:720px){.hero{background:linear-gradient(rgba(12,9,8,.6),rgba(12,9,8,.8)),url(images/hero.webp) center 40%/cover no-repeat #1b1512}}",
+  "/* Lettertype 12/2026: Shrikhand voor titels (gewone letters), Rubik voor tekst */",
+  "h1,h2,h3{text-transform:none;letter-spacing:0;font-weight:400;line-height:1.08}",
+  ".hero h1{font-size:clamp(2.3rem,6vw,4rem);line-height:1.05}",
+  "h2{font-size:clamp(1.8rem,4.2vw,2.9rem);line-height:1.08}",
+  ".cta-band h2{font-size:clamp(2rem,5vw,3.3rem)}",
+  ".card h3{font-size:1.25rem}"
 ].join('\n');
 
 /* ============================================================================
@@ -359,7 +365,7 @@ function kop(p) {
     '<link rel="icon" href="/favicon.ico" sizes="48x48">\n' +
     '<link rel="icon" type="image/png" sizes="96x96" href="images/favicon-96.png">\n' +
     '<link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">\n' +
-    '<link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin>\n' +
+    '<link rel="preload" href="fonts/shrikhand.woff2" as="font" type="font/woff2" crossorigin>\n' +
     '<meta property="og:type" content="website">\n<meta property="og:locale" content="nl_BE">\n' +
     '<meta property="og:site_name" content="La Mia Pizzeria">\n' +
     '<meta property="og:title" content="' + esc(p.h1 + ' | La Mia Pizzeria') + '">\n' +
