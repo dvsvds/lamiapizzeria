@@ -1291,6 +1291,7 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
     // Een topping kost evenveel, ongeacht welke: de prijs hangt af van het
     // formaat van de pizza. Zelfde lijst en zelfde tarief als in de kassa.
     var EXTRA_BY_SIZE=[0.5,1,1.5];   // Small · Medium · Large
+    var PASTA_EXTRA=1.5;             // prijs per extra topping op een pasta (geen formaat)
     var PIZZA_EXTRAS=['Extra kaas','Halal ham','Halal salami','Halal pepperoni','Halal spek','Kip','Gehakt','Merguez','Champignons','Rode ui','Paprika','Olijven','Ananas','Jalapeño'];
     var PASTA_SAUCE = [{k:'Zoals op de kaart',p:0},{k:'Extra pittig',p:0},{k:'Extra romig',p:0}];
     var DRINK_SIZES = [{k:'Blik 33cl',d:0},{k:'Fles 50cl',d:0.5},{k:'Fles 1,5L',d:1.5}];
@@ -1620,7 +1621,8 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
       } else if(p.t==='pasta'){
         h+='<div class="opt-grp"><h4>Saus</h4><div class="opt-seg" data-role="sauce">'+
            PASTA_SAUCE.map(function(s,i){return '<button type="button" data-i="'+i+'" class="'+(i===0?'on':'')+'">'+s.k+'</button>';}).join('')+'</div></div>';
-        h+='<div class="opt-grp"><div class="opt-chips" data-role="extra"><label class="opt-chip"><input type="checkbox" data-i="0"> Extra kaas <b>+€1,50</b></label></div></div>';
+        h+='<div class="opt-grp"><h4>Extra toppings</h4><div class="opt-chips" data-role="extra">'+
+           PIZZA_EXTRAS.map(function(naam,i){return '<label class="opt-chip"><input type="checkbox" data-i="'+i+'"> '+naam+' <b>+'+fmt(PASTA_EXTRA).replace('€ ','€')+'</b></label>';}).join('')+'</div></div>';
       } else if(p.t==='drink'){
         h+='<div class="opt-grp"><h4>Formaat</h4><div class="opt-seg" data-role="dsize">'+
            DRINK_SIZES.map(function(s,i){return '<button type="button" data-i="'+i+'" class="'+(i===0?'on':'')+'">'+s.k+(s.d?' (+'+fmt(s.d).replace('€ ','€')+')':'')+'</button>';}).join('')+'</div></div>';
@@ -1655,8 +1657,8 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
           // toppingprijs volgt het gekozen formaat
           price+=EXTRA_BY_SIZE[gekozenFormaat()];
           opts.push('+'+PIZZA_EXTRAS[+c.getAttribute('data-i')]);
-        } else {                       // pasta: extra kaas, geen formaat
-          price+=1.5; opts.push('+Extra kaas');
+        } else {                       // pasta: zelfde toppings, vaste prijs (geen formaat)
+          price+=PASTA_EXTRA; opts.push('+'+PIZZA_EXTRAS[+c.getAttribute('data-i')]);
         }
       });}
       return {opts:opts, unit:price};
