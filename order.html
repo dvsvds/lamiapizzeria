@@ -1044,6 +1044,11 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
   .deal-card:hover{border-color:var(--cream)}
   .menu-sec-title,.cart h3,:root[data-theme="dark"] .menu-sec-title,:root[data-theme="dark"] .cart h3{color:var(--cream)}
   .menu-sec-title{font-size:clamp(1.8rem,3.6vw,2.4rem);border-bottom-color:var(--cream)}
+  /* winkelmandje op desktop: vast onder de categoriebalk, nooit onder de balken door, altijd binnen het scherm */
+  @media(min-width:861px){
+    .fab{display:none}
+    .cart{top:var(--cart-top,250px);max-height:calc(100vh - var(--cart-top,250px) - 16px);overflow-y:auto;overscroll-behavior:contain;transition:none}
+  }
   @media(max-width:900px){.order-hero::before{background:linear-gradient(rgba(12,9,8,.55),rgba(12,9,8,.8))}.order-hero h1{max-width:none}}
 </style>
 <meta name="twitter:image" content="https://www.lamiapizzeria.be/images/hero.jpg">
@@ -2524,6 +2529,16 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
   if(btn){ btn.addEventListener('click',function(){ setLang(document.documentElement.getAttribute('data-lang')==='en'?'nl':'en'); }); }
   if(bewaardeTaal()==='en') setLang('en');
   else renderLangBtn(document.documentElement.getAttribute('data-lang')==='en'?'en':'nl');
+})();
+</script>
+<script>
+/* Winkelmandje: bovenkant = onderkant van de plakkende categoriebalk (+ marge). Herberekend bij resize/taalwissel. */
+(function(){
+  var cat=document.getElementById('catFilter2'), root=document.documentElement;
+  if(!cat) return;
+  function zet(){ var top=parseFloat(getComputedStyle(cat).top)||132; var gap=parseFloat(getComputedStyle(cat).marginBottom)||16; root.style.setProperty('--cart-top',(top+cat.offsetHeight+gap)+'px'); }
+  zet(); window.addEventListener('load',zet); window.addEventListener('resize',function(){ clearTimeout(zet.t); zet.t=setTimeout(zet,100); });
+  if(window.ResizeObserver) new ResizeObserver(zet).observe(cat);
 })();
 </script>
 </body>
