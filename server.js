@@ -158,6 +158,20 @@ function imgForCat(cat) { return CAT_IMG[cat] || 'pizza-card'; }
 
 /* migratie: kolommen toevoegen aan databases van vóór fase 2/3 */
 (function migrate() {
+  /* 12/2026: eigen foto per pizza (images/pz/<id>.jpg). Alleen producten die nog een
+     algemene foto hebben; een foto die in beheer bewust gekozen is blijft staan. */
+  try {
+    var fs_ = require('fs'), path_ = require('path');
+    var generiek = { 'pizza-card': 1, 'slice-card': 1, 'pizza-whole': 1, '': 1 };
+    var namen = {};
+    catalogue.PRODUCTS.forEach(function (p) { if (p.c === 'pizza') namen[p.name.toLowerCase()] = p.id; });
+    db.prepare("SELECT id,name,img FROM products WHERE cat='pizza'").all().forEach(function (r) {
+      if (!generiek[r.img || '']) return;
+      var key = namen[String(r.name || '').toLowerCase()] || (/^pzdd$/.test(r.id) ? r.id : null);
+      if (!key || !fs_.existsSync(path_.join(__dirname, 'images', 'pz', key + '.jpg'))) return;
+      db.prepare('UPDATE products SET img=? WHERE id=?').run('pz/' + key, r.id);
+    });
+  } catch (e) { console.error('pizzafoto-migratie:', e.message); }
   function has(table, col) { return db.prepare('PRAGMA table_info(' + table + ')').all().some(function (c) { return c.name === col; }); }
   if (!has('products', 'img')) {
     db.exec("ALTER TABLE products ADD COLUMN img TEXT DEFAULT ''");

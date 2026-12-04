@@ -10,8 +10,8 @@
 <link rel="icon" type="image/png" sizes="96x96" href="images/favicon-96.png">
 <link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
-<link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/libre-baskerville.woff2" as="font" type="font/woff2" crossorigin>
 <script>/* thema herstellen vóór het tekenen, anders flitst de pagina even wit */
 try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.setAttribute('data-theme','dark'); }catch(e){}</script>
 <link rel="canonical" href="https://www.lamiapizzeria.be/order.html">
@@ -97,8 +97,11 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
 }
 </script>
 <style>
-  @font-face{font-family:'Anton';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/anton.woff2) format('woff2')}
-  @font-face{font-family:'Manrope';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/manrope.woff2) format('woff2')}
+  @font-face{font-family:'Fraunces';font-style:normal;font-weight:600 900;font-display:swap;src:url(fonts/fraunces.woff2) format('woff2')}
+  @font-face{font-family:'Bodoni Moda';font-style:normal;font-weight:400 900;font-display:swap;src:url(fonts/bodoni-moda.woff2) format('woff2')}
+  @font-face{font-family:'Libre Baskerville';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/libre-baskerville.woff2) format('woff2')}
+  @font-face{font-family:'Libre Baskerville';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/libre-baskerville-italic.woff2) format('woff2')}
+  @font-face{font-family:'Oswald';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/oswald.woff2) format('woff2')}
   /* ---- Licht thema = standaard (wit + rood) ---- */
   :root{
     --ink:#ffffff;         /* paginagrond */
@@ -143,13 +146,13 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
   body{
-    font-family:'Manrope',"Segoe UI",Helvetica,Arial,sans-serif;
+    font-family:'Libre Baskerville',"Segoe UI",Helvetica,Arial,sans-serif;
     color:var(--cream);
     background:var(--ink);
     line-height:1.6;
     -webkit-font-smoothing:antialiased;
   }
-  h1,h2,h3,.brand-text{font-family:'Anton','Arial Narrow',Impact,sans-serif;font-weight:400;letter-spacing:.5px;text-transform:uppercase;line-height:1.05}
+  h1,h2,h3,.brand-text{font-family:'Fraunces','Arial Narrow',Impact,sans-serif;font-weight:400;letter-spacing:.5px;text-transform:uppercase;line-height:1.05}
   a{color:inherit;text-decoration:none}
   .wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
   .btn{
@@ -224,7 +227,7 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
   .eyebrow::before,.eyebrow::after{content:"";width:30px;height:1px;background:var(--gold);opacity:.55}
   /* eyebrow binnen de h1: zelfde look als ervoor, maar telt mee als kop voor Google */
   .order-hero p a{color:#ffd36a;text-decoration:underline;text-underline-offset:2px}
-  h1 .eyebrow{display:flex;justify-content:center;font-family:'Manrope',"Segoe UI",Helvetica,Arial,sans-serif;line-height:1.4;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+  h1 .eyebrow{display:flex;justify-content:center;font-family:'Libre Baskerville',"Segoe UI",Helvetica,Arial,sans-serif;line-height:1.4;text-shadow:0 1px 8px rgba(0,0,0,.6)}
   .hero h1{font-size:clamp(3.4rem,10vw,7rem);line-height:.98;letter-spacing:1px;color:var(--coral);margin-bottom:.7rem;text-shadow:0 2px 20px rgba(0,0,0,.5)}
   .hero .tagline{font-size:clamp(1.05rem,2.6vw,1.4rem);color:#f6ede0;margin-bottom:.4rem;font-style:italic}
   .hero p.lead{font-size:1.02rem;max-width:560px;margin:0 auto 2rem;color:#dccdbb}
@@ -393,7 +396,7 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
   .oi-info{flex:1;min-width:0}
   .oi .oi-name{font-weight:700;color:var(--cream);font-size:.94rem}
   .oi .oi-price{color:var(--muted);font-size:.76rem}
-  .pop{display:inline-block;font-family:'Anton',sans-serif;font-size:.6rem;letter-spacing:.06em;color:#fff;background:var(--red);border-radius:4px;padding:.12rem .4rem .05rem;margin-left:.45rem;vertical-align:middle}
+  .pop{display:inline-block;font-family:'Fraunces',sans-serif;font-size:.6rem;letter-spacing:.06em;color:#fff;background:var(--red);border-radius:4px;padding:.12rem .4rem .05rem;margin-left:.45rem;vertical-align:middle}
   .oi-size{background:var(--ink);border:1px solid var(--line);color:var(--cream);border-radius:8px;padding:.4rem .4rem;font-family:inherit;font-size:.78rem;cursor:pointer;flex:none}
   .oi-size:focus{outline:none;border-color:var(--gold)}
   /* category filter (Frituur-stijl) */
@@ -454,7 +457,7 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
   .promo-pop .pp-close:hover{color:var(--coral)}
   .promo-pop .pp-head{display:flex;align-items:center;gap:.65rem;margin-bottom:.6rem;padding-right:1.3rem}
   .promo-pop .pp-ic{font-size:2rem;flex:none}
-  .promo-pop .pp-title{font-family:'Anton',sans-serif;text-transform:uppercase;color:var(--yellow);font-size:1.35rem;letter-spacing:.02em;line-height:1.05}
+  .promo-pop .pp-title{font-family:'Fraunces',sans-serif;text-transform:uppercase;color:var(--yellow);font-size:1.35rem;letter-spacing:.02em;line-height:1.05}
   .promo-pop .pp-text{color:var(--muted);font-size:.9rem;line-height:1.4;margin-bottom:1rem}
   .promo-pop .pp-dots{display:flex;justify-content:center;gap:.45rem;margin:.1rem 0 1rem}
   .promo-pop .pp-dot{width:7px;height:7px;border-radius:50%;background:var(--line);transition:background .2s}
@@ -465,7 +468,7 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
   .promo-pop .pp-list::-webkit-scrollbar{width:8px}
   .promo-pop .pp-list::-webkit-scrollbar-thumb{background:var(--line-2);border-radius:6px}
   .promo-pop .pp-list::-webkit-scrollbar-track{background:transparent}
-  .promo-pop .pp-sub{font-family:'Anton',sans-serif;text-transform:uppercase;letter-spacing:.03em;color:var(--muted);font-size:.75rem;margin:.3rem 0 .1rem}
+  .promo-pop .pp-sub{font-family:'Fraunces',sans-serif;text-transform:uppercase;letter-spacing:.03em;color:var(--muted);font-size:.75rem;margin:.3rem 0 .1rem}
   .promo-pop .pp-deal{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem;border-bottom:1px solid var(--line);padding-bottom:.45rem}
   .promo-pop .pp-deal b{color:var(--cream);font-size:.88rem;display:block}
   .promo-pop .pp-deal small{color:var(--muted-2);font-size:.74rem;line-height:1.25;display:block}
@@ -579,7 +582,7 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
   .t-honey{width:12px;height:12px;border-radius:55% 45% 50% 50%/50% 55% 45% 50%;background:radial-gradient(circle at 38% 32%,rgba(250,205,80,.95),rgba(205,140,20,.75));box-shadow:inset 2px 2px 2px rgba(255,240,190,.7)}
   .pb-hint{color:var(--muted-2);font-size:.8rem;margin-top:.9rem}
   .pb-group{margin-bottom:1rem}
-  .pb-group h4{font-family:'Anton',sans-serif;text-transform:uppercase;color:var(--coral);font-size:.95rem;letter-spacing:.5px;margin-bottom:.55rem}
+  .pb-group h4{font-family:'Fraunces',sans-serif;text-transform:uppercase;color:var(--coral);font-size:.95rem;letter-spacing:.5px;margin-bottom:.55rem}
   .pb-chips{display:flex;flex-wrap:wrap;gap:.5rem}
   .pb-chip{display:inline-flex;align-items:center;gap:.35rem;border:1px solid var(--line);background:var(--ink);color:var(--cream);font-weight:600;font-size:.83rem;padding:.45rem .8rem;border-radius:999px;cursor:pointer;transition:background .15s,border-color .15s;user-select:none}
   .pb-chip:hover{border-color:var(--gold)}
@@ -588,7 +591,7 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
   .pb-chip .pb-pr{font-size:.72rem;opacity:.7}
   .pb-summary{margin-top:1rem;border-top:1px solid var(--line);padding-top:1rem}
   .pb-chosen{font-size:.85rem;color:var(--muted);margin-bottom:.7rem;min-height:1.1rem}
-  .pb-total{display:flex;justify-content:space-between;align-items:baseline;font-family:'Anton',sans-serif;text-transform:uppercase;font-size:1.35rem;color:var(--cream);margin-bottom:.8rem}
+  .pb-total{display:flex;justify-content:space-between;align-items:baseline;font-family:'Fraunces',sans-serif;text-transform:uppercase;font-size:1.35rem;color:var(--cream);margin-bottom:.8rem}
   .pb-total span{color:var(--gold)}
   .pb-add{width:100%;justify-content:center}
 
@@ -602,7 +605,7 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
   .prod-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .15s,transform .15s}
   .prod-card:hover{border-color:var(--coral);transform:translateY(-3px)}
   .pc-img{aspect-ratio:4/3;background-size:cover;background-position:center;position:relative;border-bottom:1px solid var(--line)}
-  .pc-tag{position:absolute;top:.55rem;left:.55rem;font-family:'Anton',sans-serif;letter-spacing:.04em;font-size:.66rem;text-transform:uppercase;color:#fff;background:var(--red);padding:.2rem .5rem .1rem;border-radius:5px;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+  .pc-tag{position:absolute;top:.55rem;left:.55rem;font-family:'Fraunces',sans-serif;letter-spacing:.04em;font-size:.66rem;text-transform:uppercase;color:#fff;background:var(--red);padding:.2rem .5rem .1rem;border-radius:5px;box-shadow:0 2px 6px rgba(0,0,0,.4)}
   .pc-body{padding:.8rem .85rem;display:flex;flex-direction:column;gap:.3rem;flex:1}
   .pc-name{font-weight:700;color:var(--cream);font-size:.98rem}
   .pc-desc{font-size:.78rem;color:var(--muted);flex:1}
@@ -614,7 +617,7 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
   /* ---- Pizza Hut-stijl: menu in één scroll met secties ---- */
   .menu-sections{min-width:0}
   .menu-sec{scroll-margin-top:calc(var(--catsticky,132px) + 68px)}
-  .menu-sec-title{font-family:'Anton',sans-serif;text-transform:uppercase;letter-spacing:.03em;color:var(--coral);
+  .menu-sec-title{font-family:'Fraunces',sans-serif;text-transform:uppercase;letter-spacing:.03em;color:var(--coral);
     font-size:1.4rem;margin:1.8rem 0 1rem;padding-bottom:.4rem;border-bottom:2px solid var(--line)}
   .menu-sec:first-child .menu-sec-title{margin-top:.2rem}
   /* Uitgelichte deals-band bovenaan */
@@ -633,7 +636,7 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
   .deal-name{font-weight:800;color:var(--cream);font-size:.94rem;line-height:1.15}
   .deal-desc{font-size:.74rem;color:var(--muted);line-height:1.25;margin:.15rem 0 .3rem;
     display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-  .deal-price{font-family:'Anton',sans-serif;letter-spacing:.02em;color:#1a1206;background:var(--yellow);
+  .deal-price{font-family:'Fraunces',sans-serif;letter-spacing:.02em;color:#1a1206;background:var(--yellow);
     display:inline-block;padding:.1rem .5rem .02rem;border-radius:5px;font-size:.95rem}
 
   /* ---- Winkelmandje ---- */
@@ -663,7 +666,7 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
   .cm.on{border-color:var(--gold);color:var(--gold);background:rgba(230,178,76,.12)}
   .cart-tot{border-top:1px solid var(--line);padding-top:.8rem}
   .ct-row{display:flex;justify-content:space-between;font-size:.9rem;color:var(--muted);padding:.2rem 0}
-  .ct-total{color:var(--cream);font-family:'Anton',sans-serif;text-transform:uppercase;font-size:1.25rem;margin-top:.3rem}
+  .ct-total{color:var(--cream);font-family:'Fraunces',sans-serif;text-transform:uppercase;font-size:1.25rem;margin-top:.3rem}
   .ct-total span:last-child{color:var(--gold)}
   .cart-checkout{width:100%;justify-content:center;margin-top:1rem}
   .cart-checkout:disabled{opacity:.45;cursor:not-allowed;transform:none}
@@ -684,7 +687,7 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
   .ov-img{width:74px;height:74px;border-radius:12px;background-size:cover;background-position:center;flex:none;border:1px solid var(--line)}
   .ov-hd h3{margin:0;font-size:1.3rem}.ov-hd p{color:var(--muted);font-size:.85rem}
   .opt-grp{margin-bottom:1rem}
-  .opt-grp h4{font-family:'Anton',sans-serif;text-transform:uppercase;color:var(--cream);font-size:.85rem;letter-spacing:.5px;margin-bottom:.5rem}
+  .opt-grp h4{font-family:'Fraunces',sans-serif;text-transform:uppercase;color:var(--cream);font-size:.85rem;letter-spacing:.5px;margin-bottom:.5rem}
   .opt-seg{display:flex;gap:.5rem;flex-wrap:wrap}
   .opt-seg button{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:9px;padding:.5rem .9rem;font-weight:600;font-size:.85rem;cursor:pointer;transition:.15s}
   .opt-seg button.on{border-color:var(--gold);color:var(--gold);background:rgba(230,178,76,.12)}
@@ -719,7 +722,7 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
   .cr{display:flex;justify-content:space-between;font-size:.88rem;color:var(--cream);padding:.25rem 0}
   .cr small{color:var(--muted)}
   .cr-sub{color:var(--muted);border-top:1px dashed var(--line);margin-top:.3rem;padding-top:.5rem}
-  .cr-tot{font-family:'Anton',sans-serif;text-transform:uppercase;font-size:1.15rem;color:var(--cream);border-top:1px solid var(--line);margin-top:.3rem;padding-top:.5rem}
+  .cr-tot{font-family:'Fraunces',sans-serif;text-transform:uppercase;font-size:1.15rem;color:var(--cream);border-top:1px solid var(--line);margin-top:.3rem;padding-top:.5rem}
   .cr-tot span:last-child{color:var(--gold)}
   .co-submit{width:100%;justify-content:center}
   .co-note{font-size:.74rem;color:var(--muted-2);text-align:center;margin-top:.7rem}
@@ -770,14 +773,14 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.09'/%3E%3C/svg%3E")}
   .tex-paper{position:relative}.tex-paper>*{position:relative;z-index:1}
   /* Stamps / stickers */
-  .stamp{position:absolute;z-index:2;font-family:'Anton',sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--yellow);border:2px solid var(--yellow);border-radius:6px;padding:.3rem .6rem .2rem;font-size:.8rem;line-height:1;background:rgba(20,17,16,.25);box-shadow:0 3px 12px rgba(0,0,0,.35);opacity:.92;pointer-events:none}
+  .stamp{position:absolute;z-index:2;font-family:'Fraunces',sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--yellow);border:2px solid var(--yellow);border-radius:6px;padding:.3rem .6rem .2rem;font-size:.8rem;line-height:1;background:rgba(20,17,16,.25);box-shadow:0 3px 12px rgba(0,0,0,.35);opacity:.92;pointer-events:none}
   .stamp.round{width:98px;height:98px;border-radius:50%;border-style:double;border-width:3px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:.9rem;padding:0}
   /* Gele knop + sterkere CTA's */
   .btn-yellow{background:var(--yellow);color:#1a1206;text-transform:uppercase;font-weight:800;letter-spacing:.04em}
   .btn-yellow:hover{background:#ffd83a}
   .btn-primary{text-transform:uppercase;letter-spacing:.03em;font-weight:800}
   /* Productkaart als take-away menu-ticket */
-  .pc-price{background:var(--yellow);color:#1a1206;font-family:'Anton',sans-serif;letter-spacing:.02em;padding:.12rem .5rem .02rem;border-radius:5px;font-size:1rem;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+  .pc-price{background:var(--yellow);color:#1a1206;font-family:'Fraunces',sans-serif;letter-spacing:.02em;padding:.12rem .5rem .02rem;border-radius:5px;font-size:1rem;box-shadow:0 2px 6px rgba(0,0,0,.35)}
   .prod-card{box-shadow:0 10px 26px -16px rgba(0,0,0,.65)}
   .pc-tag{background:var(--red);transform:rotate(-3deg)}
   .pc-add{text-transform:uppercase;font-weight:800;letter-spacing:.03em}
@@ -874,9 +877,9 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
   .pb-chip:hover{border-color:var(--red)}
   .cm.on{border-color:var(--red);color:var(--red);background:#fdf1ef}
 
-  /* ---- Dealkaarten gelijk aan die op de homepage: rode Anton-prijs, geen geel plakkertje ---- */
+  /* ---- Dealkaarten gelijk aan die op de homepage: rode Fraunces-prijs, geen geel plakkertje ---- */
   .deal-price{background:none;color:var(--red);font-size:1.3rem;padding:0;box-shadow:none}
-  .deal-name{font-family:'Anton','Arial Narrow',Impact,sans-serif;font-weight:400;
+  .deal-name{font-family:'Fraunces','Arial Narrow',Impact,sans-serif;font-weight:400;
     text-transform:uppercase;letter-spacing:.4px;font-size:1.02rem}
 
   /* ---- Accenten die op wit wegvielen ---- */
@@ -965,6 +968,174 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
   :root[data-theme="dark"] .tex-paper::after{opacity:.35}
   :root[data-theme="dark"] .tex-brick::before{opacity:.06}
   :root[data-theme="dark"] .deal-price{background:var(--yellow);color:#1a1206;font-size:1rem;padding:.1rem .45rem .02rem}
+
+  /* ===================================================================
+     OPFRISBEURT 12/2026 — zelfde stijl als de homepage: rood i.p.v. geel,
+     platte knoppen en kaarten, geen gloed, koppen links.
+     =================================================================== */
+  :root,:root[data-theme="dark"]{--yellow:#c6342b;--red-licht:#ff5a48;--radius:10px;--sh-sm:none;--sh:0 4px 8px rgba(0,0,0,.10)}
+  :root{--ink-2:#f4f3f2;--line:#e4e0dd}
+  :root[data-theme="dark"]{--ink-2:#1b1918}
+  .tex-brick::before,.tex-brick::after{display:none}
+  /* knoppen */
+  .btn{border-radius:6px;box-shadow:none;font-weight:800;letter-spacing:.04em;text-transform:uppercase;transition:background-color .15s ease,color .15s ease,border-color .15s ease}
+  .btn:hover{transform:none}
+  .btn-primary:hover{background:var(--red-dark)}
+  .btn-yellow,.hero .btn-yellow,:root[data-theme="dark"] .btn-yellow{background:var(--red);color:#fff;box-shadow:none}
+  .btn-yellow:hover{background:var(--red-dark);color:#fff}
+  /* header */
+  header{box-shadow:none}
+  .nav-links a.promo{border:0;padding:0;border-radius:0}
+  .nav-links a.nav-cta{border-radius:6px}
+  .nav-links a.btn-primary.nav-cta{background:transparent;color:var(--cream);padding-inline:.4rem;border:0}
+  .nav-links a.btn-primary.nav-cta:hover{color:var(--red)}
+  /* bestelbalk: afhalen / bezorgen */
+  .orderbar,:root[data-theme="dark"] .orderbar{background:var(--night,#121010);box-shadow:none}
+  .orderbar .ob-label,:root[data-theme="dark"] .orderbar .ob-label{color:#fff;text-shadow:none;font-family:'Libre Baskerville',Georgia,'Times New Roman',serif;font-weight:800;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase}
+  .ob-toggle{border-radius:6px;background:transparent;border:1px solid rgba(255,255,255,.35)}
+  .ob-toggle button{border-radius:4px;color:#e9e1da}
+  .ob-toggle button.active,.ob-toggle button.afh.active,.ob-toggle button.bez.active,
+  :root[data-theme="dark"] .ob-toggle button.afh.active,:root[data-theme="dark"] .ob-toggle button.bez.active{background:var(--red);color:#fff;box-shadow:none}
+  /* hero */
+  .order-hero{text-align:left}
+  .order-hero::before{background:linear-gradient(90deg,rgba(12,9,8,.86) 0%,rgba(12,9,8,.6) 50%,rgba(12,9,8,.2) 100%)}
+  .order-hero::after{display:none}
+  .order-hero h1{text-shadow:none;max-width:14ch;line-height:.92;font-size:clamp(2.8rem,8vw,5.2rem)}
+  .order-hero .h1-sub{display:block;font-family:'Libre Baskerville',Georgia,'Times New Roman',serif;font-weight:700;font-size:clamp(1rem,2.2vw,1.2rem);
+    text-transform:none;letter-spacing:0;color:var(--red-licht);margin-top:.9rem;line-height:1.3}
+  .order-hero p{margin-left:0;max-width:58ch;text-shadow:none}
+  .order-hero p a{color:#fff}
+  /* bestelgedeelte */
+  .section-head{text-align:left;max-width:none}
+  .section-head h2{font-size:clamp(2.4rem,6vw,4.2rem);line-height:.95;text-wrap:balance}
+  .section-head p{margin-left:0}
+  .ob-heading{color:var(--cream);font-size:clamp(1.6rem,3.4vw,2.2rem)}
+  .halal-note,.orders-off{border-radius:4px}
+  /* categoriebalk: rode balk, witte tekst, streep onder de actieve categorie */
+  .cat-filter,:root[data-theme="dark"] .cat-filter{background:var(--red);border-bottom:0;flex-wrap:nowrap;overflow-x:auto;gap:0 clamp(1.2rem,2.4vw,2.2rem);
+    padding:.55rem 22px 0;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .cat-filter::-webkit-scrollbar{display:none}
+  .cf,.cf:hover,.cf.active,:root[data-theme="dark"] .cf{background:none;border:0;border-radius:0;color:#fff;font-family:'Libre Baskerville',Georgia,'Times New Roman',serif;font-weight:700;font-size:.98rem;
+    letter-spacing:.01em;padding:.45rem 0 .7rem;white-space:nowrap;flex:none;position:relative;transition:opacity .15s ease}
+  .cf{opacity:.88}
+  .cf:hover,.cf.active{opacity:1}
+  .cf::after{content:"";position:absolute;left:0;right:0;bottom:.3rem;height:3px;background:#fff;transform:scaleX(0);transform-origin:left;transition:transform .2s cubic-bezier(.22,1,.36,1)}
+  .cf:hover::after{transform:scaleX(.5)}
+  .cf.active::after{transform:scaleX(1)}
+  .cf:focus-visible{outline:2px solid #fff;outline-offset:2px}
+  @media(prefers-reduced-motion:reduce){.cf::after{transition:none}}
+  .prod-card,.prod-card:hover{border-radius:var(--radius);box-shadow:none;transform:none}
+  .prod-card:hover{border-color:var(--cream)}
+  .pc-name{font-weight:800;text-transform:uppercase;letter-spacing:.03em;font-size:.92rem}
+  .pc-price,:root[data-theme="dark"] .pc-price{background:none;color:var(--cream);box-shadow:none;padding:0;font-family:'Libre Baskerville',Georgia,'Times New Roman',serif;font-weight:800;font-size:1rem}
+  .pc-tag{transform:none;border-radius:3px}
+  .pc-add{border-radius:6px}
+  .deal-card,.deal-card:hover{border-radius:var(--radius);box-shadow:none;transform:none}
+  .deal-price,:root[data-theme="dark"] .deal-price{background:var(--red);color:#fff;box-shadow:none;border-radius:3px}
+  .cart{box-shadow:none}
+  .cart-mode button,.co-mode button,.cm{border-radius:6px}
+  /* productvenster */
+  .ov-box{border-radius:12px;box-shadow:0 4px 8px rgba(0,0,0,.18)}
+  .ov-box h3,.ov-hd h3{color:var(--cream)}
+  .ov-foot .btn{border-radius:6px;white-space:nowrap;gap:.4rem;padding:.95rem .9rem;min-width:0;font-size:.84rem;letter-spacing:.02em}
+  .opt-chip,.pb-chip{border-radius:4px}
+  /* afhaal-pop-up */
+  .promo-pop .pp-ic{display:none}
+  .promo-pop .pp-title{color:#fff;text-transform:none;letter-spacing:0}
+  .promo-pop .pp-btn,:root[data-theme="dark"] .promo-pop .pp-btn{background:var(--red);color:#fff;border-radius:6px}
+  .promo-pop .pp-btn:hover{background:var(--red-dark)}
+  .promo-pop .pp-price,.promo-pop .pp-hl b,:root[data-theme="dark"] .promo-pop .pp-hl b{color:var(--red-licht)}
+  .promo-pop .pp-dot.on,:root[data-theme="dark"] .promo-pop .pp-dot.on{background:var(--red-licht)}
+  /* slotband en zwevende knop */
+  .cta-band{text-align:left}
+  .cta-band::before,.cta-band::after{display:none}
+  .cta-band .btn-yellow{background:#fff;color:var(--red)}
+  .fab,:root[data-theme="dark"] .fab{border-radius:6px;background:var(--red);color:#fff;border:2px solid #fff;box-shadow:0 4px 8px rgba(0,0,0,.18);
+    text-transform:uppercase;font-weight:800;letter-spacing:.04em}
+  .hours li.today,:root[data-theme="dark"] .hours li.today{color:var(--red)}
+  :root{--gold:#c6342b}:root[data-theme="dark"]{--gold:#ff5a48}
+  .deal-card,:root[data-theme="dark"] .deal-card{background:var(--panel);border:1px solid var(--line)}
+  .deal-card:hover{border-color:var(--cream)}
+  .menu-sec-title,.cart h3,:root[data-theme="dark"] .menu-sec-title,:root[data-theme="dark"] .cart h3{color:var(--cream)}
+  .menu-sec-title{font-size:clamp(1.8rem,3.6vw,2.4rem);border-bottom-color:var(--cream)}
+  /* winkelmandje op desktop: vast onder de categoriebalk, nooit onder de balken door, altijd binnen het scherm */
+  @media(min-width:861px){
+    .fab{display:none}
+    .cart{top:var(--cart-top,250px);max-height:calc(100vh - var(--cart-top,250px) - 16px);overflow-y:auto;overscroll-behavior:contain;transition:none}
+  }
+  @media(max-width:900px){.order-hero::before{background:linear-gradient(rgba(12,9,8,.55),rgba(12,9,8,.8))}.order-hero h1{max-width:none}}
+
+  /* ===== Lettertype 12/2026: Fraunces voor titels (gewone letters), 'Libre Baskerville' voor tekst ===== */
+  h1,h2,h3,.m-cat,summary.m-cat,.dtd-h,.menu-sec-title,.ob-heading,.deal-name,.section-head h2,.cta-band h2{text-transform:none;letter-spacing:0;font-weight:400;line-height:1.08}
+  .pop,.dc-badge,.pc-tag,.si-tag{font-family:'Libre Baskerville',Georgia,'Times New Roman',serif;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+  .dc-price,.deal-price,.pc-price,.m-price{font-family:'Libre Baskerville',Georgia,'Times New Roman',serif;font-weight:800;letter-spacing:0}
+
+  .order-hero h1{font-size:clamp(2.4rem,6.2vw,4.2rem);max-width:13ch}
+  .section-head h2{font-size:clamp(2rem,4.6vw,3.2rem)}
+  .ob-heading{font-size:clamp(1.5rem,3vw,2rem)}
+  .menu-sec-title{font-size:clamp(1.5rem,3vw,2rem)}
+  .deal-name{font-size:1.02rem;line-height:1.15}
+  .deal-price{font-size:1rem}
+  .cart h3{font-size:1.35rem}
+  .ov-hd h3{font-size:1.4rem}
+
+  /* ===== Dealkiezer: pizza's kiezen met tegels i.p.v. dropdowns ===== */
+  .opt-grp h4{font-family:'Libre Baskerville',Georgia,'Times New Roman',serif;font-weight:800;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .dp-slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.5rem;margin-bottom:.8rem}
+  .dp-slot{display:flex;align-items:center;gap:.55rem;text-align:left;background:var(--panel);border:2px dashed var(--line);border-radius:8px;padding:.45rem .55rem;
+    color:var(--cream);cursor:pointer;font:inherit;min-width:0;transition:border-color .15s ease,background-color .15s ease}
+  .dp-slot.vol{border-style:solid}
+  .dp-slot.on{border-color:var(--red);border-style:solid;background:color-mix(in srgb,var(--red) 7%,var(--panel))}
+  .dp-thumb{width:40px;height:40px;border-radius:6px;flex:none;background:var(--ink-2) center/cover no-repeat}
+  .dp-slot:not(.vol) .dp-thumb{background-image:none;border:1px solid var(--line)}
+  .dp-txt{display:flex;flex-direction:column;min-width:0;line-height:1.2}
+  .dp-txt small{font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+  .dp-slot.on .dp-txt small{color:var(--red)}
+  .dp-txt b{font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dp-slot:not(.vol) .dp-txt b{color:var(--muted);font-weight:600}
+  .dp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.55rem;max-height:min(340px,42vh);overflow-y:auto;overscroll-behavior:contain;padding:2px 4px 4px 2px}
+  .dp-tile{position:relative;display:flex;flex-direction:column;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden;
+    padding:0 0 .5rem;cursor:pointer;font:inherit;color:var(--cream);transition:border-color .15s ease,box-shadow .15s ease}
+  .dp-tile:hover{border-color:var(--cream)}
+  .dp-tile.hier{border-color:var(--red);box-shadow:0 0 0 2px var(--red)}
+  .dp-img{display:block;aspect-ratio:16/10;background:var(--ink-2) center/cover no-repeat;margin-bottom:.4rem}
+  .dp-tile b{font-size:.84rem;font-weight:800;padding:0 .5rem;line-height:1.2}
+  .dp-tile small{font-size:.7rem;color:var(--muted);padding:.1rem .5rem 0;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .dp-cnt{position:absolute;top:.35rem;right:.35rem;background:var(--red);color:#fff;font-weight:800;font-size:.72rem;border-radius:4px;padding:.1rem .35rem}
+  .dp-cnt:empty{display:none}
+  .dp-drinks{display:flex;flex-wrap:wrap;gap:.4rem}
+  .dp-drink{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:.5rem .75rem;font:inherit;font-size:.85rem;font-weight:600;color:var(--cream);cursor:pointer}
+  .dp-drink:hover{border-color:var(--cream)}
+  .dp-drink.on{background:var(--red);border-color:var(--red);color:#fff}
+  .dp-slot:focus-visible,.dp-tile:focus-visible,.dp-drink:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+  @media(max-width:560px){.dp-grid{grid-template-columns:repeat(2,1fr)}.dp-slots{grid-template-columns:1fr 1fr}}
+
+  /* ===== Productkaarten zoals Pizza Hut ===== */
+  .prod-card[data-id]{cursor:pointer;border-radius:10px;border:0;background:var(--panel);box-shadow:0 1px 3px rgba(0,0,0,.08),0 2px 8px rgba(0,0,0,.05);transition:box-shadow .2s ease}
+  .prod-card[data-id]:hover{box-shadow:0 2px 4px rgba(0,0,0,.1),0 6px 8px rgba(0,0,0,.08);border-color:transparent}
+  :root[data-theme="dark"] .prod-card[data-id]{border:1px solid var(--line);box-shadow:none}
+  .prod-card .pc-img{aspect-ratio:4/3;border-bottom:0}
+  .prod-card .pc-body{padding:.75rem .85rem .85rem;gap:.15rem}
+  .prod-card .pc-name{text-transform:none;letter-spacing:0;font-weight:700;font-size:1.02rem;line-height:1.25}
+  .prod-card .pc-desc{font-size:.8rem;color:var(--muted);line-height:1.35;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;flex:1}
+  .prod-card .pc-foot,.prod-card .pc-foot{flex-direction:row;align-items:center;justify-content:flex-end;gap:.7rem;margin-top:.7rem}
+  .prod-card .pc-price{font-size:1rem;color:var(--cream)}
+  .prod-card .pc-from{font-family:inherit;font-weight:400;font-size:.8rem;text-transform:none;letter-spacing:0;color:var(--muted);margin-right:.3rem}
+  .pc-plus{flex:none;width:38px;height:38px;display:grid;place-items:center;padding:0;border:0;border-radius:7px;background:var(--red);color:#fff;cursor:pointer;transition:background-color .15s ease}
+  .prod-card:hover .pc-plus,.pc-plus:hover{background:var(--red-dark)}
+  .pc-plus:focus-visible{outline:2px solid var(--cream);outline-offset:2px}
+  .prod-card .pc-foot .pc-add{width:38px}
+  @media(max-width:560px){.prod-card .pc-desc{-webkit-line-clamp:2}.pc-plus,.prod-card .pc-foot .pc-add{width:34px;height:34px}}
+  button,input,select,textarea{font-family:inherit}
+  /* ===== Lettertype 12/2026 v3: titels Fraunces (gratis stand-in voor ITC Benguiat), pizzanamen Bodoni Moda, tekst Libre Baskerville, navigatie en knoppen Oswald ===== */
+  body{font-family:'Libre Baskerville',Georgia,'Times New Roman',serif}
+  h1,h2,h3,.m-cat,summary.m-cat,.dtd-h,.menu-sec-title,.ob-heading,.section-head h2,.cta-band h2,.cart h3,.ov-hd h3,.ov-box h3,.pp-title{font-family:'Fraunces',Georgia,serif;font-weight:800;font-variation-settings:'SOFT' 100,'WONK' 1;letter-spacing:-.005em;text-transform:none}
+  .pc-name,.m-name,.dp-tile b,.dp-txt b,.deal-name,.deal-card h3,#optName{font-family:'Bodoni Moda',Didot,'Times New Roman',serif;font-weight:700;letter-spacing:0;text-transform:none}
+  .m-name{text-transform:uppercase;letter-spacing:.05em}
+  .pc-desc,.m-desc,.dp-tile small,#optDesc{font-family:'Libre Baskerville',Georgia,'Times New Roman',serif}
+  .nav-links a,.nav-links button,.btn,.cf,.ob-label,.ob-toggle button,.cart-mode button,.co-mode button,.fab,.dp-drink,.pp-btn,.pc-add:not(.pc-plus),#optAdd{font-family:'Oswald','Arial Narrow',Arial,sans-serif;font-weight:500;letter-spacing:.05em;text-transform:uppercase}
+  .cf{font-size:1.02rem}
+  .orderbar .ob-label,:root[data-theme=dark] .orderbar .ob-label{font-family:'Oswald','Arial Narrow',Arial,sans-serif;font-weight:500;letter-spacing:.08em}
 </style>
 <meta name="twitter:image" content="https://www.lamiapizzeria.be/images/hero.jpg">
 <script src="analytics.js" defer></script>
@@ -982,7 +1153,7 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
       <a href="/#menu">Menu</a>
       <a href="/#promos" class="promo">Promo's</a>
       <a href="/#bezoek">Bezoek</a>
-      <a href="tel:+3236442331" class="btn btn-primary nav-cta">📞 03 644 23 31</a>
+      <a href="tel:+3236442331" class="btn btn-primary nav-cta">03 644 23 31</a>
     </nav>
     <button class="lang-toggle" id="langToggle" aria-label="Switch language / taal wisselen">EN</button>
     <button class="theme-toggle" id="themeToggle" aria-label="Wissel licht of donker thema">🌙</button>
@@ -993,10 +1164,10 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
 <!-- DOMINO'S-STYLE ORDER BAR -->
 <div class="orderbar">
   <div class="wrap">
-    <span class="ob-label">🍕 Bestel online</span>
+    <span class="ob-label">Bestel online</span>
     <div class="ob-toggle" role="group" aria-label="Bezorgen of afhalen">
-      <button type="button" class="bez" data-mode="Bezorgen">🛵 Bezorgen</button>
-      <button type="button" class="afh active" data-mode="Afhalen">🥡 Afhalen</button>
+      <button type="button" class="bez" data-mode="Bezorgen">Bezorgen</button>
+      <button type="button" class="afh active" data-mode="Afhalen">Afhalen</button>
     </div>
   </div>
 </div>
@@ -1008,11 +1179,8 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
     <source data-src="images/hero.webm" type="video/webm">
     <source data-src="images/hero.mp4" type="video/mp4">
   </video>
-  <span class="stamp stamp-1" style="top:18%;left:6%;transform:rotate(-9deg)">Fresh dough daily</span>
-  <span class="stamp stamp-2" style="top:16%;right:6%;transform:rotate(7deg)">100% Halal</span>
   <div class="wrap">
-    <div class="hero-badge"><picture><source srcset="images/logo-badge-660.webp" type="image/webp"><img src="images/logo-badge-660.png" width="660" height="660" fetchpriority="high" decoding="async" alt="La Mia Pizzeria — Pizza, Pasta &amp; More"></picture></div>
-    <h1><span class="eyebrow">New York pizza · Antwerpen</span>Pizza bestellen in Antwerpen</h1>
+    <h1>Pizza bestellen in Antwerpen<span class="h1-sub">New York pizza · Antwerpen</span></h1>
     <p>New York style pizza's, pasta, snacks en desserts, 100% halal. <a href="take-away-antwerpen">Afhalen aan de Abdijstraat 226a</a>, of laten bezorgen met 10% korting in <a href="pizza-kiel">Kiel</a>, <a href="pizza-hoboken">Hoboken</a>, <a href="pizza-wilrijk">Wilrijk</a>, <a href="pizza-edegem">Edegem</a>, <a href="pizza-berchem">Berchem</a> en op <a href="pizza-antwerpen-zuid">het Zuid</a>.</p>
   </div>
 </section>
@@ -1039,37 +1207,36 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
 <section class="orderform tex-brick" id="bestellen">
   <div class="wrap">
     <div class="section-head">
-      <span class="kicker">Bestel online</span>
       <h2>Online bestellen</h2>
       <p>Kies uit het menu, personaliseer en reken af. Je betaalt meteen online met Bancontact of kaart.</p>
     </div>
 
-    <p class="orders-off" id="ordersOff" style="display:none">⚠️ <b>Online bestellen is even niet mogelijk.</b> Bel ons op <a href="tel:+3236442331">03 644 23 31</a> om te bestellen.</p>
-    <p class="halal-note">🥩 <b>Al ons vlees is 100% halal.</b> Onze pepperoni, salami, ham en spek zijn halal varianten.</p>
+    <p class="orders-off" id="ordersOff" style="display:none"><b>Online bestellen is even niet mogelijk.</b> Bel ons op <a href="tel:+3236442331">03 644 23 31</a> om te bestellen.</p>
+    <p class="halal-note"><b>Al ons vlees is 100% halal.</b> Onze pepperoni, salami, ham en spek zijn halal varianten.</p>
 
     <!-- Pizza builder (voorlopig verborgen op verzoek – markup staat in git-historie om te herstellen) -->
 
     <!-- Deals uitgelicht bovenaan -->
-    <h3 class="ob-heading" id="dealsHead">🔥 Deals</h3>
+    <h3 class="ob-heading" id="dealsHead">Deals</h3>
     <div class="deals-band" id="dealsBand"></div>
 
-    <h3 class="ob-heading">⭐ Meest gekozen</h3>
+    <h3 class="ob-heading">Meest gekozen</h3>
     <div class="pop-grid" id="popGrid"></div>
 
     <!-- Plakkende categorie-navigatie (springt naar de sectie) -->
     <div class="cat-filter" id="catFilter2">
-      <button type="button" class="cf active" data-c="pizza">🍕 Pizza's</button>
-      <button type="button" class="cf" data-c="pasta">🍝 Pasta's</button>
-      <button type="button" class="cf" data-c="burger">🍔 Burgers</button>
-      <button type="button" class="cf" data-c="broodje">🥖 Broodjes</button>
-      <button type="button" class="cf" data-c="kapsalon">🥙 Kapsalon</button>
-      <button type="button" class="cf" data-c="lookbrood">🧄 Lookbrood</button>
-      <button type="button" class="cf" data-c="snack">🍗 Snacks</button>
-      <button type="button" class="cf" data-c="friet">🍟 Frieten</button>
-      <button type="button" class="cf" data-c="dessert">🍰 Desserts</button>
-      <button type="button" class="cf" data-c="ijs">🍦 IJs</button>
-      <button type="button" class="cf" data-c="drink">🥤 Drankjes</button>
-      <button type="button" class="cf" data-c="promo">🔥 Promoties</button>
+      <button type="button" class="cf active" data-c="promo">Promoties</button>
+      <button type="button" class="cf" data-c="pizza">Pizza's</button>
+      <button type="button" class="cf" data-c="pasta">Pasta's</button>
+      <button type="button" class="cf" data-c="burger">Burgers</button>
+      <button type="button" class="cf" data-c="broodje">Broodjes</button>
+      <button type="button" class="cf" data-c="kapsalon">Kapsalon</button>
+      <button type="button" class="cf" data-c="lookbrood">Lookbrood</button>
+      <button type="button" class="cf" data-c="snack">Snacks</button>
+      <button type="button" class="cf" data-c="friet">Frieten</button>
+      <button type="button" class="cf" data-c="dessert">Desserts</button>
+      <button type="button" class="cf" data-c="ijs">IJs</button>
+      <button type="button" class="cf" data-c="drink">Drankjes</button>
     </div>
 
     <!-- Menu (secties) + mandje -->
@@ -1077,11 +1244,11 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
       <div class="menu-sections" id="prodGrid"></div>
       <aside class="cart" id="cartBox">
         <button type="button" class="cart-close" id="cartClose" aria-label="Sluit mandje">✕</button>
-        <h3>🛒 Winkelmandje</h3>
+        <h3>Winkelmandje</h3>
         <div id="cartLines"><p class="cart-empty">Je mandje is leeg. Voeg iets toe uit het menu.</p></div>
         <div class="cart-mode">
-          <button type="button" class="cm on" data-mode="afhalen">🥡 Afhalen</button>
-          <button type="button" class="cm" data-mode="leveren">🛵 Leveren</button>
+          <button type="button" class="cm on" data-mode="afhalen">Afhalen</button>
+          <button type="button" class="cm" data-mode="leveren">Leveren</button>
         </div>
         <div class="cart-tot">
           <div class="ct-row"><span>Subtotaal</span><span id="ctSub">€ 0,00</span></div>
@@ -1121,14 +1288,14 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
         <label class="co-f co-full"><span>E-mail</span><input name="email" type="email"></label>
       </div>
       <div class="co-seg" id="coMode">
-        <button type="button" class="on" data-mode="afhalen">🥡 Afhalen</button>
-        <button type="button" data-mode="leveren">🛵 Leveren</button>
+        <button type="button" class="on" data-mode="afhalen">Afhalen</button>
+        <button type="button" data-mode="leveren">Leveren</button>
       </div>
       <div class="co-grid" id="coAddr" style="display:none">
         <label class="co-f co-full"><span>Adres *</span><input name="adres" placeholder="Straat + nummer"></label>
         <label class="co-f"><span>Postcode *</span><input name="postcode"></label>
         <label class="co-f"><span>Gemeente *</span><input name="gemeente"></label>
-        <div class="co-full" id="coZoneNote" style="font-size:.78rem;color:var(--muted-2);margin-top:.1rem">🛵 We leveren enkel binnen 8 km van de zaak.</div>
+        <div class="co-full" id="coZoneNote" style="font-size:.78rem;color:var(--muted-2);margin-top:.1rem">We leveren enkel binnen 8 km van de zaak.</div>
       </div>
       <div class="co-seg" id="coTime">
         <button type="button" class="on" data-t="asap">Zo snel mogelijk</button>
@@ -1157,7 +1324,7 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
     <p class="conf-num">Bestelnummer <b id="confNum">—</b></p>
     <div class="conf-eta" id="confEta"></div>
     <div class="conf-sum" id="confSum"></div>
-    <p class="conf-msg">We bellen je zo dadelijk om te bevestigen. Buon appetito! 🍕</p>
+    <p class="conf-msg">We bellen je zo dadelijk om te bevestigen. Buon appetito!</p>
     <button type="button" class="btn btn-gold" id="confClose" style="width:100%;justify-content:center">Sluiten</button>
   </div>
 </div>
@@ -1208,7 +1375,7 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
   function esc2(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
   function en(){return document.documentElement.getAttribute('data-lang')==='en';}
   function dealsHtml(e){
-    var h='<div class="pp-sub">'+(e?'🥡 Takeaway deals (pickup only)':'🥡 Afhaaldeals (enkel afhaal)')+'</div>';
+    var h='<div class="pp-sub">'+(e?'Takeaway deals (pickup only)':'Afhaaldeals (enkel afhaal)')+'</div>';
     DEALS.forEach(function(d){ h+='<div class="pp-deal"><div><b>'+esc2(e?d.ne:d.n)+'</b><small>'+esc2(e?d.de:d.dn)+'</small></div><span class="pp-price">€ '+d.p+'</span></div>'; });
     return h;
   }
@@ -1252,7 +1419,7 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
   setTimeout(openPop, 4000);
 })();
 </script>
-<button type="button" class="fab" id="cartFab" aria-label="Bekijk mandje">🍕 Bestel nu</button>
+<button type="button" class="fab" id="cartFab" aria-label="Bekijk mandje">Bestel nu</button>
 
 <script>
   document.getElementById('yr').textContent = new Date().getFullYear();
@@ -1300,48 +1467,48 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
     // ---- Volledige kaart (pas hier producten, prijzen en foto's aan) ----
     var PRODUCTS=[
       // PIZZA'S (t:'pizza' met sz = [Small,Medium,Large])
-      {id:'pz01',c:'pizza',t:'pizza',name:'Margherita',desc:'Tomaat, mozzarella, basilicum',sz:[8,9,10],price:9,img:'slice-card',tag:'Populair'},
-      {id:'pz02',c:'pizza',t:'pizza',name:'Pepperoni',desc:'Tomatensaus, mozzarella, halal pepperoni',sz:STD,price:12.5,img:'pizza-card'},
-      {id:'pz03',c:'pizza',t:'pizza',name:'Soprano',desc:'Halal pepperoni, halal salami, hete honing',sz:STD,price:12.5,img:'slice-card',tag:'Aanrader'},
-      {id:'pz04',c:'pizza',t:'pizza',name:'Godfather',desc:'Halal pepperoni, halal ham, halal spek',sz:STD,price:12.5,img:'pizza-card'},
-      {id:'pz05',c:'pizza',t:'pizza',name:'Hawaiian',desc:'Halal ham, ananas, rode ui',sz:STD,price:12.5,img:'slice-card'},
-      {id:'pz06',c:'pizza',t:'pizza',name:'Aloha Bay',desc:'Kip, ananas, hete honing',sz:STD,price:12.5,img:'pizza-card'},
-      {id:'pz07',c:'pizza',t:'pizza',name:'Spicy Penne Pizza',desc:'Pittige rosa, mozzarella, parmezaan',sz:[15,17,19],price:17,img:'slice-card'},
-      {id:'pz08',c:'pizza',t:'pizza',name:'Bolognese',desc:'Kaas, vleessaus, paprika',sz:STD,price:12.5,img:'pizza-card'},
-      {id:'pz09',c:'pizza',t:'pizza',name:'Luna',desc:'Kip, paprika, zwarte olijven, geitenkaas',sz:STD,price:12.5,img:'slice-card'},
-      {id:'pz10',c:'pizza',t:'pizza',name:'Mexican',desc:'Kip, jalapeño, paprika, corn',sz:STD,price:12.5,img:'pizza-card'},
-      {id:'pz11',c:'pizza',t:'pizza',name:'Bronx',desc:'Merguez, halal pepperoni, meatballs',sz:STD,price:12.5,img:'slice-card'},
-      {id:'pz12',c:'pizza',t:'pizza',name:'Pollo',desc:'Kip, basilicumpesto, tomaten',sz:STD,price:12.5,img:'pizza-card'},
-      {id:'pz13',c:'pizza',t:'pizza',name:'Veggie',desc:'Rode ui, champignons, paprika, olijven',sz:STD,price:12.5,img:'slice-card'},
-      {id:'pz14',c:'pizza',t:'pizza',name:'Kofta',desc:'Kofta (gehakt), halal spek, paprika',sz:STD,price:12.5,img:'pizza-card'},
-      {id:'pz15',c:'pizza',t:'pizza',name:'Italiano',desc:'Verse tomaat, ricotta, spinazie',sz:STD,price:12.5,img:'slice-card'},
-      {id:'pz16',c:'pizza',t:'pizza',name:'Tuna',desc:'Tonijn, zwarte olijven, rode ui',sz:STD,price:12.5,img:'pizza-card'},
-      {id:'pz17',c:'pizza',t:'pizza',name:'Curry Kip',desc:'Kip, champignons, kerriesaus',sz:STD,price:12.5,img:'slice-card'},
-      {id:'pz18',c:'pizza',t:'pizza',name:'Al Capone',desc:'Kip, halal pepperoni, jalapeños, BBQ-saus',sz:STD,price:12.5,img:'pizza-card'},
-      {id:'pz19',c:'pizza',t:'pizza',name:'Gotti Tuna',desc:'Tonijn, jalapeños, ananas',sz:STD,price:12.5,img:'slice-card'},
-      {id:'pz20',c:'pizza',t:'pizza',name:'Taxi Driver',desc:'Halal ham, ananas, corn',sz:STD,price:12.5,img:'pizza-card'},
-      {id:'pz21',c:'pizza',t:'pizza',name:'Funghi',desc:'Champignons, parmezaan',sz:STD,price:12.5,img:'slice-card'},
-      {id:'pz22',c:'pizza',t:'pizza',name:'RT 66',desc:'Kip, ananas, BBQ-saus',sz:STD,price:12.5,img:'pizza-card'},
-      {id:'pz23',c:'pizza',t:'pizza',name:'Marakesh',desc:'Merguez, paprika, champignons',sz:STD,price:12.5,img:'slice-card'},
-      {id:'pz24',c:'pizza',t:'pizza',name:'Hot Kip',desc:'Gorgonzola, kip, rode ui, pittige saus',sz:STD,price:12.5,img:'pizza-card'},
-      {id:'pz25',c:'pizza',t:'pizza',name:'BBQ Kip',desc:'Rode ui, paprika, BBQ-saus',sz:STD,price:12.5,img:'slice-card',tag:'Populair'},
-      {id:'pz26',c:'pizza',t:'pizza',name:"Kip'n Bacon",desc:'BBQ-kip, halal spek, ananas',sz:STD,price:12.5,img:'pizza-card'},
-      {id:'pz27',c:'pizza',t:'pizza',name:'La Mia Garlic',desc:'Kip, spinazie, ricotta, knoflook-roomsaus',sz:STD,price:12.5,img:'slice-card'},
-      {id:'pz28',c:'pizza',t:'pizza',name:'Shawarma',desc:'Paprika, rode ui, verse knoflook',sz:STD,price:12.5,img:'pizza-card'},
-      {id:'pz29',c:'pizza',t:'pizza',name:'Greeko',desc:'Kip, feta, zwarte olijven, oregano',sz:STD,price:12.5,img:'slice-card'},
-      {id:'pz30',c:'pizza',t:'pizza',name:'C & B Burger',desc:'Cheddar, halal spek, kofta (gehakt)',sz:STD,price:12.5,img:'pizza-card'},
-      {id:'pz31',c:'pizza',t:'pizza',name:'Salami',desc:'Halal salami, jalapeño',sz:STD,price:12.5,img:'slice-card'},
-      {id:'pz32',c:'pizza',t:'pizza',name:'California',desc:'Kip, spinazie, paprika',sz:STD,price:12.5,img:'pizza-card'},
-      {id:'pz33',c:'pizza',t:'pizza',name:'Quattro Formaggi',desc:'Mozzarella, ricotta, gorgonzola, goudse kaas',sz:STD,price:12.5,img:'slice-card'},
-      {id:'pz34',c:'pizza',t:'pizza',name:'Carbonara',desc:'Halal spek, champignons, parmezaan, roomsaus',sz:STD,price:12.5,img:'pizza-card'},
-      {id:'pz35',c:'pizza',t:'pizza',name:'Anchovies',desc:'Ansjovis, rode ui, zwarte olijven',sz:STD,price:12.5,img:'slice-card'},
-      {id:'pz36',c:'pizza',t:'pizza',name:'4 Season',desc:'Halal salami, halal ham, paprika, champignons',sz:STD,price:12.5,img:'pizza-card'},
-      {id:'pz37',c:'pizza',t:'pizza',name:'Rucola',desc:'Kerstomaten, parmezaan, rucola',sz:STD,price:12.5,img:'slice-card'},
-      {id:'pz38',c:'pizza',t:'pizza',name:'BBQ Meatball & Bacon',desc:'Paprika, rode ui, kaas, BBQ-saus',sz:STD,price:12.5,img:'pizza-card'},
-      {id:'pz39',c:'pizza',t:'pizza',name:'Scampi',desc:'Mozzarella, rode ui',sz:[11,12.5,14],price:12.5,img:'slice-card'},
-      {id:'pz40',c:'pizza',t:'pizza',name:'Frutti di Mare',desc:'Rode ui, zwarte olijven, zeevruchten',sz:[11,12.5,14],price:12.5,img:'pizza-card'},
-      {id:'pz41',c:'pizza',t:'simple',name:'Stromboli',desc:'Dubbelgevouwen deeg, mozzarella, provolone',price:8,img:'slice-card'},
-      {id:'pz42',c:'pizza',t:'simple',name:'Calzone',desc:'Met ricotta, uit de steenoven',price:9,img:'pizza-card'},
+      {id:'pz01',c:'pizza',t:'pizza',name:'Margherita',desc:'Tomaat, mozzarella, basilicum',sz:[8,9,10],price:9,img:'pz/pz01',tag:'Populair'},
+      {id:'pz02',c:'pizza',t:'pizza',name:'Pepperoni',desc:'Tomatensaus, mozzarella, halal pepperoni',sz:STD,price:12.5,img:'pz/pz02'},
+      {id:'pz03',c:'pizza',t:'pizza',name:'Soprano',desc:'Halal pepperoni, halal salami, hete honing',sz:STD,price:12.5,img:'pz/pz03',tag:'Aanrader'},
+      {id:'pz04',c:'pizza',t:'pizza',name:'Godfather',desc:'Halal pepperoni, halal ham, halal spek',sz:STD,price:12.5,img:'pz/pz04'},
+      {id:'pz05',c:'pizza',t:'pizza',name:'Hawaiian',desc:'Halal ham, ananas, rode ui',sz:STD,price:12.5,img:'pz/pz05'},
+      {id:'pz06',c:'pizza',t:'pizza',name:'Aloha Bay',desc:'Kip, ananas, hete honing',sz:STD,price:12.5,img:'pz/pz06'},
+      {id:'pz07',c:'pizza',t:'pizza',name:'Spicy Penne Pizza',desc:'Pittige rosa, mozzarella, parmezaan',sz:[15,17,19],price:17,img:'pz/pz07'},
+      {id:'pz08',c:'pizza',t:'pizza',name:'Bolognese',desc:'Kaas, vleessaus, paprika',sz:STD,price:12.5,img:'pz/pz08'},
+      {id:'pz09',c:'pizza',t:'pizza',name:'Luna',desc:'Kip, paprika, zwarte olijven, geitenkaas',sz:STD,price:12.5,img:'pz/pz09'},
+      {id:'pz10',c:'pizza',t:'pizza',name:'Mexican',desc:'Kip, jalapeño, paprika, corn',sz:STD,price:12.5,img:'pz/pz10'},
+      {id:'pz11',c:'pizza',t:'pizza',name:'Bronx',desc:'Merguez, halal pepperoni, meatballs',sz:STD,price:12.5,img:'pz/pz11'},
+      {id:'pz12',c:'pizza',t:'pizza',name:'Pollo',desc:'Kip, basilicumpesto, tomaten',sz:STD,price:12.5,img:'pz/pz12'},
+      {id:'pz13',c:'pizza',t:'pizza',name:'Veggie',desc:'Rode ui, champignons, paprika, olijven',sz:STD,price:12.5,img:'pz/pz13'},
+      {id:'pz14',c:'pizza',t:'pizza',name:'Kofta',desc:'Kofta (gehakt), halal spek, paprika',sz:STD,price:12.5,img:'pz/pz14'},
+      {id:'pz15',c:'pizza',t:'pizza',name:'Italiano',desc:'Verse tomaat, ricotta, spinazie',sz:STD,price:12.5,img:'pz/pz15'},
+      {id:'pz16',c:'pizza',t:'pizza',name:'Tuna',desc:'Tonijn, zwarte olijven, rode ui',sz:STD,price:12.5,img:'pz/pz16'},
+      {id:'pz17',c:'pizza',t:'pizza',name:'Curry Kip',desc:'Kip, champignons, kerriesaus',sz:STD,price:12.5,img:'pz/pz17'},
+      {id:'pz18',c:'pizza',t:'pizza',name:'Al Capone',desc:'Kip, halal pepperoni, jalapeños, BBQ-saus',sz:STD,price:12.5,img:'pz/pz18'},
+      {id:'pz19',c:'pizza',t:'pizza',name:'Gotti Tuna',desc:'Tonijn, jalapeños, ananas',sz:STD,price:12.5,img:'pz/pz19'},
+      {id:'pz20',c:'pizza',t:'pizza',name:'Taxi Driver',desc:'Halal ham, ananas, corn',sz:STD,price:12.5,img:'pz/pz20'},
+      {id:'pz21',c:'pizza',t:'pizza',name:'Funghi',desc:'Champignons, parmezaan',sz:STD,price:12.5,img:'pz/pz21'},
+      {id:'pz22',c:'pizza',t:'pizza',name:'RT 66',desc:'Kip, ananas, BBQ-saus',sz:STD,price:12.5,img:'pz/pz22'},
+      {id:'pz23',c:'pizza',t:'pizza',name:'Marakesh',desc:'Merguez, paprika, champignons',sz:STD,price:12.5,img:'pz/pz23'},
+      {id:'pz24',c:'pizza',t:'pizza',name:'Hot Kip',desc:'Gorgonzola, kip, rode ui, pittige saus',sz:STD,price:12.5,img:'pz/pz24'},
+      {id:'pz25',c:'pizza',t:'pizza',name:'BBQ Kip',desc:'Rode ui, paprika, BBQ-saus',sz:STD,price:12.5,img:'pz/pz25',tag:'Populair'},
+      {id:'pz26',c:'pizza',t:'pizza',name:"Kip'n Bacon",desc:'BBQ-kip, halal spek, ananas',sz:STD,price:12.5,img:'pz/pz26'},
+      {id:'pz27',c:'pizza',t:'pizza',name:'La Mia Garlic',desc:'Kip, spinazie, ricotta, knoflook-roomsaus',sz:STD,price:12.5,img:'pz/pz27'},
+      {id:'pz28',c:'pizza',t:'pizza',name:'Shawarma',desc:'Paprika, rode ui, verse knoflook',sz:STD,price:12.5,img:'pz/pz28'},
+      {id:'pz29',c:'pizza',t:'pizza',name:'Greeko',desc:'Kip, feta, zwarte olijven, oregano',sz:STD,price:12.5,img:'pz/pz29'},
+      {id:'pz30',c:'pizza',t:'pizza',name:'C & B Burger',desc:'Cheddar, halal spek, kofta (gehakt)',sz:STD,price:12.5,img:'pz/pz30'},
+      {id:'pz31',c:'pizza',t:'pizza',name:'Salami',desc:'Halal salami, jalapeño',sz:STD,price:12.5,img:'pz/pz31'},
+      {id:'pz32',c:'pizza',t:'pizza',name:'California',desc:'Kip, spinazie, paprika',sz:STD,price:12.5,img:'pz/pz32'},
+      {id:'pz33',c:'pizza',t:'pizza',name:'Quattro Formaggi',desc:'Mozzarella, ricotta, gorgonzola, goudse kaas',sz:STD,price:12.5,img:'pz/pz33'},
+      {id:'pz34',c:'pizza',t:'pizza',name:'Carbonara',desc:'Halal spek, champignons, parmezaan, roomsaus',sz:STD,price:12.5,img:'pz/pz34'},
+      {id:'pz35',c:'pizza',t:'pizza',name:'Anchovies',desc:'Ansjovis, rode ui, zwarte olijven',sz:STD,price:12.5,img:'pz/pz35'},
+      {id:'pz36',c:'pizza',t:'pizza',name:'4 Season',desc:'Halal salami, halal ham, paprika, champignons',sz:STD,price:12.5,img:'pz/pz36'},
+      {id:'pz37',c:'pizza',t:'pizza',name:'Rucola',desc:'Kerstomaten, parmezaan, rucola',sz:STD,price:12.5,img:'pz/pz37'},
+      {id:'pz38',c:'pizza',t:'pizza',name:'BBQ Meatball & Bacon',desc:'Paprika, rode ui, kaas, BBQ-saus',sz:STD,price:12.5,img:'pz/pz38'},
+      {id:'pz39',c:'pizza',t:'pizza',name:'Scampi',desc:'Mozzarella, rode ui',sz:[11,12.5,14],price:12.5,img:'pz/pz39'},
+      {id:'pz40',c:'pizza',t:'pizza',name:'Frutti di Mare',desc:'Rode ui, zwarte olijven, zeevruchten',sz:[11,12.5,14],price:12.5,img:'pz/pz40'},
+      {id:'pz41',c:'pizza',t:'simple',name:'Stromboli',desc:'Dubbelgevouwen deeg, mozzarella, provolone',price:8,img:'pz/pz41'},
+      {id:'pz42',c:'pizza',t:'simple',name:'Calzone',desc:'Met ricotta, uit de steenoven',price:9,img:'pz/pz42'},
       // PASTA'S (t:'pasta' met saus + extra kaas)
       {id:'pa01',c:'pasta',t:'pasta',name:'Scampi Roomsaus',desc:'Champignons, tagliatelle',price:14,img:'pasta',tag:'Populair'},
       {id:'pa02',c:'pasta',t:'pasta',name:'Pasta Bolognese',desc:'Parmezaan, penne',price:13,img:'pasta'},
@@ -1476,11 +1643,12 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
     function cardHtml(p){
       var base=surCat(p.c)&&mode==='leveren'?p.price+PIZZA_SURCHARGE:p.price;
       var from=(p.sz && p.sz.length>1);
-      return '<div class="prod-card">'+
+      return '<div class="prod-card" data-id="'+p.id+'">'+
         '<div class="pc-img" style="background-image:url('+imgUrl(p.img)+')">'+(p.tag?'<span class="pc-tag">'+p.tag+'</span>':'')+'</div>'+
         '<div class="pc-body"><div class="pc-name">'+esc(p.name)+'</div><div class="pc-desc">'+esc(p.desc)+'</div>'+
         '<div class="pc-foot"><span class="pc-price">'+(from?'<span class="pc-from">Vanaf</span>':'')+fmt(base)+'</span>'+
-        '<button type="button" class="btn btn-primary pc-add" data-id="'+p.id+'">Toevoegen</button></div></div></div>';
+        '<button type="button" class="pc-add pc-plus" data-id="'+p.id+'" aria-label="'+(document.documentElement.getAttribute('data-lang')==='en'?'Add ':'Voeg toe: ')+esc(p.name)+'">'+
+        '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button></div></div></div>';
     }
     // gedeelde "toevoegen"-actie voor menu, meest gekozen én deals
     function addFromId(id){
@@ -1489,11 +1657,12 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
       if(p.t==='simple'){ addToCart(p.name, [], '', p.price, 1, p.c); toast(); }
       else openOptions(p);
     }
-    function bindAdd(el){ if(!el) return; el.addEventListener('click',function(e){ var b=e.target.closest('.pc-add'); if(!b) return; addFromId(b.getAttribute('data-id')); }); }
+    function bindAdd(el){ if(!el) return; el.addEventListener('click',function(e){ var b=e.target.closest('.pc-add')||e.target.closest('.prod-card[data-id]'); if(!b) return; addFromId(b.getAttribute('data-id')); }); }
     // Menu als losse secties per categorie (alles onder elkaar in één scroll)
     function cards(){
       curFilter='all';
       grid.innerHTML='';
+      var pbtn=filter.querySelector('.cf[data-c="promo"]'); if(pbtn){ pbtn.style.display=(mode==='leveren')?'none':''; if(mode==='leveren'&&pbtn.classList.contains('active')){ pbtn.classList.remove('active'); var nx=filter.querySelector('.cf[data-c="pizza"]'); if(nx) nx.classList.add('active'); } }
       catList().forEach(function(cat){
         if(mode==='leveren' && cat.c==='promo') return; // promo's enkel bij afhalen
         var items=PRODUCTS.filter(function(p){return p.c===cat.c;});
@@ -1627,20 +1796,69 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
         h+='<div class="opt-grp"><h4>Formaat</h4><div class="opt-seg" data-role="dsize">'+
            DRINK_SIZES.map(function(s,i){return '<button type="button" data-i="'+i+'" class="'+(i===0?'on':'')+'">'+s.k+(s.d?' (+'+fmt(s.d).replace('€ ','€')+')':'')+'</button>';}).join('')+'</div></div>';
       } else if(p.t==='promo'){
-        var pizN=PRODUCTS.filter(function(x){return x.c==='pizza';}).map(function(x){return x.name;});
+        var pizP=PRODUCTS.filter(function(x){return x.c==='pizza';});
+        var pizN=pizP.map(function(x){return x.name;});
         var drN=PRODUCTS.filter(function(x){return x.c==='drink';}).map(function(x){return x.name;});
+        var nP=(p.pizzas||1);
         h+='<div class="opt-grp"><h4>Kies je pizza\'s</h4>';
-        for(var pk=0;pk<(p.pizzas||1);pk++){ h+='<select class="opt-sel" data-role="pizza"><option value="">Pizza '+(pk+1)+' kiezen…</option>'+pizN.map(function(nm){return '<option>'+nm+'</option>';}).join('')+'</select>'; }
+        for(var pk=0;pk<nP;pk++){ h+='<select class="opt-sel" data-role="pizza" hidden><option value="">Pizza '+(pk+1)+' kiezen…</option>'+pizN.map(function(nm){return '<option>'+nm+'</option>';}).join('')+'</select>'; }
+        // visuele kiezer: vakjes per pizza + tegels
+        h+='<div class="dp" id="dealPick"><div class="dp-slots">';
+        for(var sk=0;sk<nP;sk++){ h+='<button type="button" class="dp-slot'+(sk===0?' on':'')+'" data-k="'+sk+'"><span class="dp-thumb"></span><span class="dp-txt"><small>Pizza '+(sk+1)+'</small><b>Kies…</b></span></button>'; }
+        h+='</div><div class="dp-grid">'+pizP.map(function(x){
+          return '<button type="button" class="dp-tile" data-nm="'+esc(x.name)+'"><span class="dp-img" style="background-image:url('+imgUrl(x.img)+')"></span>'+
+                 '<span class="dp-cnt"></span><b>'+esc(x.name)+'</b><small>'+esc(x.desc||'')+'</small></button>';
+        }).join('')+'</div></div>';
         h+='</div>';
-        if(p.drink){ h+='<div class="opt-grp"><h4>Kies je drank</h4><select class="opt-sel" data-role="drink"><option value="">Drank kiezen…</option>'+drN.map(function(nm){return '<option>'+nm+'</option>';}).join('')+'</select></div>'; }
+        if(p.drink){ h+='<div class="opt-grp"><h4>Kies je drank</h4><select class="opt-sel" data-role="drink" hidden><option value="">Drank kiezen…</option>'+drN.map(function(nm){return '<option>'+nm+'</option>';}).join('')+'</select>'+
+          '<div class="dp-drinks">'+drN.map(function(nm){return '<button type="button" class="dp-drink" data-nm="'+esc(nm)+'">'+esc(nm)+'</button>';}).join('')+'</div></div>'; }
         if(p.side){ h+='<p class="opt-side">Inclusief: '+p.side+'</p>'; }
       }
       body.innerHTML=h;
+      if(p.t==='promo') koppelDealKiezer(body);
       ov.querySelectorAll('.opt-seg').forEach(function(seg){
         seg.addEventListener('click',function(e){var t=e.target.closest('button');if(!t)return;[].forEach.call(seg.children,function(c){c.classList.remove('on');});t.classList.add('on');ververseToppingPrijzen();optPrice();});
       });
       ov.querySelectorAll('.opt-chips input').forEach(function(c){c.addEventListener('change',optPrice);});
       ververseToppingPrijzen(); optPrice(); re(); ov.classList.add('open'); ov.setAttribute('aria-hidden','false');
+    }
+    // dealkiezer: tik een pizza → vult het actieve vakje en springt naar het volgende lege vakje
+    function koppelDealKiezer(body){
+      var dp=body.querySelector('#dealPick'); if(!dp) return;
+      var sels=[].slice.call(body.querySelectorAll('.opt-sel[data-role="pizza"]'));
+      var slots=[].slice.call(dp.querySelectorAll('.dp-slot')), act=0;
+      var beeld={}; PRODUCTS.forEach(function(x){ if(x.c==='pizza') beeld[x.name]=imgUrl(x.img); });
+      function teken(){
+        slots.forEach(function(b,i){
+          var v=sels[i].value; b.classList.toggle('on',i===act); b.classList.toggle('vol',!!v);
+          b.querySelector('b').textContent=v||(document.documentElement.getAttribute('data-lang')==='en'?'Choose…':'Kies…');
+          b.querySelector('.dp-thumb').style.backgroundImage=v?'url('+beeld[v]+')':'';
+        });
+        var tel={}; sels.forEach(function(sl){ if(sl.value) tel[sl.value]=(tel[sl.value]||0)+1; });
+        [].forEach.call(dp.querySelectorAll('.dp-tile'),function(t){
+          var n=tel[t.getAttribute('data-nm')]||0; t.classList.toggle('gekozen',n>0);
+          t.querySelector('.dp-cnt').textContent=n?('×'+n):'';
+          t.classList.toggle('hier',sels[act].value===t.getAttribute('data-nm'));
+        });
+      }
+      dp.addEventListener('click',function(e){
+        var sl=e.target.closest('.dp-slot');
+        if(sl){ act=+sl.getAttribute('data-k'); teken(); return; }
+        var t=e.target.closest('.dp-tile'); if(!t) return;
+        sels[act].value=t.getAttribute('data-nm');
+        var vrij=-1; for(var i=1;i<=sels.length;i++){ var j=(act+i)%sels.length; if(!sels[j].value){ vrij=j; break; } }
+        if(vrij>=0) act=vrij;
+        teken(); optPrice();
+        var s2=slots[act]; if(s2&&s2.scrollIntoView) s2.scrollIntoView({block:'nearest',inline:'nearest'});
+      });
+      var dsel=body.querySelector('.opt-sel[data-role="drink"]'), dr=body.querySelector('.dp-drinks');
+      if(dsel&&dr) dr.addEventListener('click',function(e){
+        var b=e.target.closest('.dp-drink'); if(!b) return;
+        dsel.value=b.getAttribute('data-nm');
+        [].forEach.call(dr.children,function(c){ c.classList.toggle('on',c===b); });
+        optPrice();
+      });
+      teken();
     }
     function readOpts(){
       var p=optState.p, opts=[], price=p.price;
@@ -1706,7 +1924,7 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
         cartLines.innerHTML=cart.map(function(l,i){
           return '<div class="cl"><div class="cl-info"><div class="cl-name">'+esc(l.name)+'</div>'+
             (l.opts.length?'<div class="cl-opt">'+esc(l.opts.join(', '))+'</div>':'')+
-            (l.note?'<div class="cl-note">📝 '+esc(l.note)+'</div>':'')+'</div>'+
+            (l.note?'<div class="cl-note">'+esc(l.note)+'</div>':'')+'</div>'+
             '<div class="cl-right"><div class="qstep"><button data-a="m" data-i="'+i+'">−</button><span>'+l.qty+'</span><button data-a="p" data-i="'+i+'">+</button></div>'+
             '<div class="cl-price">'+fmt(effUnit(l)*l.qty)+'</div><button class="cl-rm" data-a="x" data-i="'+i+'" aria-label="verwijder">✕</button></div></div>';
         }).join('');
@@ -1730,7 +1948,7 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
         toCk.disabled=cart.length===0; toCk.textContent='Bestelling afronden →';
       }
       // FAB teller
-      var fab=$('.fab'); if(fab){var n=cart.reduce(function(s,l){return s+l.qty;},0); fab.textContent = n?('🛒 '+n+' · '+fmt(orderTotal())):'🍕 Bestel nu';}
+      var fab=$('.fab'); if(fab){var n=cart.reduce(function(s,l){return s+l.qty;},0); fab.textContent = n?(n+' · '+fmt(orderTotal())):'Bestel nu';}
       re();
     }
     cartLines.addEventListener('click',function(e){
@@ -2405,6 +2623,11 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
     }
     var s=d.join(''); return /^[A-ZÀ-Ý]/.test(t)?s.charAt(0).toUpperCase()+s.slice(1):s;
   }
+  /* sleutels ook zonder emoji (de emoji's zijn uit de opmaak gehaald) */
+  (function(){ var E=/(?:\p{Extended_Pictographic}\uFE0F?(?:\u200D\p{Extended_Pictographic}\uFE0F?)*)\s*/gu;
+    Object.keys(DICT).forEach(function(k){ var nk=k.replace(E,'').trim(); if(nk&&nk!==k&&DICT[nk]===undefined) DICT[nk]=String(DICT[k]).replace(E,'').trim(); }); })();
+  if(DICT['bestel nu']===undefined) DICT['bestel nu']='Order now';
+  [['kies…','Choose…'],['pizza 1','Pizza 1'],['pizza 2','Pizza 2'],['pizza 3','Pizza 3'],['pizza 4','Pizza 4']].forEach(function(p){ if(DICT[p[0]]===undefined) DICT[p[0]]=p[1]; });
   var PLACE = {
     "Naam":"Name","Telefoonnummer":"Phone number","Leveradres (straat, nr, postcode)":"Delivery address (street, no, postcode)",
     "Gewenst uur (bv. 19:30)":"Preferred time (e.g. 7:30pm)","Opmerkingen (maten, extra's, allergieën...)":"Notes (sizes, extras, allergies...)"
@@ -2446,6 +2669,16 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
   if(btn){ btn.addEventListener('click',function(){ setLang(document.documentElement.getAttribute('data-lang')==='en'?'nl':'en'); }); }
   if(bewaardeTaal()==='en') setLang('en');
   else renderLangBtn(document.documentElement.getAttribute('data-lang')==='en'?'en':'nl');
+})();
+</script>
+<script>
+/* Winkelmandje: bovenkant = onderkant van de plakkende categoriebalk (+ marge). Herberekend bij resize/taalwissel. */
+(function(){
+  var cat=document.getElementById('catFilter2'), root=document.documentElement;
+  if(!cat) return;
+  function zet(){ var top=parseFloat(getComputedStyle(cat).top)||132; var gap=parseFloat(getComputedStyle(cat).marginBottom)||16; root.style.setProperty('--cart-top',(top+cat.offsetHeight+gap)+'px'); }
+  zet(); window.addEventListener('load',zet); window.addEventListener('resize',function(){ clearTimeout(zet.t); zet.t=setTimeout(zet,100); });
+  if(window.ResizeObserver) new ResizeObserver(zet).observe(cat);
 })();
 </script>
 </body>
