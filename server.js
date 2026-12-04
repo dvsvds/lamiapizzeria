@@ -1602,6 +1602,8 @@ async function handleApi(req, res, urlPath) {
       if (method === 'POST') {
         var od = await readBody(req);
         db.prepare('INSERT OR REPLACE INTO settings (key,value) VALUES (?,?)').run('online_delivery', od.on === false ? 'uit' : 'aan');
+        // leveren aanzetten (bv. vanuit de kassa) zet ook de hoofdschakelaar 'online bestellen' aan
+        if (od.on !== false) db.prepare('INSERT OR REPLACE INTO settings (key,value) VALUES (?,?)').run('online_orders', 'aan');
       }
       return sendJson(res, 200, { on: deliveryOn() });
     }
@@ -1610,6 +1612,8 @@ async function handleApi(req, res, urlPath) {
       if (method === 'POST') {
         var op = await readBody(req);
         db.prepare('INSERT OR REPLACE INTO settings (key,value) VALUES (?,?)').run('online_pickup', op.on === false ? 'uit' : 'aan');
+        // afhalen aanzetten (bv. vanuit de kassa) zet ook de hoofdschakelaar 'online bestellen' aan
+        if (op.on !== false) db.prepare('INSERT OR REPLACE INTO settings (key,value) VALUES (?,?)').run('online_orders', 'aan');
       }
       return sendJson(res, 200, { on: pickupOn() });
     }
