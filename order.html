@@ -1759,7 +1759,9 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
             applyChannels(j.config.delivery!==false, j.config.pickup!==false);
           }
           var mapped=j.products.map(function(p){
-            return {id:p.id, c:p.cat, t:p.type||'simple', name:p.name, desc:p.descr||'',
+            // deals met pizza's/drank altijd via de kiezer, ook als de database 'simple' zegt
+            var t=(p.cat==='promo'&&(p.pizzas||p.drink))?'promo':(p.type||'simple');
+            return {id:p.id, c:p.cat, t:t, name:p.name, desc:p.descr||'',
                     sz:p.sizes||null, price:p.price, img:p.img||'pizza-card', tag:p.tag||'',
                     pizzas:p.pizzas, drink:p.drink, side:p.side};
           });
