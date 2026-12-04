@@ -1204,6 +1204,15 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
     .dtd-step:nth-of-type(odd) .dtd-txt p{margin-left:0}
     .dtd-step:nth-of-type(odd) .dtd-note{transform:rotate(-5deg);transform-origin:left bottom}
     .polaroid{justify-self:start;max-width:340px;padding:9px 9px 34px}
+    /* zigzag op gsm: stappen afwisselend links en rechts, lijn slingert ertussen */
+    .dtd-track{padding:0 22px}
+    .dtd-step{margin-bottom:5.2rem}
+    .dtd-step .polaroid{max-width:min(300px,84%)}
+    .dtd-step:nth-of-type(even) .polaroid{justify-self:end;transform:rotate(2.5deg)}
+    .dtd-step:nth-of-type(even) .dtd-txt{text-align:right;justify-self:end}
+    .dtd-step:nth-of-type(even) .dtd-txt p{margin-left:auto}
+    .dtd-step:nth-of-type(even) .dtd-note{transform:rotate(4deg);transform-origin:right bottom}
+    .dtd-txt{max-width:88%}
   }
   @media(max-width:900px){
     .hero h1{max-width:none}
@@ -2330,10 +2339,15 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
         var y=h.top-t.top+h.height*0.45, top=r.top-t.top, bot=r.bottom-t.top;
         var nxt=steps[i+1]?steps[i+1].getBoundingClientRect().top-t.top:null;
         if(smal){
-          if(i===0) p.push([12,y-70]);
-          p.push([10,y]);
-          if(nxt!==null) p.push([i%2?4:28,(bot+nxt)/2]);
-          else p.push([16,bot-10]);
+          // gsm: zigzag. Elke stap staat afwisselend links/rechts; de lijn loopt langs
+          // de kant van de stap en zwaait in de ruimte tussen twee stappen naar de overkant.
+          var links=(i%2===0), xs=links?7:w-7, xo=links?w-7:7;
+          if(i===0) p.push([xs,top+24]);
+          p.push([xs,y]);
+          if(nxt!==null){
+            var mid=(bot+nxt)/2, half=(nxt-bot)/2;
+            p.push([xs,bot+half*0.25],[w/2,mid],[xo,nxt-half*0.25],[xo,nxt+30]);
+          } else p.push([xs,bot-12]);
           return;
         }
         var ax=(i%2===0)?h.right-t.left+28:h.left-t.left-28;   // naast de kop, aan de kant van de middengang
