@@ -10,8 +10,8 @@
 <link rel="icon" type="image/png" sizes="96x96" href="images/favicon-96.png">
 <link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
-<link rel="preload" href="fonts/lobster.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/lora.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/libre-baskerville.woff2" as="font" type="font/woff2" crossorigin>
 <script>/* thema herstellen vóór het tekenen, anders flitst de pagina even wit */
 try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.setAttribute('data-theme','dark'); }catch(e){}</script>
 <link rel="canonical" href="https://www.lamiapizzeria.be/">
@@ -181,10 +181,12 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
 }
 </script>
 <style>
-  @font-face{font-family:'Lobster';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/lobster.woff2) format('woff2')}
+  @font-face{font-family:'Fraunces';font-style:normal;font-weight:600 900;font-display:swap;src:url(fonts/fraunces.woff2) format('woff2')}
+  @font-face{font-family:'Bodoni Moda';font-style:normal;font-weight:400 900;font-display:swap;src:url(fonts/bodoni-moda.woff2) format('woff2')}
+  @font-face{font-family:'Libre Baskerville';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/libre-baskerville.woff2) format('woff2')}
+  @font-face{font-family:'Libre Baskerville';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/libre-baskerville-italic.woff2) format('woff2')}
+  @font-face{font-family:'Oswald';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/oswald.woff2) format('woff2')}
   @font-face{font-family:'Permanent Marker';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/permanent-marker.woff2) format('woff2')}
-  @font-face{font-family:'Lora';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/lora.woff2) format('woff2')}
-  @font-face{font-family:'Lora';font-style:italic;font-weight:400 700;font-display:swap;src:url(fonts/lora-italic.woff2) format('woff2')}
   /* ---- Licht thema = standaard (wit + rood) ---- */
   :root{
     --ink:#ffffff;         /* paginagrond */
@@ -229,13 +231,13 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
   body{
-    font-family:'Lora',"Segoe UI",Helvetica,Arial,sans-serif;
+    font-family:'Libre Baskerville',"Segoe UI",Helvetica,Arial,sans-serif;
     color:var(--cream);
     background:var(--ink);
     line-height:1.6;
     -webkit-font-smoothing:antialiased;
   }
-  h1,h2,h3,.brand-text{font-family:'Lobster','Arial Narrow',Impact,sans-serif;font-weight:400;letter-spacing:.5px;text-transform:uppercase;line-height:1.05}
+  h1,h2,h3,.brand-text{font-family:'Fraunces','Arial Narrow',Impact,sans-serif;font-weight:400;letter-spacing:.5px;text-transform:uppercase;line-height:1.05}
   a{color:inherit;text-decoration:none}
   .wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
   .btn{
@@ -312,7 +314,7 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
     font-size:.72rem;font-weight:700;color:var(--gold);margin-bottom:1.1rem}
   .eyebrow::before,.eyebrow::after{content:"";width:30px;height:1px;background:var(--gold);opacity:.55}
   /* eyebrow binnen de h1: zelfde look als ervoor, maar telt mee als kop voor Google */
-  h1 .eyebrow{display:flex;justify-content:center;font-family:'Lora',"Segoe UI",Helvetica,Arial,sans-serif;line-height:1.4;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+  h1 .eyebrow{display:flex;justify-content:center;font-family:'Libre Baskerville',"Segoe UI",Helvetica,Arial,sans-serif;line-height:1.4;text-shadow:0 1px 8px rgba(0,0,0,.6)}
   .hero h1{font-size:clamp(3.4rem,10vw,7rem);line-height:.98;letter-spacing:1px;color:var(--coral);margin-bottom:.7rem;text-shadow:0 2px 20px rgba(0,0,0,.5)}
   .hero .tagline{font-size:clamp(1.05rem,2.6vw,1.4rem);color:#f6ede0;margin-bottom:.4rem;font-style:italic}
   .hero p.lead{font-size:1.02rem;max-width:560px;margin:0 auto 2rem;color:#dccdbb}
@@ -509,7 +511,7 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
   .oi-info{flex:1;min-width:0}
   .oi .oi-name{font-weight:700;color:var(--cream);font-size:.94rem}
   .oi .oi-price{color:var(--muted);font-size:.76rem}
-  .pop{display:inline-block;font-family:'Lobster',sans-serif;font-size:.6rem;letter-spacing:.06em;color:#fff;background:var(--red);border-radius:4px;padding:.12rem .4rem .05rem;margin-left:.45rem;vertical-align:middle}
+  .pop{display:inline-block;font-family:'Fraunces',sans-serif;font-size:.6rem;letter-spacing:.06em;color:#fff;background:var(--red);border-radius:4px;padding:.12rem .4rem .05rem;margin-left:.45rem;vertical-align:middle}
   .oi-size{background:var(--ink);border:1px solid var(--line);color:var(--cream);border-radius:8px;padding:.4rem .4rem;font-family:inherit;font-size:.78rem;cursor:pointer;flex:none}
   .oi-size:focus{outline:none;border-color:var(--gold)}
   /* category filter (Frituur-stijl) */
@@ -561,7 +563,7 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
   .promo-pop .pp-close:hover{color:var(--coral)}
   .promo-pop .pp-head{display:flex;align-items:center;gap:.65rem;margin-bottom:.6rem;padding-right:1.3rem}
   .promo-pop .pp-ic{font-size:2rem;flex:none}
-  .promo-pop .pp-title{font-family:'Lobster',sans-serif;text-transform:uppercase;color:var(--yellow);font-size:1.35rem;letter-spacing:.02em;line-height:1.05}
+  .promo-pop .pp-title{font-family:'Fraunces',sans-serif;text-transform:uppercase;color:var(--yellow);font-size:1.35rem;letter-spacing:.02em;line-height:1.05}
   .promo-pop .pp-text{color:var(--muted);font-size:.9rem;line-height:1.4;margin-bottom:1rem}
   .promo-pop .pp-dots{display:flex;justify-content:center;gap:.45rem;margin:.1rem 0 1rem}
   .promo-pop .pp-dot{width:7px;height:7px;border-radius:50%;background:var(--line);transition:background .2s}
@@ -572,7 +574,7 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
   .promo-pop .pp-list::-webkit-scrollbar{width:8px}
   .promo-pop .pp-list::-webkit-scrollbar-thumb{background:var(--line);border-radius:6px}
   .promo-pop .pp-list::-webkit-scrollbar-track{background:transparent}
-  .promo-pop .pp-sub{font-family:'Lobster',sans-serif;text-transform:uppercase;letter-spacing:.03em;color:var(--muted);font-size:.75rem;margin:.3rem 0 .1rem}
+  .promo-pop .pp-sub{font-family:'Fraunces',sans-serif;text-transform:uppercase;letter-spacing:.03em;color:var(--muted);font-size:.75rem;margin:.3rem 0 .1rem}
   .promo-pop .pp-deal{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem;border-bottom:1px solid var(--line);padding-bottom:.45rem}
   .promo-pop .pp-deal b{color:var(--cream);font-size:.88rem;display:block}
   .promo-pop .pp-deal small{color:var(--muted-2);font-size:.74rem;line-height:1.25;display:block}
@@ -686,7 +688,7 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
   .t-honey{width:12px;height:12px;border-radius:55% 45% 50% 50%/50% 55% 45% 50%;background:radial-gradient(circle at 38% 32%,rgba(250,205,80,.95),rgba(205,140,20,.75));box-shadow:inset 2px 2px 2px rgba(255,240,190,.7)}
   .pb-hint{color:var(--muted-2);font-size:.8rem;margin-top:.9rem}
   .pb-group{margin-bottom:1rem}
-  .pb-group h4{font-family:'Lobster',sans-serif;text-transform:uppercase;color:var(--coral);font-size:.95rem;letter-spacing:.5px;margin-bottom:.55rem}
+  .pb-group h4{font-family:'Fraunces',sans-serif;text-transform:uppercase;color:var(--coral);font-size:.95rem;letter-spacing:.5px;margin-bottom:.55rem}
   .pb-chips{display:flex;flex-wrap:wrap;gap:.5rem}
   .pb-chip{display:inline-flex;align-items:center;gap:.35rem;border:1px solid var(--line);background:var(--ink);color:var(--cream);font-weight:600;font-size:.83rem;padding:.45rem .8rem;border-radius:999px;cursor:pointer;transition:background .15s,border-color .15s;user-select:none}
   .pb-chip:hover{border-color:var(--gold)}
@@ -695,7 +697,7 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
   .pb-chip .pb-pr{font-size:.72rem;opacity:.7}
   .pb-summary{margin-top:1rem;border-top:1px solid var(--line);padding-top:1rem}
   .pb-chosen{font-size:.85rem;color:var(--muted);margin-bottom:.7rem;min-height:1.1rem}
-  .pb-total{display:flex;justify-content:space-between;align-items:baseline;font-family:'Lobster',sans-serif;text-transform:uppercase;font-size:1.35rem;color:var(--cream);margin-bottom:.8rem}
+  .pb-total{display:flex;justify-content:space-between;align-items:baseline;font-family:'Fraunces',sans-serif;text-transform:uppercase;font-size:1.35rem;color:var(--cream);margin-bottom:.8rem}
   .pb-total span{color:var(--gold)}
   .pb-add{width:100%;justify-content:center}
 
@@ -709,7 +711,7 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
   .prod-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .15s,transform .15s}
   .prod-card:hover{border-color:var(--coral);transform:translateY(-3px)}
   .pc-img{aspect-ratio:4/3;background-size:cover;background-position:center;position:relative;border-bottom:1px solid var(--line)}
-  .pc-tag{position:absolute;top:.55rem;left:.55rem;font-family:'Lobster',sans-serif;letter-spacing:.04em;font-size:.66rem;text-transform:uppercase;color:#fff;background:var(--red);padding:.2rem .5rem .1rem;border-radius:5px;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+  .pc-tag{position:absolute;top:.55rem;left:.55rem;font-family:'Fraunces',sans-serif;letter-spacing:.04em;font-size:.66rem;text-transform:uppercase;color:#fff;background:var(--red);padding:.2rem .5rem .1rem;border-radius:5px;box-shadow:0 2px 6px rgba(0,0,0,.4)}
   .pc-body{padding:.8rem .85rem;display:flex;flex-direction:column;gap:.3rem;flex:1}
   .pc-name{font-weight:700;color:var(--cream);font-size:.98rem}
   .pc-desc{font-size:.78rem;color:var(--muted);flex:1}
@@ -738,7 +740,7 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
   .cm.on{border-color:var(--gold);color:var(--gold);background:rgba(230,178,76,.12)}
   .cart-tot{border-top:1px solid var(--line);padding-top:.8rem}
   .ct-row{display:flex;justify-content:space-between;font-size:.9rem;color:var(--muted);padding:.2rem 0}
-  .ct-total{color:var(--cream);font-family:'Lobster',sans-serif;text-transform:uppercase;font-size:1.25rem;margin-top:.3rem}
+  .ct-total{color:var(--cream);font-family:'Fraunces',sans-serif;text-transform:uppercase;font-size:1.25rem;margin-top:.3rem}
   .ct-total span:last-child{color:var(--gold)}
   .cart-checkout{width:100%;justify-content:center;margin-top:1rem}
   .cart-checkout:disabled{opacity:.45;cursor:not-allowed;transform:none}
@@ -759,7 +761,7 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
   .ov-img{width:74px;height:74px;border-radius:12px;background-size:cover;background-position:center;flex:none;border:1px solid var(--line)}
   .ov-hd h3{margin:0;font-size:1.3rem}.ov-hd p{color:var(--muted);font-size:.85rem}
   .opt-grp{margin-bottom:1rem}
-  .opt-grp h4{font-family:'Lobster',sans-serif;text-transform:uppercase;color:var(--cream);font-size:.85rem;letter-spacing:.5px;margin-bottom:.5rem}
+  .opt-grp h4{font-family:'Fraunces',sans-serif;text-transform:uppercase;color:var(--cream);font-size:.85rem;letter-spacing:.5px;margin-bottom:.5rem}
   .opt-seg{display:flex;gap:.5rem;flex-wrap:wrap}
   .opt-seg button{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:9px;padding:.5rem .9rem;font-weight:600;font-size:.85rem;cursor:pointer;transition:.15s}
   .opt-seg button.on{border-color:var(--gold);color:var(--gold);background:rgba(230,178,76,.12)}
@@ -791,7 +793,7 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
   .cr{display:flex;justify-content:space-between;font-size:.88rem;color:var(--cream);padding:.25rem 0}
   .cr small{color:var(--muted)}
   .cr-sub{color:var(--muted);border-top:1px dashed var(--line);margin-top:.3rem;padding-top:.5rem}
-  .cr-tot{font-family:'Lobster',sans-serif;text-transform:uppercase;font-size:1.15rem;color:var(--cream);border-top:1px solid var(--line);margin-top:.3rem;padding-top:.5rem}
+  .cr-tot{font-family:'Fraunces',sans-serif;text-transform:uppercase;font-size:1.15rem;color:var(--cream);border-top:1px solid var(--line);margin-top:.3rem;padding-top:.5rem}
   .cr-tot span:last-child{color:var(--gold)}
   .co-submit{width:100%;justify-content:center}
   .co-note{font-size:.74rem;color:var(--muted-2);text-align:center;margin-top:.7rem}
@@ -825,14 +827,14 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.09'/%3E%3C/svg%3E")}
   .tex-paper{position:relative}.tex-paper>*{position:relative;z-index:1}
   /* Stamps / stickers */
-  .stamp{position:absolute;z-index:2;font-family:'Lobster',sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--yellow);border:2px solid var(--yellow);border-radius:6px;padding:.3rem .6rem .2rem;font-size:.8rem;line-height:1;background:rgba(20,17,16,.25);box-shadow:0 3px 12px rgba(0,0,0,.35);opacity:.92;pointer-events:none}
+  .stamp{position:absolute;z-index:2;font-family:'Fraunces',sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--yellow);border:2px solid var(--yellow);border-radius:6px;padding:.3rem .6rem .2rem;font-size:.8rem;line-height:1;background:rgba(20,17,16,.25);box-shadow:0 3px 12px rgba(0,0,0,.35);opacity:.92;pointer-events:none}
   .stamp.round{width:98px;height:98px;border-radius:50%;border-style:double;border-width:3px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:.9rem;padding:0}
   /* Gele knop + sterkere CTA's */
   .btn-yellow{background:var(--yellow);color:#1a1206;text-transform:uppercase;font-weight:800;letter-spacing:.04em}
   .btn-yellow:hover{background:#ffd83a}
   .btn-primary{text-transform:uppercase;letter-spacing:.03em;font-weight:800}
   /* Productkaart als take-away menu-ticket */
-  .pc-price{background:var(--yellow);color:#1a1206;font-family:'Lobster',sans-serif;letter-spacing:.02em;padding:.12rem .5rem .02rem;border-radius:5px;font-size:1rem;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+  .pc-price{background:var(--yellow);color:#1a1206;font-family:'Fraunces',sans-serif;letter-spacing:.02em;padding:.12rem .5rem .02rem;border-radius:5px;font-size:1rem;box-shadow:0 2px 6px rgba(0,0,0,.35)}
   .prod-card{box-shadow:0 10px 26px -16px rgba(0,0,0,.65)}
   .pc-tag{background:var(--red);transform:rotate(-3deg)}
   .pc-add{text-transform:uppercase;font-weight:800;letter-spacing:.03em}
@@ -860,7 +862,7 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
   /* Gast / account keuze */
   .auth-cards{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:.5rem}
   .auth-card{border:1px solid var(--line);border-radius:14px;padding:1.4rem 1.3rem;background:var(--panel);display:flex;flex-direction:column}
-  .auth-card h4{font-family:'Lobster',sans-serif;text-transform:uppercase;color:var(--coral);font-size:1.15rem;letter-spacing:.4px;margin-bottom:.3rem}
+  .auth-card h4{font-family:'Fraunces',sans-serif;text-transform:uppercase;color:var(--coral);font-size:1.15rem;letter-spacing:.4px;margin-bottom:.3rem}
   .auth-card .ac-sub{color:var(--muted);font-size:.85rem;margin-bottom:.9rem}
   .auth-card ul{list-style:none;padding:0;margin:0 0 1rem;text-align:left;flex:1}
   .auth-card ul li{font-size:.85rem;color:var(--cream);padding:.25rem 0 .25rem 1.3rem;position:relative}
@@ -989,13 +991,13 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
   .deal-card:hover{transform:translateY(-4px);box-shadow:var(--sh)}
   .deal-card .dc-img{aspect-ratio:4/3;background-size:cover;background-position:center;position:relative}
   .deal-card .dc-badge{position:absolute;top:.8rem;left:.8rem;background:var(--red);color:#fff;
-    font-family:'Lobster',sans-serif;letter-spacing:.05em;text-transform:uppercase;font-size:.72rem;
+    font-family:'Fraunces',sans-serif;letter-spacing:.05em;text-transform:uppercase;font-size:.72rem;
     padding:.3rem .65rem .2rem;border-radius:6px;box-shadow:0 3px 10px rgba(0,0,0,.25)}
   .deal-card .dc-body{padding:1.15rem 1.25rem 1.35rem;flex:1;display:flex;flex-direction:column;gap:.35rem}
   .deal-card h3{font-size:1.2rem;color:var(--cream)}
   .deal-card .dc-desc{font-size:.87rem;color:var(--muted);flex:1}
   .deal-card .dc-foot{display:flex;align-items:center;justify-content:space-between;gap:.8rem;margin-top:.7rem}
-  .deal-card .dc-price{font-family:'Lobster',sans-serif;font-size:1.75rem;color:var(--red);line-height:1}
+  .deal-card .dc-price{font-family:'Fraunces',sans-serif;font-size:1.75rem;color:var(--red);line-height:1}
   .deal-card .dc-btn{background:var(--red);color:#fff;font-weight:800;text-transform:uppercase;
     letter-spacing:.03em;font-size:.78rem;padding:.6rem 1.1rem;border-radius:999px;white-space:nowrap}
   .deal-card .dc-btn:hover{background:var(--red-dark)}
@@ -1112,7 +1114,7 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
   .hero::before{background:linear-gradient(90deg,rgba(12,9,8,.86) 0%,rgba(12,9,8,.62) 45%,rgba(12,9,8,.15) 100%)}
   .hero::after{display:none}
   .hero h1{font-size:clamp(3.6rem,10vw,6rem);line-height:.9;letter-spacing:.005em;color:#fff;text-shadow:none;margin-bottom:1.1rem;max-width:12ch}
-  .hero .h1-sub{display:block;font-family:'Lora',"Segoe UI",Helvetica,Arial,sans-serif;font-weight:700;font-size:clamp(1rem,2.2vw,1.25rem);
+  .hero .h1-sub{display:block;font-family:'Libre Baskerville',"Segoe UI",Helvetica,Arial,sans-serif;font-weight:700;font-size:clamp(1rem,2.2vw,1.25rem);
     text-transform:none;letter-spacing:0;color:var(--yellow);margin-top:.9rem;line-height:1.3}
   .hero .tagline{font-style:normal;font-weight:700;color:#fff;text-shadow:none;margin-bottom:.6rem}
   .hero p.lead{margin:0 0 2rem;max-width:52ch;color:#e9e1da;text-shadow:none;font-size:1.08rem}
@@ -1135,7 +1137,7 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
   .promos .slider-nav button:hover{background:#fff;color:var(--red)}
   /* ---- menukaart ---- */
   .m-acc{box-shadow:none;border-radius:var(--radius)}
-  .m-acc>summary.m-cat{font-family:'Lobster','Arial Narrow',Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em;font-size:1.35rem;color:var(--cream)}
+  .m-acc>summary.m-cat{font-family:'Fraunces','Arial Narrow',Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em;font-size:1.35rem;color:var(--cream)}
   .m-acc>summary.m-cat:hover{color:var(--red)}
   /* ---- verhaal: zwart blok ---- */
   .story{background:var(--night);color:#ece4dd}
@@ -1226,7 +1228,7 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
   #menu .m-acc>summary.m-cat{position:relative;padding:1.6rem 4.2rem 1.6rem 0;font-size:clamp(1.9rem,4.6vw,3rem);line-height:1;color:var(--cream);letter-spacing:.01em;
     transition:color .15s ease}
   #menu .m-acc>summary.m-cat::after{content:"+";position:absolute;right:0;top:50%;margin:0;transform:translateY(-50%);width:2.6rem;height:2.6rem;border:2px dashed currentColor;border-radius:50%;
-    display:flex;align-items:center;justify-content:center;font-family:'Lora',sans-serif;font-size:1.4rem;font-weight:700;color:var(--cream);transition:none}
+    display:flex;align-items:center;justify-content:center;font-family:'Libre Baskerville',sans-serif;font-size:1.4rem;font-weight:700;color:var(--cream);transition:none}
   #menu .m-acc>summary.m-cat:hover{color:var(--red)}
   #menu .m-acc[open]>summary.m-cat{color:#fff;border-bottom:0;padding:clamp(3.2rem,9vw,5rem) 4.6rem clamp(1.4rem,3vw,2rem) 1.6rem;margin-top:1.2rem;
     background:linear-gradient(90deg,rgba(12,9,8,.82) 0%,rgba(12,9,8,.45) 55%,rgba(12,9,8,.15) 100%),var(--bnr) center/cover no-repeat #1b1512}
@@ -1237,7 +1239,7 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
   #menu .m-row>div:not(.m-name):not(.m-price){display:contents}
   #menu .m-row::before{content:"";grid-column:2;grid-row:1;border-bottom:2px dotted var(--line);transform:translateY(-.3em);min-width:1rem}
   #menu .m-row .m-name{grid-column:1;grid-row:1;font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:.98rem;color:var(--cream)}
-  #menu .m-row .m-price{grid-column:3;grid-row:1;font-family:'Lora',Georgia,'Times New Roman',serif;font-weight:800;font-size:.98rem;color:var(--cream)}
+  #menu .m-row .m-price{grid-column:3;grid-row:1;font-family:'Libre Baskerville',Georgia,'Times New Roman',serif;font-weight:800;font-size:.98rem;color:var(--cream)}
   #menu .m-row .m-desc{grid-column:1/-1;grid-row:2;font-style:italic;font-size:.9rem;color:var(--muted);margin-top:.2rem;max-width:46ch}
   #menu .m-row{row-gap:0;line-height:1.35}
   #menu .m-row .m-desc{margin-top:.15rem;line-height:1.45}
@@ -1247,10 +1249,10 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
   #menu .byo-sizes span{border-radius:4px;background:transparent}
   @media(max-width:760px){#menu .m-acc .m-cols{gap:0}#menu .m-acc[open]>summary.m-cat{padding-left:1rem;padding-right:4rem}#menu .m-acc[open]>summary.m-cat::after{right:.9rem}}
 
-  /* ===== Lettertype 12/2026: Lobster voor titels (gewone letters), Lora voor tekst ===== */
+  /* ===== Lettertype 12/2026: Fraunces voor titels (gewone letters), 'Libre Baskerville' voor tekst ===== */
   h1,h2,h3,.m-cat,summary.m-cat,.dtd-h,.menu-sec-title,.ob-heading,.deal-name,.section-head h2,.cta-band h2{text-transform:none;letter-spacing:0;font-weight:400;line-height:1.08}
-  .pop,.dc-badge,.pc-tag,.si-tag{font-family:'Lora',Georgia,'Times New Roman',serif;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
-  .dc-price,.deal-price,.pc-price,.m-price{font-family:'Lora',Georgia,'Times New Roman',serif;font-weight:800;letter-spacing:0}
+  .pop,.dc-badge,.pc-tag,.si-tag{font-family:'Libre Baskerville',Georgia,'Times New Roman',serif;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+  .dc-price,.deal-price,.pc-price,.m-price{font-family:'Libre Baskerville',Georgia,'Times New Roman',serif;font-weight:800;letter-spacing:0}
 
   .hero h1{font-size:clamp(2.8rem,7.4vw,4.8rem);max-width:11ch}
   .section-head h2,.story .story-text h2,.cta-band h2{font-size:clamp(2.1rem,4.8vw,3.4rem);line-height:1.08}
@@ -1291,6 +1293,14 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
   .promo-pop .pp-ic{display:none}
   .promo-pop .pp-title{text-transform:none;letter-spacing:0}
   button,input,select,textarea{font-family:inherit}
+  /* ===== Lettertype 12/2026 v3: titels Fraunces (gratis stand-in voor ITC Benguiat), pizzanamen Bodoni Moda, tekst Libre Baskerville, navigatie en knoppen Oswald ===== */
+  body{font-family:'Libre Baskerville',Georgia,'Times New Roman',serif}
+  h1,h2,h3,.m-cat,summary.m-cat,.dtd-h,.menu-sec-title,.ob-heading,.section-head h2,.cta-band h2,.cart h3,.ov-hd h3,.ov-box h3,.pp-title{font-family:'Fraunces',Georgia,serif;font-weight:800;font-variation-settings:'SOFT' 100,'WONK' 1;letter-spacing:-.005em;text-transform:none}
+  .pc-name,.m-name,.dp-tile b,.dp-txt b,.deal-name,.deal-card h3,#optName{font-family:'Bodoni Moda',Didot,'Times New Roman',serif;font-weight:700;letter-spacing:0;text-transform:none}
+  .m-name{text-transform:uppercase;letter-spacing:.05em}
+  .pc-desc,.m-desc,.dp-tile small,#optDesc{font-family:'Libre Baskerville',Georgia,'Times New Roman',serif}
+  .nav-links a,.nav-links button,.btn,.cf,.ob-label,.ob-toggle button,.cart-mode button,.co-mode button,.fab,.dp-drink,.pp-btn,.pc-add:not(.pc-plus),#optAdd{font-family:'Oswald','Arial Narrow',Arial,sans-serif;font-weight:500;letter-spacing:.05em;text-transform:uppercase}
+  .cf{font-size:1.02rem}
 </style>
 <meta name="twitter:image" content="https://www.lamiapizzeria.be/images/hero.jpg">
 <script src="analytics.js" defer></script>
