@@ -569,6 +569,13 @@ var MIME = {
   '.mp4': 'video/mp4', '.webm': 'video/webm'
 };
 // Enkel deze extensies zijn publiek serveerbaar (blokkeert .db, .key, .json, .md, Dockerfile, …)
+/* eigen 404-pagina in de huisstijl (404.html) */
+function stuur404(res) {
+  fs.readFile(path.join(ROOT, '404.html'), function (e4, b4) {
+    res.writeHead(404, { 'Content-Type': (e4 ? 'text/plain' : 'text/html') + '; charset=utf-8', 'Cache-Control': 'no-store' });
+    res.end(e4 ? 'Niet gevonden' : b4);
+  });
+}
 var SERVE_EXT = { '.html': 1, '.js': 1, '.css': 1, '.png': 1, '.jpg': 1, '.jpeg': 1, '.svg': 1, '.ico': 1, '.webp': 1, '.woff': 1, '.woff2': 1, '.mp4': 1, '.webm': 1 };
 // Deze mappen bevatten interne bestanden en worden nooit geserveerd
 var BLOCK_DIR = { data: 1, lib: 1, node_modules: 1, '.git': 1, tools: 1 };
@@ -600,10 +607,17 @@ function serveStatic(req, res, urlPath) {
   var ext = path.extname(file).toLowerCase();
   // beveiliging: geen interne mappen, verborgen bestanden, de server zelf, of niet-publieke types
   if (BLOCK_DIR[first] || base.charAt(0) === '.' || base === 'server.js' || !SERVE_EXT[ext]) {
+    if (ext === '' && !BLOCK_DIR[first] && base.charAt(0) !== '.') return stuur404(res); // onbekende pagina
     res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }); return res.end('Niet gevonden');
   }
   fs.stat(file, function (err, st) {
-    if (err || !st.isFile()) { res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }); return res.end('Niet gevonden'); }
+    if (err || !st.isFile()) {
+      // pagina's: eigen 404 in de huisstijl ("Niemand heeft iets gezien."); de rest: korte tekst
+      if (ext === '.html' || ext === '') {
+        return stuur404(res);
+      }
+      res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }); return res.end('Niet gevonden');
+    }
     // pagina's en code niet cachen → na een update toont de kassa/terminal meteen de nieuwste versie.
     // afbeeldingen/fonts mogen kort gecachet worden (schelen bandbreedte, veranderen zelden).
     var noCache = (ext === '.html' || ext === '.js' || ext === '.css');

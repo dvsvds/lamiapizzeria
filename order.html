@@ -1136,6 +1136,11 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
   .nav-links a,.nav-links button,.btn,.cf,.ob-label,.ob-toggle button,.cart-mode button,.co-mode button,.fab,.dp-drink,.pp-btn,.pc-add:not(.pc-plus),#optAdd{font-family:'Oswald','Arial Narrow',Arial,sans-serif;font-weight:500;letter-spacing:.05em;text-transform:uppercase}
   .cf{font-size:1.02rem}
   .orderbar .ob-label,:root[data-theme=dark] .orderbar .ob-label{font-family:'Oswald','Arial Narrow',Arial,sans-serif;font-weight:500;letter-spacing:.08em}
+
+  @font-face{font-family:'Permanent Marker';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/permanent-marker.woff2) format('woff2')}
+  /* ===== La Famiglia: knipoog-zinnetjes bij de maffiapizza's ===== */
+  .m-quip,.pc-quip{display:block;font-family:'Permanent Marker','Comic Sans MS',cursive;font-style:normal;color:var(--red);font-size:.86rem;line-height:1.3;letter-spacing:.01em;margin:.15rem 0 .2rem}
+  .pc-quip{font-size:.8rem;margin:.1rem 0 .25rem}
 </style>
 <meta name="twitter:image" content="https://www.lamiapizzeria.be/images/hero.jpg">
 <script src="analytics.js" defer></script>
@@ -1640,12 +1645,14 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
       });
     }
     // één productkaart (met 'Vanaf' bij producten met meerdere maten)
+    // La Famiglia: eigen knipoog-zinnetje bij de pizza's met een maffianaam
+    var FAMIGLIA={"Soprano":"Het hoofd van de familie.","Godfather":"De Don van de kaart. Hier zeg je geen nee tegen.","Al Capone":"Pittig. Laat geen getuigen achter.","Gotti Tuna":"De teflon-tonijn: niets blijft plakken, behalve de kaas.","Taxi Driver":"Stap in. Ham, ananas en corn rijden mee.","Bronx":"Recht uit de buurt, zonder omwegen.","Familiedeal":"De hele familie aan tafel. Niemand gaat met honger naar huis."};
     function cardHtml(p){
       var base=surCat(p.c)&&mode==='leveren'?p.price+PIZZA_SURCHARGE:p.price;
       var from=(p.sz && p.sz.length>1);
       return '<div class="prod-card" data-id="'+p.id+'">'+
         '<div class="pc-img" style="background-image:url('+imgUrl(p.img)+')">'+(p.tag?'<span class="pc-tag">'+p.tag+'</span>':'')+'</div>'+
-        '<div class="pc-body"><div class="pc-name">'+esc(p.name)+'</div><div class="pc-desc">'+esc(p.desc)+'</div>'+
+        '<div class="pc-body"><div class="pc-name">'+esc(p.name)+'</div>'+(FAMIGLIA[p.name]?'<span class="pc-quip">'+FAMIGLIA[p.name]+'</span>':'')+'<div class="pc-desc">'+esc(p.desc)+'</div>'+
         '<div class="pc-foot"><span class="pc-price">'+(from?'<span class="pc-from">Vanaf</span>':'')+fmt(base)+'</span>'+
         '<button type="button" class="pc-add pc-plus" data-id="'+p.id+'" aria-label="'+(document.documentElement.getAttribute('data-lang')==='en'?'Add ':'Voeg toe: ')+esc(p.name)+'">'+
         '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button></div></div></div>';
@@ -2190,7 +2197,7 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
         .then(function(j){
           if(j && j.pay_status==='paid'){
             $('#confNum').textContent=j.no||'';
-            $('#confEta').innerHTML='<b>Betaald ✓</b> — je bestelling is bevestigd en wordt klaargemaakt.';
+            $('#confEta').innerHTML='<b>Betaald ✓</b> — het is geregeld: je bestelling wordt nu klaargemaakt. Capisce? 🍕';
             $('#confSum').innerHTML='';
             confOv.classList.add('open'); confOv.setAttribute('aria-hidden','false');
             try{ cart=[]; renderCart(); }catch(e){}
@@ -2629,6 +2636,7 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
   (function(){ var E=/(?:\p{Extended_Pictographic}\uFE0F?(?:\u200D\p{Extended_Pictographic}\uFE0F?)*)\s*/gu;
     Object.keys(DICT).forEach(function(k){ var nk=k.replace(E,'').trim(); if(nk&&nk!==k&&DICT[nk]===undefined) DICT[nk]=String(DICT[k]).replace(E,'').trim(); }); })();
   if(DICT['bestel nu']===undefined) DICT['bestel nu']='Order now';
+  [["het hoofd van de familie.","The head of the family."],["de don van de kaart. hier zeg je geen nee tegen.","The Don of the menu. You don’t say no to this one."],["pittig. laat geen getuigen achter.","Spicy. Leaves no witnesses."],["de teflon-tonijn: niets blijft plakken, behalve de kaas.","The Teflon tuna: nothing sticks, except the cheese."],["stap in. ham, ananas en corn rijden mee.","Get in. Ham, pineapple and corn are riding along."],["recht uit de buurt, zonder omwegen.","Straight from the neighbourhood, no detours."],["de hele familie aan tafel. niemand gaat met honger naar huis.","The whole family at the table. Nobody goes home hungry."],["— het is geregeld: je bestelling wordt nu klaargemaakt. capisce? 🍕","— it’s all taken care of: your order is being prepared now. Capisce? 🍕"]].forEach(function(p){ if(DICT[p[0]]===undefined) DICT[p[0]]=p[1]; });
   [['kies…','Choose…'],['pizza 1','Pizza 1'],['pizza 2','Pizza 2'],['pizza 3','Pizza 3'],['pizza 4','Pizza 4']].forEach(function(p){ if(DICT[p[0]]===undefined) DICT[p[0]]=p[1]; });
   var PLACE = {
     "Naam":"Name","Telefoonnummer":"Phone number","Leveradres (straat, nr, postcode)":"Delivery address (street, no, postcode)",
