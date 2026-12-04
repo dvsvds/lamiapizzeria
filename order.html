@@ -1075,6 +1075,37 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
   .deal-price{font-size:1rem}
   .cart h3{font-size:1.35rem}
   .ov-hd h3{font-size:1.4rem}
+
+  /* ===== Dealkiezer: pizza's kiezen met tegels i.p.v. dropdowns ===== */
+  .opt-grp h4{font-family:'Rubik','Segoe UI',Helvetica,Arial,sans-serif;font-weight:800;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .dp-slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.5rem;margin-bottom:.8rem}
+  .dp-slot{display:flex;align-items:center;gap:.55rem;text-align:left;background:var(--panel);border:2px dashed var(--line);border-radius:8px;padding:.45rem .55rem;
+    color:var(--cream);cursor:pointer;font:inherit;min-width:0;transition:border-color .15s ease,background-color .15s ease}
+  .dp-slot.vol{border-style:solid}
+  .dp-slot.on{border-color:var(--red);border-style:solid;background:color-mix(in srgb,var(--red) 7%,var(--panel))}
+  .dp-thumb{width:40px;height:40px;border-radius:6px;flex:none;background:var(--ink-2) center/cover no-repeat}
+  .dp-slot:not(.vol) .dp-thumb{background-image:none;border:1px solid var(--line)}
+  .dp-txt{display:flex;flex-direction:column;min-width:0;line-height:1.2}
+  .dp-txt small{font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+  .dp-slot.on .dp-txt small{color:var(--red)}
+  .dp-txt b{font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dp-slot:not(.vol) .dp-txt b{color:var(--muted);font-weight:600}
+  .dp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.55rem;max-height:min(340px,42vh);overflow-y:auto;overscroll-behavior:contain;padding:2px 4px 4px 2px}
+  .dp-tile{position:relative;display:flex;flex-direction:column;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden;
+    padding:0 0 .5rem;cursor:pointer;font:inherit;color:var(--cream);transition:border-color .15s ease,box-shadow .15s ease}
+  .dp-tile:hover{border-color:var(--cream)}
+  .dp-tile.hier{border-color:var(--red);box-shadow:0 0 0 2px var(--red)}
+  .dp-img{display:block;aspect-ratio:16/10;background:var(--ink-2) center/cover no-repeat;margin-bottom:.4rem}
+  .dp-tile b{font-size:.84rem;font-weight:800;padding:0 .5rem;line-height:1.2}
+  .dp-tile small{font-size:.7rem;color:var(--muted);padding:.1rem .5rem 0;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .dp-cnt{position:absolute;top:.35rem;right:.35rem;background:var(--red);color:#fff;font-weight:800;font-size:.72rem;border-radius:4px;padding:.1rem .35rem}
+  .dp-cnt:empty{display:none}
+  .dp-drinks{display:flex;flex-wrap:wrap;gap:.4rem}
+  .dp-drink{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:.5rem .75rem;font:inherit;font-size:.85rem;font-weight:600;color:var(--cream);cursor:pointer}
+  .dp-drink:hover{border-color:var(--cream)}
+  .dp-drink.on{background:var(--red);border-color:var(--red);color:#fff}
+  .dp-slot:focus-visible,.dp-tile:focus-visible,.dp-drink:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+  @media(max-width:560px){.dp-grid{grid-template-columns:repeat(2,1fr)}.dp-slots{grid-template-columns:1fr 1fr}}
 </style>
 <meta name="twitter:image" content="https://www.lamiapizzeria.be/images/hero.jpg">
 <script src="analytics.js" defer></script>
@@ -1732,20 +1763,69 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
         h+='<div class="opt-grp"><h4>Formaat</h4><div class="opt-seg" data-role="dsize">'+
            DRINK_SIZES.map(function(s,i){return '<button type="button" data-i="'+i+'" class="'+(i===0?'on':'')+'">'+s.k+(s.d?' (+'+fmt(s.d).replace('€ ','€')+')':'')+'</button>';}).join('')+'</div></div>';
       } else if(p.t==='promo'){
-        var pizN=PRODUCTS.filter(function(x){return x.c==='pizza';}).map(function(x){return x.name;});
+        var pizP=PRODUCTS.filter(function(x){return x.c==='pizza';});
+        var pizN=pizP.map(function(x){return x.name;});
         var drN=PRODUCTS.filter(function(x){return x.c==='drink';}).map(function(x){return x.name;});
+        var nP=(p.pizzas||1);
         h+='<div class="opt-grp"><h4>Kies je pizza\'s</h4>';
-        for(var pk=0;pk<(p.pizzas||1);pk++){ h+='<select class="opt-sel" data-role="pizza"><option value="">Pizza '+(pk+1)+' kiezen…</option>'+pizN.map(function(nm){return '<option>'+nm+'</option>';}).join('')+'</select>'; }
+        for(var pk=0;pk<nP;pk++){ h+='<select class="opt-sel" data-role="pizza" hidden><option value="">Pizza '+(pk+1)+' kiezen…</option>'+pizN.map(function(nm){return '<option>'+nm+'</option>';}).join('')+'</select>'; }
+        // visuele kiezer: vakjes per pizza + tegels
+        h+='<div class="dp" id="dealPick"><div class="dp-slots">';
+        for(var sk=0;sk<nP;sk++){ h+='<button type="button" class="dp-slot'+(sk===0?' on':'')+'" data-k="'+sk+'"><span class="dp-thumb"></span><span class="dp-txt"><small>Pizza '+(sk+1)+'</small><b>Kies…</b></span></button>'; }
+        h+='</div><div class="dp-grid">'+pizP.map(function(x){
+          return '<button type="button" class="dp-tile" data-nm="'+esc(x.name)+'"><span class="dp-img" style="background-image:url('+imgUrl(x.img)+')"></span>'+
+                 '<span class="dp-cnt"></span><b>'+esc(x.name)+'</b><small>'+esc(x.desc||'')+'</small></button>';
+        }).join('')+'</div></div>';
         h+='</div>';
-        if(p.drink){ h+='<div class="opt-grp"><h4>Kies je drank</h4><select class="opt-sel" data-role="drink"><option value="">Drank kiezen…</option>'+drN.map(function(nm){return '<option>'+nm+'</option>';}).join('')+'</select></div>'; }
+        if(p.drink){ h+='<div class="opt-grp"><h4>Kies je drank</h4><select class="opt-sel" data-role="drink" hidden><option value="">Drank kiezen…</option>'+drN.map(function(nm){return '<option>'+nm+'</option>';}).join('')+'</select>'+
+          '<div class="dp-drinks">'+drN.map(function(nm){return '<button type="button" class="dp-drink" data-nm="'+esc(nm)+'">'+esc(nm)+'</button>';}).join('')+'</div></div>'; }
         if(p.side){ h+='<p class="opt-side">Inclusief: '+p.side+'</p>'; }
       }
       body.innerHTML=h;
+      if(p.t==='promo') koppelDealKiezer(body);
       ov.querySelectorAll('.opt-seg').forEach(function(seg){
         seg.addEventListener('click',function(e){var t=e.target.closest('button');if(!t)return;[].forEach.call(seg.children,function(c){c.classList.remove('on');});t.classList.add('on');ververseToppingPrijzen();optPrice();});
       });
       ov.querySelectorAll('.opt-chips input').forEach(function(c){c.addEventListener('change',optPrice);});
       ververseToppingPrijzen(); optPrice(); re(); ov.classList.add('open'); ov.setAttribute('aria-hidden','false');
+    }
+    // dealkiezer: tik een pizza → vult het actieve vakje en springt naar het volgende lege vakje
+    function koppelDealKiezer(body){
+      var dp=body.querySelector('#dealPick'); if(!dp) return;
+      var sels=[].slice.call(body.querySelectorAll('.opt-sel[data-role="pizza"]'));
+      var slots=[].slice.call(dp.querySelectorAll('.dp-slot')), act=0;
+      var beeld={}; PRODUCTS.forEach(function(x){ if(x.c==='pizza') beeld[x.name]=imgUrl(x.img); });
+      function teken(){
+        slots.forEach(function(b,i){
+          var v=sels[i].value; b.classList.toggle('on',i===act); b.classList.toggle('vol',!!v);
+          b.querySelector('b').textContent=v||(document.documentElement.getAttribute('data-lang')==='en'?'Choose…':'Kies…');
+          b.querySelector('.dp-thumb').style.backgroundImage=v?'url('+beeld[v]+')':'';
+        });
+        var tel={}; sels.forEach(function(sl){ if(sl.value) tel[sl.value]=(tel[sl.value]||0)+1; });
+        [].forEach.call(dp.querySelectorAll('.dp-tile'),function(t){
+          var n=tel[t.getAttribute('data-nm')]||0; t.classList.toggle('gekozen',n>0);
+          t.querySelector('.dp-cnt').textContent=n?('×'+n):'';
+          t.classList.toggle('hier',sels[act].value===t.getAttribute('data-nm'));
+        });
+      }
+      dp.addEventListener('click',function(e){
+        var sl=e.target.closest('.dp-slot');
+        if(sl){ act=+sl.getAttribute('data-k'); teken(); return; }
+        var t=e.target.closest('.dp-tile'); if(!t) return;
+        sels[act].value=t.getAttribute('data-nm');
+        var vrij=-1; for(var i=1;i<=sels.length;i++){ var j=(act+i)%sels.length; if(!sels[j].value){ vrij=j; break; } }
+        if(vrij>=0) act=vrij;
+        teken(); optPrice();
+        var s2=slots[act]; if(s2&&s2.scrollIntoView) s2.scrollIntoView({block:'nearest',inline:'nearest'});
+      });
+      var dsel=body.querySelector('.opt-sel[data-role="drink"]'), dr=body.querySelector('.dp-drinks');
+      if(dsel&&dr) dr.addEventListener('click',function(e){
+        var b=e.target.closest('.dp-drink'); if(!b) return;
+        dsel.value=b.getAttribute('data-nm');
+        [].forEach.call(dr.children,function(c){ c.classList.toggle('on',c===b); });
+        optPrice();
+      });
+      teken();
     }
     function readOpts(){
       var p=optState.p, opts=[], price=p.price;
@@ -2514,6 +2594,7 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
   (function(){ var E=/(?:\p{Extended_Pictographic}\uFE0F?(?:\u200D\p{Extended_Pictographic}\uFE0F?)*)\s*/gu;
     Object.keys(DICT).forEach(function(k){ var nk=k.replace(E,'').trim(); if(nk&&nk!==k&&DICT[nk]===undefined) DICT[nk]=String(DICT[k]).replace(E,'').trim(); }); })();
   if(DICT['bestel nu']===undefined) DICT['bestel nu']='Order now';
+  [['kies…','Choose…'],['pizza 1','Pizza 1'],['pizza 2','Pizza 2'],['pizza 3','Pizza 3'],['pizza 4','Pizza 4']].forEach(function(p){ if(DICT[p[0]]===undefined) DICT[p[0]]=p[1]; });
   var PLACE = {
     "Naam":"Name","Telefoonnummer":"Phone number","Leveradres (straat, nr, postcode)":"Delivery address (street, no, postcode)",
     "Gewenst uur (bv. 19:30)":"Preferred time (e.g. 7:30pm)","Opmerkingen (maten, extra's, allergieën...)":"Notes (sizes, extras, allergies...)"
