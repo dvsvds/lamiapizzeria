@@ -485,6 +485,7 @@
   // Een topping kost evenveel, ongeacht welke: de prijs hangt af van het formaat
   // van de pizza. Zelfde lijst en zelfde tarief als in de webshop.
   var EXTRA_BY_SIZE=[0.5,1,1.5];   // Small · Medium · Large
+  var PASTA_EXTRA=1.5;              // prijs per extra topping op een pasta (geen formaat)
   var PIZZA_EXTRAS=['Extra kaas','Halal ham','Halal salami','Halal pepperoni','Halal spek','Kip','Gehakt','Merguez','Champignons','Rode ui','Paprika','Olijven','Ananas','Jalapeño'];
   var PASTA_SAUCE=[{k:'Zoals op de kaart',p:0},{k:'Extra pittig',p:0},{k:'Extra romig',p:0}];
   var DRINK_SIZES=[{k:'Blik 33cl',d:0},{k:'Fles 50cl',d:0.5},{k:'Fles 1,5L',d:1.5}];
@@ -796,7 +797,9 @@
       h+='<div class="opt-group"><h4>Saus</h4><div class="opt-row" data-g="sauce">';
       PASTA_SAUCE.forEach(function(x,i){ h+='<button class="opt-pill'+(i===0?' on':'')+'" data-i="'+i+'">'+esc(x.k)+'</button>'; });
       h+='</div></div>';
-      h+='<div class="opt-group"><h4>Extra</h4><div class="opt-row" data-g="kaas"><button class="opt-pill" data-i="0">Extra kaas <small>+'+euro(1.5)+'</small></button></div></div>';
+      h+='<div class="opt-group"><h4>Extra toppings</h4><div class="opt-row" data-g="extras">';
+      PIZZA_EXTRAS.forEach(function(naam,i){ h+='<button class="opt-pill" data-i="'+i+'">'+esc(naam)+' <small>+'+euro(PASTA_EXTRA)+'</small></button>'; });
+      h+='</div></div>';
     } else if(p.t==='promo'){
       /* Een deal bestaat uit een aantal pizza's naar keuze. Tot nu toe werd ze
          als één regel op de bon gezet en moest het personeel er zelf bij
@@ -846,14 +849,14 @@
     var p=optCtx.p, price=p.price;
     if(p.t==='pizza'){ price=p.sz[optCtx.size]; price+=EXTRA_BY_SIZE[optCtx.size]*optCtx.extras.length; }
     else if(p.t==='drink'){ price=p.price+DRINK_SIZES[optCtx.formaat].d; }
-    else if(p.t==='pasta'){ price=p.price+(optCtx.extraKaas?1.5:0); }
+    else if(p.t==='pasta'){ price=p.price+PASTA_EXTRA*optCtx.extras.length; }
     return price;
   }
   function optLabels(){
     var p=optCtx.p, out=[];
     if(p.t==='pizza'){ out.push(SIZE_LABELS[optCtx.size]); optCtx.extras.forEach(function(i){ out.push('+'+PIZZA_EXTRAS[i]); }); }
     else if(p.t==='drink'){ out.push(DRINK_SIZES[optCtx.formaat].k); }
-    else if(p.t==='pasta'){ if(optCtx.sauce>0) out.push(PASTA_SAUCE[optCtx.sauce].k); if(optCtx.extraKaas) out.push('+Extra kaas'); }
+    else if(p.t==='pasta'){ if(optCtx.sauce>0) out.push(PASTA_SAUCE[optCtx.sauce].k); optCtx.extras.forEach(function(i){ out.push('+'+PIZZA_EXTRAS[i]); }); }
     else if(p.t==='promo'){
       optCtx.dealPizzas.forEach(function(nm){ if(nm) out.push(nm); });
       if(optCtx.dealDrank) out.push(optCtx.dealDrank);
