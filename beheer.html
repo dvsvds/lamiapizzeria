@@ -357,7 +357,7 @@
     $('#fPrice').value=p?p.price:''; $('#fTag').value=p?(p.tag||''):'';
     var sz=p&&p.sizes?p.sizes:[]; $('#fS').value=sz[0]!=null?sz[0]:''; $('#fM').value=sz[1]!=null?sz[1]:''; $('#fL').value=sz[2]!=null?sz[2]:'';
     (function(){var sel=$('#fImg'),v=p&&p.img?p.img:'pizza-card';
-      if(![].some.call(sel.options,function(o){return o.value===v;})){var o=document.createElement('option');o.value=v;o.textContent=/^pz//.test(v)?'Eigen foto van deze pizza':'Eigen foto';sel.appendChild(o);}
+      if(![].some.call(sel.options,function(o){return o.value===v;})){var o=document.createElement('option');o.value=v;o.textContent=/^(pz|menu)//.test(v)?'Eigen foto van dit gerecht':'Eigen foto';sel.appendChild(o);}
       sel.value=v;})();
     prodColor=p&&p.color?p.color:''; renderColors();
     availState=p?p.available:true; $('#fAvail').classList.toggle('on',availState); $('#fAvailTxt').textContent=availState?'Ja':'Nee';

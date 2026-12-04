@@ -167,11 +167,25 @@ function imgForCat(cat) { return CAT_IMG[cat] || 'pizza-card'; }
     catalogue.PRODUCTS.forEach(function (p) { if (p.c === 'pizza') namen[p.name.toLowerCase()] = p.id; });
     db.prepare("SELECT id,name,img FROM products WHERE cat='pizza'").all().forEach(function (r) {
       if (!generiek[r.img || '']) return;
-      var key = namen[String(r.name || '').toLowerCase()] || (/^pzdd$/.test(r.id) ? r.id : null);
+      var key = namen[String(r.name || '').toLowerCase()] || (/^pz\d\d$/.test(r.id) ? r.id : null);
       if (!key || !fs_.existsSync(path_.join(__dirname, 'images', 'pz', key + '.jpg'))) return;
       db.prepare('UPDATE products SET img=? WHERE id=?').run('pz/' + key, r.id);
     });
   } catch (e) { console.error('pizzafoto-migratie:', e.message); }
+  /* 12/2026: eigen foto per gerecht (images/menu/<id>.jpg), niet voor dranken.
+     Zelfde regel: alleen producten met een algemene foto. */
+  try {
+    var fsM = require('fs'), pathM = require('path');
+    var algemeen = { 'pizza-card': 1, 'slice-card': 1, 'pizza-whole': 1, pasta: 1, burger: 1, snacks: 1, dessert: 1, 'promo-card': 1, '': 1 };
+    var opNaam = { looksaus: 'looksaus', ketchup: 'ketchup', mayo: 'mayo' };
+    catalogue.PRODUCTS.forEach(function (p) { if (p.c !== 'pizza' && p.c !== 'drink') opNaam[p.name.toLowerCase()] = p.id; });
+    db.prepare("SELECT id,name,img FROM products WHERE cat NOT IN ('pizza','drink')").all().forEach(function (r) {
+      if (!algemeen[r.img || '']) return;
+      var key = opNaam[String(r.name || '').toLowerCase().trim()] || r.id;
+      if (!fsM.existsSync(pathM.join(__dirname, 'images', 'menu', key + '.jpg'))) return;
+      db.prepare('UPDATE products SET img=? WHERE id=?').run('menu/' + key, r.id);
+    });
+  } catch (e) { console.error('menufoto-migratie:', e.message); }
   function has(table, col) { return db.prepare('PRAGMA table_info(' + table + ')').all().some(function (c) { return c.name === col; }); }
   if (!has('products', 'img')) {
     db.exec("ALTER TABLE products ADD COLUMN img TEXT DEFAULT ''");
