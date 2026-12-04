@@ -1301,6 +1301,17 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
   .pc-desc,.m-desc,.dp-tile small,#optDesc{font-family:'Libre Baskerville',Georgia,'Times New Roman',serif}
   .nav-links a,.nav-links button,.btn,.cf,.ob-label,.ob-toggle button,.cart-mode button,.co-mode button,.fab,.dp-drink,.pp-btn,.pc-add:not(.pc-plus),#optAdd{font-family:'Oswald','Arial Narrow',Arial,sans-serif;font-weight:500;letter-spacing:.05em;text-transform:uppercase}
   .cf{font-size:1.02rem}
+
+  /* ===== Menu: eigen foto per gerecht ===== */
+  #menu .m-row.has-img{grid-template-columns:64px auto 1fr auto;column-gap:.5rem}
+  #menu .m-row.has-img .m-thumb{grid-column:1;grid-row:1/span 2;align-self:center;width:64px;height:48px;object-fit:cover;border-radius:6px;margin-right:.45rem;background:var(--ink-2)}
+  #menu .m-row.has-img .m-name{grid-column:2}
+  #menu .m-row.has-img::before{grid-column:3}
+  #menu .m-row.has-img .m-price{grid-column:4}
+  #menu .m-row.has-img .m-desc{grid-column:2/-1}
+  /* gerechten zonder foto in een categorie met foto's: tekst lijnt uit met de rest */
+  #menu .m-cols:has(.has-img) .m-row:not(.has-img){padding-left:calc(64px + .95rem)}
+  @media(max-width:560px){#menu .m-row.has-img{grid-template-columns:56px auto 1fr auto}#menu .m-cols:has(.has-img) .m-row:not(.has-img){padding-left:calc(56px + .95rem)}#menu .m-row.has-img .m-thumb{width:56px;height:42px}}
 </style>
 <meta name="twitter:image" content="https://www.lamiapizzeria.be/images/hero.jpg">
 <script src="analytics.js" defer></script>
@@ -1357,7 +1368,7 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
       <div class="deal-track" id="dealTrack">
 
         <article class="deal-card">
-          <div class="dc-img" style="background-image:url('images/promo-card.webp')" role="img" aria-label="Familiedeal met drie large pizza's, lookbrood en frisdrank">
+          <div class="dc-img" style="background-image:url('images/menu/pr01.jpg')" role="img" aria-label="Familiedeal met drie large pizza's, lookbrood en frisdrank">
             <span class="dc-badge">Populairste</span>
           </div>
           <div class="dc-body">
@@ -1368,7 +1379,7 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
         </article>
 
         <article class="deal-card">
-          <div class="dc-img" style="background-image:url('images/snacks.webp')" role="img" aria-label="Kippenwings en snacks">
+          <div class="dc-img" style="background-image:url('images/menu/pr04.jpg')" role="img" aria-label="Kippenwings en snacks">
             <span class="dc-badge">Met wings</span>
           </div>
           <div class="dc-body">
@@ -1379,7 +1390,7 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
         </article>
 
         <article class="deal-card">
-          <div class="dc-img" style="background-image:url('images/pizza-card.webp')" role="img" aria-label="New York style pizza">
+          <div class="dc-img" style="background-image:url('images/menu/pr02.jpg')" role="img" aria-label="New York style pizza">
             <span class="dc-badge">Voordeel</span>
           </div>
           <div class="dc-body">
@@ -1390,7 +1401,7 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
         </article>
 
         <article class="deal-card">
-          <div class="dc-img" style="background-image:url('images/pizza-whole.webp')" role="img" aria-label="Hele pizza van bovenaf">
+          <div class="dc-img" style="background-image:url('images/menu/pr03.jpg')" role="img" aria-label="Hele pizza van bovenaf">
             <span class="dc-badge">Voordeel</span>
           </div>
           <div class="dc-body">
@@ -1401,7 +1412,7 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
         </article>
 
         <article class="deal-card">
-          <div class="dc-img" style="background-image:url('images/drinks.webp')" role="img" aria-label="Frisdrank bij je pizza">
+          <div class="dc-img" style="background-image:url('images/menu/pr07.jpg')" role="img" aria-label="Frisdrank bij je pizza">
             <span class="dc-badge">Met drank</span>
           </div>
           <div class="dc-body">
@@ -1412,7 +1423,7 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
         </article>
 
         <article class="deal-card">
-          <div class="dc-img" style="background-image:url('images/slice-card.webp')" role="img" aria-label="New York pizza met kaassliert">
+          <div class="dc-img" style="background-image:url('images/menu/pr05.jpg')" role="img" aria-label="New York pizza met kaassliert">
             <span class="dc-badge">Voor één</span>
           </div>
           <div class="dc-body">
@@ -1423,7 +1434,7 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
         </article>
 
         <article class="deal-card">
-          <div class="dc-img" style="background-image:url('images/flatlay.webp')" role="img" aria-label="Groot pizzafeest van bovenaf">
+          <div class="dc-img" style="background-image:url('images/menu/pr06.jpg')" role="img" aria-label="Groot pizzafeest van bovenaf">
             <span class="dc-badge">Voor 4</span>
           </div>
           <div class="dc-body">
@@ -1434,7 +1445,7 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
         </article>
 
         <article class="deal-card">
-          <div class="dc-img" style="background-image:url('images/pasta.webp')" role="img" aria-label="Romige pasta met kip of scampi">
+          <div class="dc-img" style="background-image:url('images/menu/pr08.jpg')" role="img" aria-label="Romige pasta met kip of scampi">
             <span class="dc-badge">Pasta</span>
           </div>
           <div class="dc-body">
@@ -1477,79 +1488,79 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
       <div class="byo-row"><b>Extra kazen</b> · ricotta, parmezaan, feta, mozzarella, geitenkaas, goudse kaas, gorgonzola, gele cheddar</div>
     </div>
 
-            <details class="m-acc"><summary class="m-cat" style="--bnr:url(images/pizza-whole.webp)">Klassieke pizza's</summary>
+            <details class="m-acc"><summary class="m-cat" style="--bnr:url(images/pz/pz02.jpg)">Klassieke pizza's</summary>
 
     <div class="m-legend">Prijzen: Small · Medium · Large</div>
     <div class="m-cols">
-      <div class="m-row"><div><div class="m-name">Margarita</div><div class="m-desc">Tomatensaus, mozzarella</div></div><div class="m-price">8 · 9 · 10</div></div>
-      <div class="m-row"><div><div class="m-name">Pepperoni</div><div class="m-desc">Tomatensaus, mozzarella, halal pepperoni</div></div><div class="m-price">11 · 12,50 · 13,50</div></div>
-      <div class="m-row"><div><div class="m-name">Soprano <span class="pop">Populair</span></div><div class="m-desc">Halal pepperoni, halal salami, hete honing</div></div><div class="m-price">11 · 12,50 · 13,50</div></div>
-      <div class="m-row"><div><div class="m-name">Godfather <span class="pop">Populair</span></div><div class="m-desc">Halal pepperoni, halal ham, halal spek</div></div><div class="m-price">11 · 12,50 · 13,50</div></div>
-      <div class="m-row"><div><div class="m-name">Hawaiian</div><div class="m-desc">Halal ham, ananas, rode ui</div></div><div class="m-price">11 · 12,50 · 13,50</div></div>
-      <div class="m-row"><div><div class="m-name">Aloha Bay</div><div class="m-desc">Kip, ananas, hete honing</div></div><div class="m-price">11 · 12,50 · 13,50</div></div>
-      <div class="m-row"><div><div class="m-name">Spicy Penne Pizza</div><div class="m-desc">Pittige rosa, mozzarella, parmezaan</div></div><div class="m-price">15 · 17 · 19</div></div>
-      <div class="m-row"><div><div class="m-name">Bolognese</div><div class="m-desc">Kaas, vleessaus, paprika</div></div><div class="m-price">11 · 12,50 · 13,50</div></div>
-      <div class="m-row"><div><div class="m-name">Luna</div><div class="m-desc">Kip, paprika, zwarte olijven, geitenkaas</div></div><div class="m-price">11 · 12,50 · 13,50</div></div>
-      <div class="m-row"><div><div class="m-name">Mexican</div><div class="m-desc">Kip, jalapeño, paprika, corn</div></div><div class="m-price">11 · 12,50 · 13,50</div></div>
-      <div class="m-row"><div><div class="m-name">Bronx</div><div class="m-desc">Merguez, halal pepperoni, meatballs</div></div><div class="m-price">11 · 12,50 · 13,50</div></div>
-      <div class="m-row"><div><div class="m-name">Pollo</div><div class="m-desc">Kip, basilicumpesto, tomaten</div></div><div class="m-price">11 · 12,50 · 13,50</div></div>
-      <div class="m-row"><div><div class="m-name">Veggie</div><div class="m-desc">Rode ui, champignons, paprika, zwarte olijven</div></div><div class="m-price">11 · 12,50 · 13,50</div></div>
-      <div class="m-row"><div><div class="m-name">Kofta</div><div class="m-desc">Kofta (gehakt), halal spek, paprika</div></div><div class="m-price">11 · 12,50 · 13,50</div></div>
-      <div class="m-row"><div><div class="m-name">Italiano</div><div class="m-desc">Verse tomaat, ricotta, spinazie</div></div><div class="m-price">11 · 12,50 · 13,50</div></div>
-      <div class="m-row"><div><div class="m-name">Tuna</div><div class="m-desc">Tonijn, zwarte olijven, rode ui</div></div><div class="m-price">11 · 12,50 · 13,50</div></div>
-      <div class="m-row"><div><div class="m-name">Curry Kip</div><div class="m-desc">Kip, champignons, kerriesaus</div></div><div class="m-price">11 · 12,50 · 13,50</div></div>
-      <div class="m-row"><div><div class="m-name">Al Capone</div><div class="m-desc">Kip, halal pepperoni, jalapeños, BBQ-saus</div></div><div class="m-price">11 · 12,50 · 13,50</div></div>
-      <div class="m-row"><div><div class="m-name">Gotti Tuna</div><div class="m-desc">Tonijn, jalapeños, ananas</div></div><div class="m-price">11 · 12,50 · 13,50</div></div>
-      <div class="m-row"><div><div class="m-name">Taxi Driver</div><div class="m-desc">Halal ham, ananas, corn</div></div><div class="m-price">11 · 12,50 · 13,50</div></div>
-      <div class="m-row"><div><div class="m-name">Funghi</div><div class="m-desc">Champignons, parmezaan</div></div><div class="m-price">11 · 12,50 · 13,50</div></div>
-      <div class="m-row"><div><div class="m-name">RT 66</div><div class="m-desc">Kip, ananas, BBQ-saus</div></div><div class="m-price">11 · 12,50 · 13,50</div></div>
-      <div class="m-row"><div><div class="m-name">Marakesh</div><div class="m-desc">Merguez, paprika, champignons</div></div><div class="m-price">11 · 12,50 · 13,50</div></div>
-      <div class="m-row"><div><div class="m-name">Hot Kip</div><div class="m-desc">Gorgonzola, kip, rode ui, pittige saus</div></div><div class="m-price">11 · 12,50 · 13,50</div></div>
-      <div class="m-row"><div><div class="m-name">BBQ Kip <span class="pop">Populair</span></div><div class="m-desc">Rode ui, paprika, BBQ-saus</div></div><div class="m-price">11 · 12,50 · 13,50</div></div>
-      <div class="m-row"><div><div class="m-name">Kip'n Bacon</div><div class="m-desc">BBQ-kip, halal spek, ananas</div></div><div class="m-price">11 · 12,50 · 13,50</div></div>
-      <div class="m-row"><div><div class="m-name">La Mia Garlic <span class="pop">Populair</span></div><div class="m-desc">Kip, spinazie, ricotta, knoflook-roomsaus</div></div><div class="m-price">11 · 12,50 · 13,50</div></div>
-      <div class="m-row"><div><div class="m-name">Shawarma</div><div class="m-desc">Paprika, rode ui, verse knoflook</div></div><div class="m-price">11 · 12,50 · 13,50</div></div>
-      <div class="m-row"><div><div class="m-name">Greeko</div><div class="m-desc">Kip, feta, zwarte olijven, oregano</div></div><div class="m-price">11 · 12,50 · 13,50</div></div>
-      <div class="m-row"><div><div class="m-name">C &amp; B Burger</div><div class="m-desc">Cheddar, halal spek, kofta (gehakt)</div></div><div class="m-price">11 · 12,50 · 13,50</div></div>
-      <div class="m-row"><div><div class="m-name">Salami</div><div class="m-desc">Halal salami, jalapeño</div></div><div class="m-price">11 · 12,50 · 13,50</div></div>
-      <div class="m-row"><div><div class="m-name">California</div><div class="m-desc">Kip, spinazie, paprika</div></div><div class="m-price">11 · 12,50 · 13,50</div></div>
-      <div class="m-row"><div><div class="m-name">Quattro Formaggi <span class="pop">Populair</span></div><div class="m-desc">Mozzarella, ricotta, gorgonzola, goudse kaas</div></div><div class="m-price">11 · 12,50 · 13,50</div></div>
-      <div class="m-row"><div><div class="m-name">Carbonara</div><div class="m-desc">Halal spek, champignons, mozzarella, parmezaan, roomsaus</div></div><div class="m-price">11 · 12,50 · 13,50</div></div>
-      <div class="m-row"><div><div class="m-name">Anchovies</div><div class="m-desc">Ansjovis, rode ui, zwarte olijven</div></div><div class="m-price">11 · 12,50 · 13,50</div></div>
-      <div class="m-row"><div><div class="m-name">4 Season</div><div class="m-desc">Halal salami, halal ham, paprika, champignons</div></div><div class="m-price">11 · 12,50 · 13,50</div></div>
-      <div class="m-row"><div><div class="m-name">Rucola</div><div class="m-desc">Kerstomaten, parmezaan, rucola</div></div><div class="m-price">11 · 12,50 · 13,50</div></div>
-      <div class="m-row"><div><div class="m-name">BBQ Meatball &amp; Bacon</div><div class="m-desc">Paprika, rode ui, kaas, BBQ-saus</div></div><div class="m-price">11 · 12,50 · 13,50</div></div>
-      <div class="m-row"><div><div class="m-name">Scampi</div><div class="m-desc">Mozzarella, rode ui</div></div><div class="m-price">11 · 12,50 · 14</div></div>
-      <div class="m-row"><div><div class="m-name">Frutti di Mare</div><div class="m-desc">Rode ui, zwarte olijven, zeevruchten</div></div><div class="m-price">11 · 12,50 · 14</div></div>
-      <div class="m-row"><div><div class="m-name">Stromboli</div><div class="m-desc">Dubbelgevouwen deeg, mozzarella, provolone, pizzasaus</div></div><div class="m-price">8</div></div>
-      <div class="m-row"><div><div class="m-name">Calzone</div><div class="m-desc">Stromboli met ricotta, uit de steenoven</div></div><div class="m-price">9</div></div>
+      <div class="m-row has-img"><img class="m-thumb" src="images/pz/pz01.jpg" alt="" width="72" height="54" loading="lazy" decoding="async"><div><div class="m-name">Margarita</div><div class="m-desc">Tomatensaus, mozzarella</div></div><div class="m-price">8 · 9 · 10</div></div>
+      <div class="m-row has-img"><img class="m-thumb" src="images/pz/pz02.jpg" alt="" width="72" height="54" loading="lazy" decoding="async"><div><div class="m-name">Pepperoni</div><div class="m-desc">Tomatensaus, mozzarella, halal pepperoni</div></div><div class="m-price">11 · 12,50 · 13,50</div></div>
+      <div class="m-row has-img"><img class="m-thumb" src="images/pz/pz03.jpg" alt="" width="72" height="54" loading="lazy" decoding="async"><div><div class="m-name">Soprano <span class="pop">Populair</span></div><div class="m-desc">Halal pepperoni, halal salami, hete honing</div></div><div class="m-price">11 · 12,50 · 13,50</div></div>
+      <div class="m-row has-img"><img class="m-thumb" src="images/pz/pz04.jpg" alt="" width="72" height="54" loading="lazy" decoding="async"><div><div class="m-name">Godfather <span class="pop">Populair</span></div><div class="m-desc">Halal pepperoni, halal ham, halal spek</div></div><div class="m-price">11 · 12,50 · 13,50</div></div>
+      <div class="m-row has-img"><img class="m-thumb" src="images/pz/pz05.jpg" alt="" width="72" height="54" loading="lazy" decoding="async"><div><div class="m-name">Hawaiian</div><div class="m-desc">Halal ham, ananas, rode ui</div></div><div class="m-price">11 · 12,50 · 13,50</div></div>
+      <div class="m-row has-img"><img class="m-thumb" src="images/pz/pz06.jpg" alt="" width="72" height="54" loading="lazy" decoding="async"><div><div class="m-name">Aloha Bay</div><div class="m-desc">Kip, ananas, hete honing</div></div><div class="m-price">11 · 12,50 · 13,50</div></div>
+      <div class="m-row has-img"><img class="m-thumb" src="images/pz/pz07.jpg" alt="" width="72" height="54" loading="lazy" decoding="async"><div><div class="m-name">Spicy Penne Pizza</div><div class="m-desc">Pittige rosa, mozzarella, parmezaan</div></div><div class="m-price">15 · 17 · 19</div></div>
+      <div class="m-row has-img"><img class="m-thumb" src="images/pz/pz08.jpg" alt="" width="72" height="54" loading="lazy" decoding="async"><div><div class="m-name">Bolognese</div><div class="m-desc">Kaas, vleessaus, paprika</div></div><div class="m-price">11 · 12,50 · 13,50</div></div>
+      <div class="m-row has-img"><img class="m-thumb" src="images/pz/pz09.jpg" alt="" width="72" height="54" loading="lazy" decoding="async"><div><div class="m-name">Luna</div><div class="m-desc">Kip, paprika, zwarte olijven, geitenkaas</div></div><div class="m-price">11 · 12,50 · 13,50</div></div>
+      <div class="m-row has-img"><img class="m-thumb" src="images/pz/pz10.jpg" alt="" width="72" height="54" loading="lazy" decoding="async"><div><div class="m-name">Mexican</div><div class="m-desc">Kip, jalapeño, paprika, corn</div></div><div class="m-price">11 · 12,50 · 13,50</div></div>
+      <div class="m-row has-img"><img class="m-thumb" src="images/pz/pz11.jpg" alt="" width="72" height="54" loading="lazy" decoding="async"><div><div class="m-name">Bronx</div><div class="m-desc">Merguez, halal pepperoni, meatballs</div></div><div class="m-price">11 · 12,50 · 13,50</div></div>
+      <div class="m-row has-img"><img class="m-thumb" src="images/pz/pz12.jpg" alt="" width="72" height="54" loading="lazy" decoding="async"><div><div class="m-name">Pollo</div><div class="m-desc">Kip, basilicumpesto, tomaten</div></div><div class="m-price">11 · 12,50 · 13,50</div></div>
+      <div class="m-row has-img"><img class="m-thumb" src="images/pz/pz13.jpg" alt="" width="72" height="54" loading="lazy" decoding="async"><div><div class="m-name">Veggie</div><div class="m-desc">Rode ui, champignons, paprika, zwarte olijven</div></div><div class="m-price">11 · 12,50 · 13,50</div></div>
+      <div class="m-row has-img"><img class="m-thumb" src="images/pz/pz14.jpg" alt="" width="72" height="54" loading="lazy" decoding="async"><div><div class="m-name">Kofta</div><div class="m-desc">Kofta (gehakt), halal spek, paprika</div></div><div class="m-price">11 · 12,50 · 13,50</div></div>
+      <div class="m-row has-img"><img class="m-thumb" src="images/pz/pz15.jpg" alt="" width="72" height="54" loading="lazy" decoding="async"><div><div class="m-name">Italiano</div><div class="m-desc">Verse tomaat, ricotta, spinazie</div></div><div class="m-price">11 · 12,50 · 13,50</div></div>
+      <div class="m-row has-img"><img class="m-thumb" src="images/pz/pz16.jpg" alt="" width="72" height="54" loading="lazy" decoding="async"><div><div class="m-name">Tuna</div><div class="m-desc">Tonijn, zwarte olijven, rode ui</div></div><div class="m-price">11 · 12,50 · 13,50</div></div>
+      <div class="m-row has-img"><img class="m-thumb" src="images/pz/pz17.jpg" alt="" width="72" height="54" loading="lazy" decoding="async"><div><div class="m-name">Curry Kip</div><div class="m-desc">Kip, champignons, kerriesaus</div></div><div class="m-price">11 · 12,50 · 13,50</div></div>
+      <div class="m-row has-img"><img class="m-thumb" src="images/pz/pz18.jpg" alt="" width="72" height="54" loading="lazy" decoding="async"><div><div class="m-name">Al Capone</div><div class="m-desc">Kip, halal pepperoni, jalapeños, BBQ-saus</div></div><div class="m-price">11 · 12,50 · 13,50</div></div>
+      <div class="m-row has-img"><img class="m-thumb" src="images/pz/pz19.jpg" alt="" width="72" height="54" loading="lazy" decoding="async"><div><div class="m-name">Gotti Tuna</div><div class="m-desc">Tonijn, jalapeños, ananas</div></div><div class="m-price">11 · 12,50 · 13,50</div></div>
+      <div class="m-row has-img"><img class="m-thumb" src="images/pz/pz20.jpg" alt="" width="72" height="54" loading="lazy" decoding="async"><div><div class="m-name">Taxi Driver</div><div class="m-desc">Halal ham, ananas, corn</div></div><div class="m-price">11 · 12,50 · 13,50</div></div>
+      <div class="m-row has-img"><img class="m-thumb" src="images/pz/pz21.jpg" alt="" width="72" height="54" loading="lazy" decoding="async"><div><div class="m-name">Funghi</div><div class="m-desc">Champignons, parmezaan</div></div><div class="m-price">11 · 12,50 · 13,50</div></div>
+      <div class="m-row has-img"><img class="m-thumb" src="images/pz/pz22.jpg" alt="" width="72" height="54" loading="lazy" decoding="async"><div><div class="m-name">RT 66</div><div class="m-desc">Kip, ananas, BBQ-saus</div></div><div class="m-price">11 · 12,50 · 13,50</div></div>
+      <div class="m-row has-img"><img class="m-thumb" src="images/pz/pz23.jpg" alt="" width="72" height="54" loading="lazy" decoding="async"><div><div class="m-name">Marakesh</div><div class="m-desc">Merguez, paprika, champignons</div></div><div class="m-price">11 · 12,50 · 13,50</div></div>
+      <div class="m-row has-img"><img class="m-thumb" src="images/pz/pz24.jpg" alt="" width="72" height="54" loading="lazy" decoding="async"><div><div class="m-name">Hot Kip</div><div class="m-desc">Gorgonzola, kip, rode ui, pittige saus</div></div><div class="m-price">11 · 12,50 · 13,50</div></div>
+      <div class="m-row has-img"><img class="m-thumb" src="images/pz/pz25.jpg" alt="" width="72" height="54" loading="lazy" decoding="async"><div><div class="m-name">BBQ Kip <span class="pop">Populair</span></div><div class="m-desc">Rode ui, paprika, BBQ-saus</div></div><div class="m-price">11 · 12,50 · 13,50</div></div>
+      <div class="m-row has-img"><img class="m-thumb" src="images/pz/pz26.jpg" alt="" width="72" height="54" loading="lazy" decoding="async"><div><div class="m-name">Kip'n Bacon</div><div class="m-desc">BBQ-kip, halal spek, ananas</div></div><div class="m-price">11 · 12,50 · 13,50</div></div>
+      <div class="m-row has-img"><img class="m-thumb" src="images/pz/pz27.jpg" alt="" width="72" height="54" loading="lazy" decoding="async"><div><div class="m-name">La Mia Garlic <span class="pop">Populair</span></div><div class="m-desc">Kip, spinazie, ricotta, knoflook-roomsaus</div></div><div class="m-price">11 · 12,50 · 13,50</div></div>
+      <div class="m-row has-img"><img class="m-thumb" src="images/pz/pz28.jpg" alt="" width="72" height="54" loading="lazy" decoding="async"><div><div class="m-name">Shawarma</div><div class="m-desc">Paprika, rode ui, verse knoflook</div></div><div class="m-price">11 · 12,50 · 13,50</div></div>
+      <div class="m-row has-img"><img class="m-thumb" src="images/pz/pz29.jpg" alt="" width="72" height="54" loading="lazy" decoding="async"><div><div class="m-name">Greeko</div><div class="m-desc">Kip, feta, zwarte olijven, oregano</div></div><div class="m-price">11 · 12,50 · 13,50</div></div>
+      <div class="m-row has-img"><img class="m-thumb" src="images/pz/pz30.jpg" alt="" width="72" height="54" loading="lazy" decoding="async"><div><div class="m-name">C &amp; B Burger</div><div class="m-desc">Cheddar, halal spek, kofta (gehakt)</div></div><div class="m-price">11 · 12,50 · 13,50</div></div>
+      <div class="m-row has-img"><img class="m-thumb" src="images/pz/pz31.jpg" alt="" width="72" height="54" loading="lazy" decoding="async"><div><div class="m-name">Salami</div><div class="m-desc">Halal salami, jalapeño</div></div><div class="m-price">11 · 12,50 · 13,50</div></div>
+      <div class="m-row has-img"><img class="m-thumb" src="images/pz/pz32.jpg" alt="" width="72" height="54" loading="lazy" decoding="async"><div><div class="m-name">California</div><div class="m-desc">Kip, spinazie, paprika</div></div><div class="m-price">11 · 12,50 · 13,50</div></div>
+      <div class="m-row has-img"><img class="m-thumb" src="images/pz/pz33.jpg" alt="" width="72" height="54" loading="lazy" decoding="async"><div><div class="m-name">Quattro Formaggi <span class="pop">Populair</span></div><div class="m-desc">Mozzarella, ricotta, gorgonzola, goudse kaas</div></div><div class="m-price">11 · 12,50 · 13,50</div></div>
+      <div class="m-row has-img"><img class="m-thumb" src="images/pz/pz34.jpg" alt="" width="72" height="54" loading="lazy" decoding="async"><div><div class="m-name">Carbonara</div><div class="m-desc">Halal spek, champignons, mozzarella, parmezaan, roomsaus</div></div><div class="m-price">11 · 12,50 · 13,50</div></div>
+      <div class="m-row has-img"><img class="m-thumb" src="images/pz/pz35.jpg" alt="" width="72" height="54" loading="lazy" decoding="async"><div><div class="m-name">Anchovies</div><div class="m-desc">Ansjovis, rode ui, zwarte olijven</div></div><div class="m-price">11 · 12,50 · 13,50</div></div>
+      <div class="m-row has-img"><img class="m-thumb" src="images/pz/pz36.jpg" alt="" width="72" height="54" loading="lazy" decoding="async"><div><div class="m-name">4 Season</div><div class="m-desc">Halal salami, halal ham, paprika, champignons</div></div><div class="m-price">11 · 12,50 · 13,50</div></div>
+      <div class="m-row has-img"><img class="m-thumb" src="images/pz/pz37.jpg" alt="" width="72" height="54" loading="lazy" decoding="async"><div><div class="m-name">Rucola</div><div class="m-desc">Kerstomaten, parmezaan, rucola</div></div><div class="m-price">11 · 12,50 · 13,50</div></div>
+      <div class="m-row has-img"><img class="m-thumb" src="images/pz/pz38.jpg" alt="" width="72" height="54" loading="lazy" decoding="async"><div><div class="m-name">BBQ Meatball &amp; Bacon</div><div class="m-desc">Paprika, rode ui, kaas, BBQ-saus</div></div><div class="m-price">11 · 12,50 · 13,50</div></div>
+      <div class="m-row has-img"><img class="m-thumb" src="images/pz/pz39.jpg" alt="" width="72" height="54" loading="lazy" decoding="async"><div><div class="m-name">Scampi</div><div class="m-desc">Mozzarella, rode ui</div></div><div class="m-price">11 · 12,50 · 14</div></div>
+      <div class="m-row has-img"><img class="m-thumb" src="images/pz/pz40.jpg" alt="" width="72" height="54" loading="lazy" decoding="async"><div><div class="m-name">Frutti di Mare</div><div class="m-desc">Rode ui, zwarte olijven, zeevruchten</div></div><div class="m-price">11 · 12,50 · 14</div></div>
+      <div class="m-row has-img"><img class="m-thumb" src="images/pz/pz41.jpg" alt="" width="72" height="54" loading="lazy" decoding="async"><div><div class="m-name">Stromboli</div><div class="m-desc">Dubbelgevouwen deeg, mozzarella, provolone, pizzasaus</div></div><div class="m-price">8</div></div>
+      <div class="m-row has-img"><img class="m-thumb" src="images/pz/pz42.jpg" alt="" width="72" height="54" loading="lazy" decoding="async"><div><div class="m-name">Calzone</div><div class="m-desc">Stromboli met ricotta, uit de steenoven</div></div><div class="m-price">9</div></div>
     </div>
         </details>
-        <details class="m-acc"><summary class="m-cat" style="--bnr:url(images/pasta.webp)">Pasta</summary>
+        <details class="m-acc"><summary class="m-cat" style="--bnr:url(images/menu/pa01.jpg)">Pasta</summary>
 
     <div class="m-cols">
-      <div class="m-row"><div><div class="m-name">Scampi Roomsaus</div><div class="m-desc">Champignons, tagliatelle</div></div><div class="m-price">€ 14</div></div>
-      <div class="m-row"><div><div class="m-name">Bolognese</div><div class="m-desc">Parmezaan, penne</div></div><div class="m-price">€ 13</div></div>
-      <div class="m-row"><div><div class="m-name">Kip Roomsaus</div><div class="m-desc">Champignons, penne</div></div><div class="m-price">€ 13</div></div>
-      <div class="m-row"><div><div class="m-name">Kip Curry</div><div class="m-desc">Champignons, penne</div></div><div class="m-price">€ 13</div></div>
-      <div class="m-row"><div><div class="m-name">Scampi Basilicumroomsaus</div><div class="m-desc">Spinazie, tagliatelle</div></div><div class="m-price">€ 14</div></div>
-      <div class="m-row"><div><div class="m-name">Scampi All'Arrabbiata</div><div class="m-desc">Pittige tomatensaus met knoflook</div></div><div class="m-price">€ 14</div></div>
-      <div class="m-row"><div><div class="m-name">Tagliatelle Meatballs</div><div class="m-desc">Tomatensaus, parmezaan</div></div><div class="m-price">€ 13</div></div>
-      <div class="m-row"><div><div class="m-name">Pasta Funghi</div><div class="m-desc">Champignons, gesmolten mozzarella, alfredosaus</div></div><div class="m-price">€ 13</div></div>
-      <div class="m-row"><div><div class="m-name">Creamy Veggie</div><div class="m-desc">Champignon, rode ui, paprika, spinazie, olijven, creamy saus</div></div><div class="m-price">€ 13</div></div>
-      <div class="m-row"><div><div class="m-name">Kass &amp; Ham</div><div class="m-desc">Kaassaus met stukjes halal ham</div></div><div class="m-price">€ 14</div></div>
-      <div class="m-row"><div><div class="m-name">BBQ Kip Pasta</div><div class="m-desc">Maïs, paprika, rode ui, kaas, bbq creamy saus</div></div><div class="m-price">€ 14</div></div>
-      <div class="m-row"><div><div class="m-name">Fruits de Mer Diavolo</div><div class="m-desc">Champignons, diavolosaus</div></div><div class="m-price">€ 15</div></div>
-      <div class="m-row"><div><div class="m-name">Ravioli Ricotta &amp; Spinazie</div><div class="m-desc">Ricotta, spinazie, roomsaus</div></div><div class="m-price">€ 14</div></div>
+      <div class="m-row has-img"><img class="m-thumb" src="images/menu/pa01.jpg" alt="" width="72" height="54" loading="lazy" decoding="async"><div><div class="m-name">Scampi Roomsaus</div><div class="m-desc">Champignons, tagliatelle</div></div><div class="m-price">€ 14</div></div>
+      <div class="m-row has-img"><img class="m-thumb" src="images/menu/pa02.jpg" alt="" width="72" height="54" loading="lazy" decoding="async"><div><div class="m-name">Bolognese</div><div class="m-desc">Parmezaan, penne</div></div><div class="m-price">€ 13</div></div>
+      <div class="m-row has-img"><img class="m-thumb" src="images/menu/pa03.jpg" alt="" width="72" height="54" loading="lazy" decoding="async"><div><div class="m-name">Kip Roomsaus</div><div class="m-desc">Champignons, penne</div></div><div class="m-price">€ 13</div></div>
+      <div class="m-row has-img"><img class="m-thumb" src="images/menu/pa04.jpg" alt="" width="72" height="54" loading="lazy" decoding="async"><div><div class="m-name">Kip Curry</div><div class="m-desc">Champignons, penne</div></div><div class="m-price">€ 13</div></div>
+      <div class="m-row has-img"><img class="m-thumb" src="images/menu/pa05.jpg" alt="" width="72" height="54" loading="lazy" decoding="async"><div><div class="m-name">Scampi Basilicumroomsaus</div><div class="m-desc">Spinazie, tagliatelle</div></div><div class="m-price">€ 14</div></div>
+      <div class="m-row has-img"><img class="m-thumb" src="images/menu/pa06.jpg" alt="" width="72" height="54" loading="lazy" decoding="async"><div><div class="m-name">Scampi All'Arrabbiata</div><div class="m-desc">Pittige tomatensaus met knoflook</div></div><div class="m-price">€ 14</div></div>
+      <div class="m-row has-img"><img class="m-thumb" src="images/menu/pa07.jpg" alt="" width="72" height="54" loading="lazy" decoding="async"><div><div class="m-name">Tagliatelle Meatballs</div><div class="m-desc">Tomatensaus, parmezaan</div></div><div class="m-price">€ 13</div></div>
+      <div class="m-row has-img"><img class="m-thumb" src="images/menu/pa08.jpg" alt="" width="72" height="54" loading="lazy" decoding="async"><div><div class="m-name">Pasta Funghi</div><div class="m-desc">Champignons, gesmolten mozzarella, alfredosaus</div></div><div class="m-price">€ 13</div></div>
+      <div class="m-row has-img"><img class="m-thumb" src="images/menu/pa09.jpg" alt="" width="72" height="54" loading="lazy" decoding="async"><div><div class="m-name">Creamy Veggie</div><div class="m-desc">Champignon, rode ui, paprika, spinazie, olijven, creamy saus</div></div><div class="m-price">€ 13</div></div>
+      <div class="m-row has-img"><img class="m-thumb" src="images/menu/pa10.jpg" alt="" width="72" height="54" loading="lazy" decoding="async"><div><div class="m-name">Kass &amp; Ham</div><div class="m-desc">Kaassaus met stukjes halal ham</div></div><div class="m-price">€ 14</div></div>
+      <div class="m-row has-img"><img class="m-thumb" src="images/menu/pa11.jpg" alt="" width="72" height="54" loading="lazy" decoding="async"><div><div class="m-name">BBQ Kip Pasta</div><div class="m-desc">Maïs, paprika, rode ui, kaas, bbq creamy saus</div></div><div class="m-price">€ 14</div></div>
+      <div class="m-row has-img"><img class="m-thumb" src="images/menu/pa12.jpg" alt="" width="72" height="54" loading="lazy" decoding="async"><div><div class="m-name">Fruits de Mer Diavolo</div><div class="m-desc">Champignons, diavolosaus</div></div><div class="m-price">€ 15</div></div>
+      <div class="m-row has-img"><img class="m-thumb" src="images/menu/pa13.jpg" alt="" width="72" height="54" loading="lazy" decoding="async"><div><div class="m-name">Ravioli Ricotta &amp; Spinazie</div><div class="m-desc">Ricotta, spinazie, roomsaus</div></div><div class="m-price">€ 14</div></div>
     </div>
         </details>
-        <details class="m-acc"><summary class="m-cat" style="--bnr:url(images/burger.webp)">Hamburger met friet</summary>
+        <details class="m-acc"><summary class="m-cat" style="--bnr:url(images/menu/bu01.jpg)">Hamburger met friet</summary>
 
     <div class="m-legend">Met salade, komkommer, tomaat &amp; saus · met kaas +€ 0,50</div>
     <div class="m-cols">
-      <div class="m-row"><div class="m-name">Bickey Burger</div><div class="m-price">€ 6</div></div>
-      <div class="m-row"><div class="m-name">Crispy Kipburger</div><div class="m-price">€ 7,50</div></div>
-      <div class="m-row"><div class="m-name">Crispyburger</div><div class="m-price">€ 7,50</div></div>
+      <div class="m-row has-img"><img class="m-thumb" src="images/menu/bu01.jpg" alt="" width="72" height="54" loading="lazy" decoding="async"><div class="m-name">Bickey Burger</div><div class="m-price">€ 6</div></div>
+      <div class="m-row has-img"><img class="m-thumb" src="images/menu/bu02.jpg" alt="" width="72" height="54" loading="lazy" decoding="async"><div class="m-name">Crispy Kipburger</div><div class="m-price">€ 7,50</div></div>
+      <div class="m-row has-img"><img class="m-thumb" src="images/menu/bu03.jpg" alt="" width="72" height="54" loading="lazy" decoding="async"><div class="m-name">Crispyburger</div><div class="m-price">€ 7,50</div></div>
       <div class="m-row"><div class="m-name">Fishburger</div><div class="m-price">€ 7,50</div></div>
       <div class="m-row"><div class="m-name">Keftaburger</div><div class="m-price">€ 8</div></div>
       <div class="m-row"><div class="m-name">Mexicano</div><div class="m-price">€ 4,50</div></div>
@@ -1569,36 +1580,36 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
       <div class="m-row"><div class="m-name">Falafel</div><div class="m-price">€ 7</div></div>
     </div>
         </details>
-        <details class="m-acc"><summary class="m-cat" style="--bnr:url(images/snacks.webp)">Kapsalon</summary>
+        <details class="m-acc"><summary class="m-cat" style="--bnr:url(images/menu/ka01.jpg)">Kapsalon</summary>
 
     <div class="m-legend">Friet, kaas, salade, olijven, maïs, komkommer, tomaat, ui &amp; saus</div>
     <div class="m-cols">
-      <div class="m-row"><div class="m-name">Kip</div><div class="m-price">€ 8</div></div>
+      <div class="m-row has-img"><img class="m-thumb" src="images/menu/ka01.jpg" alt="" width="72" height="54" loading="lazy" decoding="async"><div class="m-name">Kip</div><div class="m-price">€ 8</div></div>
       <div class="m-row"><div class="m-name">Vlees</div><div class="m-price">€ 8,50</div></div>
-      <div class="m-row"><div class="m-name">Shawarma</div><div class="m-price">€ 8</div></div>
+      <div class="m-row has-img"><img class="m-thumb" src="images/menu/ka03.jpg" alt="" width="72" height="54" loading="lazy" decoding="async"><div class="m-name">Shawarma</div><div class="m-price">€ 8</div></div>
       <div class="m-row"><div class="m-name">Falafel (vegetarisch)</div><div class="m-price">€ 7</div></div>
       <div class="m-row"><div class="m-name">Calamari</div><div class="m-price">€ 9</div></div>
       <div class="m-row"><div class="m-name">Scampi</div><div class="m-price">€ 9</div></div>
       <div class="m-row"><div class="m-name">Visfilet</div><div class="m-price">€ 9</div></div>
     </div>
         </details>
-        <details class="m-acc"><summary class="m-cat" style="--bnr:url(images/snacks.webp)">New lookbrood</summary>
+        <details class="m-acc"><summary class="m-cat" style="--bnr:url(images/menu/lb01.jpg)">New lookbrood</summary>
 
     <div class="m-cols">
-      <div class="m-row"><div class="m-name">Lookbrood kaas</div><div class="m-price">€ 5</div></div>
-      <div class="m-row"><div class="m-name">Knoflookbrood &amp; kaas</div><div class="m-price">€ 6</div></div>
-      <div class="m-row"><div class="m-name">Lookbrood pepperoni &amp; kaas</div><div class="m-price">€ 6</div></div>
-      <div class="m-row"><div class="m-name">Lookbrood ham &amp; kaas</div><div class="m-price">€ 6</div></div>
-      <div class="m-row"><div class="m-name">Lookbrood pesto &amp; kaas</div><div class="m-price">€ 6</div></div>
+      <div class="m-row has-img"><img class="m-thumb" src="images/menu/lb01.jpg" alt="" width="72" height="54" loading="lazy" decoding="async"><div class="m-name">Lookbrood kaas</div><div class="m-price">€ 5</div></div>
+      <div class="m-row has-img"><img class="m-thumb" src="images/menu/lb02.jpg" alt="" width="72" height="54" loading="lazy" decoding="async"><div class="m-name">Knoflookbrood &amp; kaas</div><div class="m-price">€ 6</div></div>
+      <div class="m-row has-img"><img class="m-thumb" src="images/menu/lb03.jpg" alt="" width="72" height="54" loading="lazy" decoding="async"><div class="m-name">Lookbrood pepperoni &amp; kaas</div><div class="m-price">€ 6</div></div>
+      <div class="m-row has-img"><img class="m-thumb" src="images/menu/lb04.jpg" alt="" width="72" height="54" loading="lazy" decoding="async"><div class="m-name">Lookbrood ham &amp; kaas</div><div class="m-price">€ 6</div></div>
+      <div class="m-row has-img"><img class="m-thumb" src="images/menu/lb05.jpg" alt="" width="72" height="54" loading="lazy" decoding="async"><div class="m-name">Lookbrood pesto &amp; kaas</div><div class="m-price">€ 6</div></div>
       <div class="m-row"><div class="m-name">Lookbrood cream spinazie &amp; kaas</div><div class="m-price">€ 7</div></div>
     </div>
         </details>
-        <details class="m-acc"><summary class="m-cat" style="--bnr:url(images/snacks.webp)">Snacks</summary>
+        <details class="m-acc"><summary class="m-cat" style="--bnr:url(images/menu/sn02.jpg)">Snacks</summary>
 
     <div class="m-cols">
-      <div class="m-row"><div class="m-name">Kiptenders (3 st.)</div><div class="m-price">€ 3</div></div>
-      <div class="m-row"><div class="m-name">Jalapeño kaas (5 st.)</div><div class="m-price">€ 5</div></div>
-      <div class="m-row"><div class="m-name">Mozzarellastokjes (5 st.)</div><div class="m-price">€ 4</div></div>
+      <div class="m-row has-img"><img class="m-thumb" src="images/menu/sn01.jpg" alt="" width="72" height="54" loading="lazy" decoding="async"><div class="m-name">Kiptenders (3 st.)</div><div class="m-price">€ 3</div></div>
+      <div class="m-row has-img"><img class="m-thumb" src="images/menu/sn04.jpg" alt="" width="72" height="54" loading="lazy" decoding="async"><div class="m-name">Jalapeño kaas (5 st.)</div><div class="m-price">€ 5</div></div>
+      <div class="m-row has-img"><img class="m-thumb" src="images/menu/sn03.jpg" alt="" width="72" height="54" loading="lazy" decoding="async"><div class="m-name">Mozzarellastokjes (5 st.)</div><div class="m-price">€ 4</div></div>
       <div class="m-row"><div class="m-name">Chicken taquito (2 st.)</div><div class="m-price">€ 5</div></div>
       <div class="m-row"><div class="m-name">Kaaskroket (2 st.)</div><div class="m-price">€ 3</div></div>
       <div class="m-row"><div class="m-name">Falafel (4 st.)</div><div class="m-price">€ 3</div></div>
@@ -1607,40 +1618,40 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
       <div class="m-row"><div class="m-name">Visfilet op een stokje</div><div class="m-price">€ 4</div></div>
       <div class="m-row"><div class="m-name">Moroccan harira (soep)</div><div class="m-price">€ 4</div></div>
       <div class="m-row"><div class="m-name">Bami</div><div class="m-price">€ 2</div></div>
-      <div class="m-row"><div class="m-name">Kip nuggets (5 st.)</div><div class="m-price">€ 4</div></div>
-      <div class="m-row"><div class="m-name">Chicken wings</div><div class="m-price">€ 4</div></div>
+      <div class="m-row has-img"><img class="m-thumb" src="images/menu/sn05.jpg" alt="" width="72" height="54" loading="lazy" decoding="async"><div class="m-name">Kip nuggets (5 st.)</div><div class="m-price">€ 4</div></div>
+      <div class="m-row has-img"><img class="m-thumb" src="images/menu/sn02.jpg" alt="" width="72" height="54" loading="lazy" decoding="async"><div class="m-name">Chicken wings</div><div class="m-price">€ 4</div></div>
       <div class="m-row"><div class="m-name">Calamari (7 st.)</div><div class="m-price">€ 6</div></div>
       <div class="m-row"><div class="m-name">Mexicano</div><div class="m-price">€ 3</div></div>
     </div>
         </details>
-        <details class="m-acc"><summary class="m-cat" style="--bnr:url(images/snacks.webp)">Frieten &amp; sauzen</summary>
+        <details class="m-acc"><summary class="m-cat" style="--bnr:url(images/menu/fr02.jpg)">Frieten &amp; sauzen</summary>
 
     <div class="m-cols">
-      <div class="m-row"><div class="m-name">Frieten klein</div><div class="m-price">€ 3</div></div>
-      <div class="m-row"><div class="m-name">Frieten groot</div><div class="m-price">€ 5</div></div>
+      <div class="m-row has-img"><img class="m-thumb" src="images/menu/fr01.jpg" alt="" width="72" height="54" loading="lazy" decoding="async"><div class="m-name">Frieten klein</div><div class="m-price">€ 3</div></div>
+      <div class="m-row has-img"><img class="m-thumb" src="images/menu/fr02.jpg" alt="" width="72" height="54" loading="lazy" decoding="async"><div class="m-name">Frieten groot</div><div class="m-price">€ 5</div></div>
       <div class="m-row"><div><div class="m-name">Met saus</div><div class="m-desc">Barbecue, curry, ketchup, look, mayonaise, sweetchili, andalouse, mammoth, samurai</div></div><div class="m-price">+€ 1</div></div>
       <div class="m-row"><div><div class="m-name">Extra saus</div><div class="m-desc">Alle sauzen apart verkrijgbaar</div></div><div class="m-price">€ 0,50</div></div>
     </div>
         </details>
-        <details class="m-acc"><summary class="m-cat" style="--bnr:url(images/dessert.webp)">Nagerechten</summary>
+        <details class="m-acc"><summary class="m-cat" style="--bnr:url(images/menu/de01.jpg)">Nagerechten</summary>
 
     <div class="m-cols">
-      <div class="m-row"><div class="m-name">Brownie</div><div class="m-price">€ 5</div></div>
-      <div class="m-row"><div class="m-name">Cheesecake</div><div class="m-price">€ 5</div></div>
-      <div class="m-row"><div class="m-name">Tiramisu</div><div class="m-price">€ 5</div></div>
-      <div class="m-row"><div class="m-name">IJsje (Ben &amp; Jerry's)</div><div class="m-price">€ 3,50</div></div>
-      <div class="m-row"><div class="m-name">Chocolate cake</div><div class="m-price">€ 5</div></div>
-      <div class="m-row"><div class="m-name">Red velvet cake</div><div class="m-price">€ 5</div></div>
-      <div class="m-row"><div class="m-name">Speciaal nagerecht</div><div class="m-price">€ 5</div></div>
+      <div class="m-row has-img"><img class="m-thumb" src="images/menu/de03.jpg" alt="" width="72" height="54" loading="lazy" decoding="async"><div class="m-name">Brownie</div><div class="m-price">€ 5</div></div>
+      <div class="m-row has-img"><img class="m-thumb" src="images/menu/de02.jpg" alt="" width="72" height="54" loading="lazy" decoding="async"><div class="m-name">Cheesecake</div><div class="m-price">€ 5</div></div>
+      <div class="m-row has-img"><img class="m-thumb" src="images/menu/de01.jpg" alt="" width="72" height="54" loading="lazy" decoding="async"><div class="m-name">Tiramisu</div><div class="m-price">€ 5</div></div>
+      <div class="m-row has-img"><img class="m-thumb" src="images/menu/de04.jpg" alt="" width="72" height="54" loading="lazy" decoding="async"><div class="m-name">IJsje (Ben &amp; Jerry's)</div><div class="m-price">€ 3,50</div></div>
+      <div class="m-row has-img"><img class="m-thumb" src="images/menu/de05.jpg" alt="" width="72" height="54" loading="lazy" decoding="async"><div class="m-name">Chocolate cake</div><div class="m-price">€ 5</div></div>
+      <div class="m-row has-img"><img class="m-thumb" src="images/menu/de06.jpg" alt="" width="72" height="54" loading="lazy" decoding="async"><div class="m-name">Red velvet cake</div><div class="m-price">€ 5</div></div>
+      <div class="m-row has-img"><img class="m-thumb" src="images/menu/de07.jpg" alt="" width="72" height="54" loading="lazy" decoding="async"><div class="m-name">Speciaal nagerecht</div><div class="m-price">€ 5</div></div>
     </div>
         </details>
-        <details class="m-acc"><summary class="m-cat" style="--bnr:url(images/dessert.webp)">IJs</summary>
+        <details class="m-acc"><summary class="m-cat" style="--bnr:url(images/menu/ijs02.jpg)">IJs</summary>
 
     <div class="m-cols">
-      <div class="m-row"><div><div class="m-name">Ben &amp; Jerry's <span class="pop">Nieuw</span></div><div class="m-desc">Amerikaans roomijs</div></div><div class="m-price">€ 7</div></div>
-      <div class="m-row"><div><div class="m-name">Häagen-Dazs</div><div class="m-desc">Premium roomijs</div></div><div class="m-price">€ 6</div></div>
-      <div class="m-row"><div><div class="m-name">Barattolino</div><div class="m-desc">Italiaans roomijs</div></div><div class="m-price">€ 6</div></div>
-      <div class="m-row"><div><div class="m-name">Waterijs / kinderijs</div><div class="m-desc">Nogger, Calippo &amp; meer</div></div><div class="m-price">€ 2</div></div>
+      <div class="m-row has-img"><img class="m-thumb" src="images/menu/ijs01.jpg" alt="" width="72" height="54" loading="lazy" decoding="async"><div><div class="m-name">Ben &amp; Jerry's <span class="pop">Nieuw</span></div><div class="m-desc">Amerikaans roomijs</div></div><div class="m-price">€ 7</div></div>
+      <div class="m-row has-img"><img class="m-thumb" src="images/menu/ijs02.jpg" alt="" width="72" height="54" loading="lazy" decoding="async"><div><div class="m-name">Häagen-Dazs</div><div class="m-desc">Premium roomijs</div></div><div class="m-price">€ 6</div></div>
+      <div class="m-row has-img"><img class="m-thumb" src="images/menu/ijs03.jpg" alt="" width="72" height="54" loading="lazy" decoding="async"><div><div class="m-name">Barattolino</div><div class="m-desc">Italiaans roomijs</div></div><div class="m-price">€ 6</div></div>
+      <div class="m-row has-img"><img class="m-thumb" src="images/menu/ijs04.jpg" alt="" width="72" height="54" loading="lazy" decoding="async"><div><div class="m-name">Waterijs / kinderijs</div><div class="m-desc">Nogger, Calippo &amp; meer</div></div><div class="m-price">€ 2</div></div>
     </div>
         </details>
         <details class="m-acc"><summary class="m-cat" style="--bnr:url(images/drinks.webp)">Drankjes</summary>
