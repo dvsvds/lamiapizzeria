@@ -202,6 +202,8 @@ function imgForCat(cat) { return CAT_IMG[cat] || 'pizza-card'; }
   // online betaling (Mollie): betaalstatus + Mollie-betaal-id
   if (!has('orders', 'pay_status')) db.exec("ALTER TABLE orders ADD COLUMN pay_status TEXT DEFAULT 'later'");
   if (!has('orders', 'mollie_id')) db.exec('ALTER TABLE orders ADD COLUMN mollie_id TEXT');
+  if (!has('orders', 'mailed_at')) db.exec('ALTER TABLE orders ADD COLUMN mailed_at TEXT');     // back-upmail verstuurd
+  if (!has('orders', 'telegram_at')) db.exec('ALTER TABLE orders ADD COLUMN telegram_at TEXT'); // Telegram-bericht verstuurd
   // een geannuleerde bon blijft staan, maar telt niet mee in de omzet:
   // wanneer en waarom ze geannuleerd is, blijft bewaard voor de boekhouding
   // sleutel die de kassa meestuurt om een herkansing te herkennen. Het bonnummer
@@ -877,6 +879,47 @@ function sseWrite(res, event, data) {
   try { res.write('event: ' + event + '\n'); res.write('data: ' + JSON.stringify(data) + '\n\n'); } catch (e) {}
 }
 function broadcast(event, data) { sseClients.forEach(function (r) { sseWrite(r, event, data); }); }
+/* ---------- back-up van webbestellingen: e-mail + Telegram ----------
+   Een betaalde webbestelling gaat ook naar de mailbox (lib/ordermail.js) en als
+   bericht naar de gsm van de zaak (lib/ordertelegram.js). Elk kanaal houdt zijn eigen
+   'verstuurd'-kolom bij; wat mislukt, probeert backupOpnieuw() elke 2 minuten opnieuw
+   (tot 6 uur na de bestelling). Zo komt elke bestelling precies één keer per kanaal aan. */
+var BACKUP = [
+  { naam: 'mail', mod: require('./lib/ordermail'), kol: 'mailed_at' },
+  { naam: 'telegram', mod: require('./lib/ordertelegram'), kol: 'telegram_at' }
+];
+var backupBezig = {};
+function backupAan() { return BACKUP.some(function (k) { return k.mod.aan(); }); }
+function meldBestelling(id) {
+  var o = orderRow(id);
+  if (!o || o.source !== 'web' || o.pay_status !== 'paid' || o.voided_at) return;
+  BACKUP.forEach(function (k) {
+    var sleutel = k.naam + ':' + id;
+    if (!k.mod.aan() || o[k.kol] || backupBezig[sleutel]) return;
+    backupBezig[sleutel] = true;
+    k.mod.verstuur(o).then(function (ok) {
+      if (ok) db.prepare('UPDATE orders SET ' + k.kol + '=? WHERE id=?').run(new Date().toISOString(), id);
+    }).finally(function () { delete backupBezig[sleutel]; });
+  });
+}
+function backupOpnieuw() {
+  if (!backupAan()) return;
+  try {
+    var since = new Date(Date.now() - 6 * 3600e3).toISOString();
+    var open = BACKUP.filter(function (k) { return k.mod.aan(); }).map(function (k) { return k.kol + ' IS NULL'; }).join(' OR ');
+    db.prepare("SELECT id FROM orders WHERE source='web' AND pay_status='paid' AND voided_at IS NULL AND (" + open + ") AND created_at >= ? ORDER BY id LIMIT 20")
+      .all(since).forEach(function (r) { meldBestelling(r.id); });
+  } catch (e) { console.error('back-up-herkansing:', e.message); }
+}
+/* Mollie-omschrijving: bonnummer + gerechten, zodat je in het Mollie-dashboard en de
+   Mollie-app meteen ziet wat er besteld is (laatste vangnet). Max. 255 tekens. */
+function mollieOmschrijving(no, items) {
+  var s = 'La Mia ' + no + ': ' + items.map(function (l) {
+    var maat = (l.opts || []).filter(function (x) { return /^(small|medium|large)$/i.test(x); })[0];
+    return l.qty + 'x ' + l.name + (maat ? ' ' + maat.charAt(0).toUpperCase() : '');
+  }).join(', ');
+  return s.length > 255 ? s.slice(0, 252) + '...' : s;
+}
 function orderRow(id) {
   var o = db.prepare('SELECT * FROM orders WHERE id=?').get(id);
   if (!o) return null;
@@ -1147,10 +1190,16 @@ async function handleApi(req, res, urlPath) {
         var b = baseUrl(req);
         var mp = await mollie('POST', '/payments', {
           amount: { currency: 'EUR', value: total.toFixed(2) },
-          description: 'La Mia Pizzeria ' + no,
+          description: mollieOmschrijving(no, items),
           redirectUrl: b + '/order.html?betaald=' + oid,
           webhookUrl: b + '/api/mollie/webhook',
-          metadata: { orderId: oid, no: no }
+          metadata: {
+            orderId: oid, no: no, soort: type, gewenst: String(ob.time || '').slice(0, 40),
+            klant: String(cust.name || '').slice(0, 120), telefoon: String(cust.phone || '').slice(0, 40),
+            adres: type === 'leveren' ? String(cust.address || '').slice(0, 240) : '',
+            opmerking: String(ob.note || '').slice(0, 300),
+            gerechten: items.map(function (l) { return l.qty + 'x ' + l.name + (l.opts.length ? ' (' + l.opts.join(', ') + ')' : '') + (l.note ? ' - ' + l.note : ''); })
+          }
         });
         db.prepare('UPDATE orders SET mollie_id=? WHERE id=?').run(String(mp.id || ''), oid);
         var checkout = mp._links && mp._links.checkout && mp._links.checkout.href;
@@ -1185,6 +1234,7 @@ async function handleApi(req, res, urlPath) {
           if (pm.status === 'paid') {
             db.prepare("UPDATE orders SET pay_status='paid', pay=? WHERE id=?").run(JSON.stringify({ method: 'online', provider: 'mollie', id: pid }), Number(moid));
             broadcast('order', orderRow(Number(moid))); // nu pas zichtbaar in keuken/kassa
+            meldBestelling(Number(moid));               // en als back-up naar mail + Telegram
           } else if (pm.status === 'expired' || pm.status === 'canceled' || pm.status === 'failed') {
             db.prepare('UPDATE orders SET pay_status=? WHERE id=?').run(pm.status, Number(moid));
           }
@@ -1601,7 +1651,7 @@ async function reconcileMollie() {
   reconciling = true;
   try {
     // enkel recente openstaande webbestellingen met een Mollie-id (oudere zijn verlaten)
-    var since = Date.now() - 6 * 3600e3; // laatste 6 uur
+    var since = new Date(Date.now() - 6 * 3600e3).toISOString(); // laatste 6 uur (created_at is ISO-tekst)
     var rows = db.prepare(
       "SELECT id, mollie_id FROM orders WHERE source='web' AND pay_status='open' AND mollie_id IS NOT NULL AND mollie_id != '' AND created_at >= ? ORDER BY id ASC LIMIT 50"
     ).all(since);
@@ -1615,6 +1665,7 @@ async function reconcileMollie() {
         if (pm.status === 'paid') {
           db.prepare("UPDATE orders SET pay_status='paid', pay=? WHERE id=?").run(JSON.stringify({ method: 'online', provider: 'mollie', id: r.mollie_id }), r.id);
           broadcast('order', orderRow(r.id)); // nu alsnog zichtbaar in keuken/kassa
+          meldBestelling(r.id);
           console.log('Mollie-vangnet: bestelling ' + r.id + ' alsnog vrijgegeven (betaald)');
         } else if (pm.status === 'expired' || pm.status === 'canceled' || pm.status === 'failed') {
           db.prepare('UPDATE orders SET pay_status=? WHERE id=?').run(pm.status, r.id);
@@ -1627,6 +1678,11 @@ async function reconcileMollie() {
 if (MOLLIE_API_KEY) {
   setInterval(function () { reconcileMollie(); }, 90000); // elke 90s
   setTimeout(function () { reconcileMollie(); }, 15000);  // en kort na het opstarten
+}
+
+if (backupAan()) {
+  setInterval(backupOpnieuw, 120000); // mislukte back-ups (mail/Telegram) elke 2 min opnieuw
+  setTimeout(backupOpnieuw, 20000);
 }
 
 server.listen(PORT, function () {
