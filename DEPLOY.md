@@ -125,3 +125,21 @@ Instellen in Railway → Variables:
   geverifieerd in Resend: bv. `La Mia <bestellingen@lamiapizzeria.be>`.
 
 Zonder deze variabelen doet de back-up niets.
+
+## Back-up via Telegram
+
+Elke betaalde webbestelling komt ook als Telegram-bericht op de gsm (`lib/ordertelegram.js`).
+Lukt het niet, dan volgt elke 2 minuten een nieuwe poging (tot 6 uur).
+
+1. Telegram → zoek **@BotFather** → `/newbot` → kies een naam → je krijgt een **token**.
+2. Stuur je nieuwe bot een berichtje (bv. "hallo") vanaf de gsm(s) die de bestellingen moeten krijgen.
+3. Open `https://api.telegram.org/bot<TOKEN>/getUpdates` → het getal bij `"chat":{"id":...}` is je **chat-id**.
+   (Voor een groep: voeg de bot toe aan de groep en stuur daar een bericht; groeps-id's beginnen met `-`.)
+4. Railway → Variables: `TELEGRAM_BOT_TOKEN` en `TELEGRAM_CHAT_ID` (meerdere: komma-gescheiden).
+
+## Mollie als laatste vangnet
+
+De omschrijving van elke Mollie-betaling bevat het bonnummer en de gerechten
+(bv. "La Mia LM-0123: 2x Pepperoni L, 1x Cola"). In de metadata staan alle details:
+soort, gewenst uur, klant, telefoon, adres, opmerking en de volledige gerechtenlijst.
+Zo zie je in het Mollie-dashboard en de Mollie-app wat er besteld is. Niets in te stellen.
