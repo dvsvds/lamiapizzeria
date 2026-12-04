@@ -1106,6 +1106,23 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
   .dp-drink.on{background:var(--red);border-color:var(--red);color:#fff}
   .dp-slot:focus-visible,.dp-tile:focus-visible,.dp-drink:focus-visible{outline:2px solid var(--red);outline-offset:2px}
   @media(max-width:560px){.dp-grid{grid-template-columns:repeat(2,1fr)}.dp-slots{grid-template-columns:1fr 1fr}}
+
+  /* ===== Productkaarten zoals Pizza Hut ===== */
+  .prod-card[data-id]{cursor:pointer;border-radius:10px;border:0;background:var(--panel);box-shadow:0 1px 3px rgba(0,0,0,.08),0 2px 8px rgba(0,0,0,.05);transition:box-shadow .2s ease}
+  .prod-card[data-id]:hover{box-shadow:0 2px 4px rgba(0,0,0,.1),0 6px 8px rgba(0,0,0,.08);border-color:transparent}
+  :root[data-theme="dark"] .prod-card[data-id]{border:1px solid var(--line);box-shadow:none}
+  .prod-card .pc-img{aspect-ratio:4/3;border-bottom:0}
+  .prod-card .pc-body{padding:.75rem .85rem .85rem;gap:.15rem}
+  .prod-card .pc-name{text-transform:none;letter-spacing:0;font-weight:700;font-size:1.02rem;line-height:1.25}
+  .prod-card .pc-desc{font-size:.8rem;color:var(--muted);line-height:1.35;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;flex:1}
+  .prod-card .pc-foot,.prod-card .pc-foot{flex-direction:row;align-items:center;justify-content:flex-end;gap:.7rem;margin-top:.7rem}
+  .prod-card .pc-price{font-size:1rem;color:var(--cream)}
+  .prod-card .pc-from{font-family:inherit;font-weight:400;font-size:.8rem;text-transform:none;letter-spacing:0;color:var(--muted);margin-right:.3rem}
+  .pc-plus{flex:none;width:38px;height:38px;display:grid;place-items:center;padding:0;border:0;border-radius:7px;background:var(--red);color:#fff;cursor:pointer;transition:background-color .15s ease}
+  .prod-card:hover .pc-plus,.pc-plus:hover{background:var(--red-dark)}
+  .pc-plus:focus-visible{outline:2px solid var(--cream);outline-offset:2px}
+  .prod-card .pc-foot .pc-add{width:38px}
+  @media(max-width:560px){.prod-card .pc-desc{-webkit-line-clamp:2}.pc-plus,.prod-card .pc-foot .pc-add{width:34px;height:34px}}
 </style>
 <meta name="twitter:image" content="https://www.lamiapizzeria.be/images/hero.jpg">
 <script src="analytics.js" defer></script>
@@ -1612,11 +1629,12 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
     function cardHtml(p){
       var base=surCat(p.c)&&mode==='leveren'?p.price+PIZZA_SURCHARGE:p.price;
       var from=(p.sz && p.sz.length>1);
-      return '<div class="prod-card">'+
+      return '<div class="prod-card" data-id="'+p.id+'">'+
         '<div class="pc-img" style="background-image:url('+imgUrl(p.img)+')">'+(p.tag?'<span class="pc-tag">'+p.tag+'</span>':'')+'</div>'+
         '<div class="pc-body"><div class="pc-name">'+esc(p.name)+'</div><div class="pc-desc">'+esc(p.desc)+'</div>'+
         '<div class="pc-foot"><span class="pc-price">'+(from?'<span class="pc-from">Vanaf</span>':'')+fmt(base)+'</span>'+
-        '<button type="button" class="btn btn-primary pc-add" data-id="'+p.id+'">Toevoegen</button></div></div></div>';
+        '<button type="button" class="pc-add pc-plus" data-id="'+p.id+'" aria-label="'+(document.documentElement.getAttribute('data-lang')==='en'?'Add ':'Voeg toe: ')+esc(p.name)+'">'+
+        '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button></div></div></div>';
     }
     // gedeelde "toevoegen"-actie voor menu, meest gekozen én deals
     function addFromId(id){
@@ -1625,7 +1643,7 @@ try{ if(localStorage.getItem('lamia_thema')==='dark') document.documentElement.s
       if(p.t==='simple'){ addToCart(p.name, [], '', p.price, 1, p.c); toast(); }
       else openOptions(p);
     }
-    function bindAdd(el){ if(!el) return; el.addEventListener('click',function(e){ var b=e.target.closest('.pc-add'); if(!b) return; addFromId(b.getAttribute('data-id')); }); }
+    function bindAdd(el){ if(!el) return; el.addEventListener('click',function(e){ var b=e.target.closest('.pc-add')||e.target.closest('.prod-card[data-id]'); if(!b) return; addFromId(b.getAttribute('data-id')); }); }
     // Menu als losse secties per categorie (alles onder elkaar in één scroll)
     function cards(){
       curFilter='all';
