@@ -108,3 +108,20 @@ herstart na een reboot.
 > Fiscale herinnering: dit systeem is (nog) geen gecertificeerde kassa (GKS/
 > blackbox). Gebruik het naast je gecertificeerde kassa voor het wettelijke
 > aanslaan. Zie `SYSTEEM.md`.
+
+## Back-up van bestellingen per e-mail
+
+Elke betaalde webbestelling gaat ook als e-mail naar de zaak (`lib/ordermail.js`).
+Valt het keukenscherm of de kassa uit, dan staat de bestelling toch in de mailbox.
+Lukt een mail niet, dan probeert de server het elke 2 minuten opnieuw (tot 6 uur).
+
+Instellen in Railway → Variables:
+
+- `RESEND_API_KEY` — sleutel van resend.com (gratis tot 3000 mails/maand)
+- `ORDER_EMAIL_TO` — ontvanger(s), komma-gescheiden
+- `ORDER_EMAIL_FROM` — optioneel. Zonder eigen domein bij Resend blijft het
+  `La Mia Bestellingen <onboarding@resend.dev>`; dan kan Resend enkel mailen naar
+  het e-mailadres waarmee het Resend-account gemaakt is. Met lamiapizzeria.be
+  geverifieerd in Resend: bv. `La Mia <bestellingen@lamiapizzeria.be>`.
+
+Zonder deze variabelen doet de back-up niets.

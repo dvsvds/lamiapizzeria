@@ -202,6 +202,7 @@ function imgForCat(cat) { return CAT_IMG[cat] || 'pizza-card'; }
   // online betaling (Mollie): betaalstatus + Mollie-betaal-id
   if (!has('orders', 'pay_status')) db.exec("ALTER TABLE orders ADD COLUMN pay_status TEXT DEFAULT 'later'");
   if (!has('orders', 'mollie_id')) db.exec('ALTER TABLE orders ADD COLUMN mollie_id TEXT');
+  if (!has('orders', 'mailed_at')) db.exec('ALTER TABLE orders ADD COLUMN mailed_at TEXT'); // back-upmail verstuurd
   // een geannuleerde bon blijft staan, maar telt niet mee in de omzet:
   // wanneer en waarom ze geannuleerd is, blijft bewaard voor de boekhouding
   // sleutel die de kassa meestuurt om een herkansing te herkennen. Het bonnummer
@@ -877,6 +878,28 @@ function sseWrite(res, event, data) {
   try { res.write('event: ' + event + '\n'); res.write('data: ' + JSON.stringify(data) + '\n\n'); } catch (e) {}
 }
 function broadcast(event, data) { sseClients.forEach(function (r) { sseWrite(r, event, data); }); }
+/* ---------- back-up per e-mail (lib/ordermail.js) ----------
+   Een betaalde webbestelling gaat ook naar de mailbox van de zaak. Lukt dat niet,
+   dan probeert mailOpnieuw() het elke 2 minuten opnieuw (tot 6 uur na de bestelling). */
+var ordermail = require('./lib/ordermail');
+var mailBezig = {};
+function mailBestelling(id) {
+  if (!ordermail.aan() || mailBezig[id]) return;
+  var o = orderRow(id);
+  if (!o || o.source !== 'web' || o.pay_status !== 'paid' || o.mailed_at || o.voided_at) return;
+  mailBezig[id] = true;
+  ordermail.verstuur(o).then(function (ok) {
+    if (ok) db.prepare('UPDATE orders SET mailed_at=? WHERE id=?').run(new Date().toISOString(), id);
+  }).finally(function () { delete mailBezig[id]; });
+}
+function mailOpnieuw() {
+  if (!ordermail.aan()) return;
+  try {
+    var since = new Date(Date.now() - 6 * 3600e3).toISOString();
+    db.prepare("SELECT id FROM orders WHERE source='web' AND pay_status='paid' AND mailed_at IS NULL AND voided_at IS NULL AND created_at >= ? ORDER BY id LIMIT 20")
+      .all(since).forEach(function (r) { mailBestelling(r.id); });
+  } catch (e) { console.error('bestelmail-herkansing:', e.message); }
+}
 function orderRow(id) {
   var o = db.prepare('SELECT * FROM orders WHERE id=?').get(id);
   if (!o) return null;
@@ -1185,6 +1208,7 @@ async function handleApi(req, res, urlPath) {
           if (pm.status === 'paid') {
             db.prepare("UPDATE orders SET pay_status='paid', pay=? WHERE id=?").run(JSON.stringify({ method: 'online', provider: 'mollie', id: pid }), Number(moid));
             broadcast('order', orderRow(Number(moid))); // nu pas zichtbaar in keuken/kassa
+            mailBestelling(Number(moid));               // en als back-up naar de mailbox
           } else if (pm.status === 'expired' || pm.status === 'canceled' || pm.status === 'failed') {
             db.prepare('UPDATE orders SET pay_status=? WHERE id=?').run(pm.status, Number(moid));
           }
@@ -1601,7 +1625,7 @@ async function reconcileMollie() {
   reconciling = true;
   try {
     // enkel recente openstaande webbestellingen met een Mollie-id (oudere zijn verlaten)
-    var since = Date.now() - 6 * 3600e3; // laatste 6 uur
+    var since = new Date(Date.now() - 6 * 3600e3).toISOString(); // laatste 6 uur (created_at is ISO-tekst)
     var rows = db.prepare(
       "SELECT id, mollie_id FROM orders WHERE source='web' AND pay_status='open' AND mollie_id IS NOT NULL AND mollie_id != '' AND created_at >= ? ORDER BY id ASC LIMIT 50"
     ).all(since);
@@ -1615,6 +1639,7 @@ async function reconcileMollie() {
         if (pm.status === 'paid') {
           db.prepare("UPDATE orders SET pay_status='paid', pay=? WHERE id=?").run(JSON.stringify({ method: 'online', provider: 'mollie', id: r.mollie_id }), r.id);
           broadcast('order', orderRow(r.id)); // nu alsnog zichtbaar in keuken/kassa
+          mailBestelling(r.id);
           console.log('Mollie-vangnet: bestelling ' + r.id + ' alsnog vrijgegeven (betaald)');
         } else if (pm.status === 'expired' || pm.status === 'canceled' || pm.status === 'failed') {
           db.prepare('UPDATE orders SET pay_status=? WHERE id=?').run(pm.status, r.id);
@@ -1627,6 +1652,11 @@ async function reconcileMollie() {
 if (MOLLIE_API_KEY) {
   setInterval(function () { reconcileMollie(); }, 90000); // elke 90s
   setTimeout(function () { reconcileMollie(); }, 15000);  // en kort na het opstarten
+}
+
+if (ordermail.aan()) {
+  setInterval(mailOpnieuw, 120000);   // mislukte back-upmails elke 2 min opnieuw
+  setTimeout(mailOpnieuw, 20000);
 }
 
 server.listen(PORT, function () {
