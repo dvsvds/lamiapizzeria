@@ -28,6 +28,7 @@ var crypto = require('node:crypto');
 var zlib = require('node:zlib');
 var { DatabaseSync } = require('node:sqlite');
 var catalogue = require('./lib/catalogue');
+var reviewbot = require('./lib/reviewbot');
 
 var ROOT = __dirname;
 var DATA_DIR = path.join(ROOT, 'data');
@@ -1380,6 +1381,8 @@ async function handleApi(req, res, urlPath) {
       return sendJson(res, 401, { error: 'Niet ingelogd' });
     }
 
+    if (kind === 'reviews') return reviewbot.handle(req, res, seg, { sendJson: sendJson, readBody: readBody });
+
     if (kind === 'products') {
       if (method === 'GET') return sendJson(res, 200, { products: allProducts() });
       if (method === 'POST') {
@@ -1706,6 +1709,7 @@ server.listen(PORT, function () {
   var lokaal = !process.env.RAILWAY_ENVIRONMENT && process.env.NODE_ENV !== 'production';
   console.log('  ↳ open http://localhost:' + PORT + '/beheer.html   (beheer' + (lokaal ? ', PIN ' + currentPin() : '') + ')');
   console.log('  ↳ site   http://localhost:' + PORT + '/');
+  reviewbot.start(db);
 });
 
 module.exports = server;
