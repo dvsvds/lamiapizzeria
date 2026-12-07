@@ -459,7 +459,7 @@
     if(!confirm(naar?'Online leveren weer AANZETTEN?':'Online leveren UITZETTEN?\n\nKlanten kunnen dan online enkel nog afhalen. De kassa blijft gewoon werken.')) return;
     api('POST','/api/admin/online-delivery',{on:naar}).then(function(r){
       if(!r.ok){ toast(r.data.error||'Fout'); return; }
-      showDelivery(!!r.data.on); toast(r.data.on?'Online leveren staat AAN':'Online leveren staat UIT');
+      showDelivery(!!r.data.on); toast(r.data.on?'Online leveren staat AAN':'Online leveren staat UIT'); loadOnline(); /* hoofdschakelaar gaat mee aan */
     });
   };
   $('#btnPickup').onclick=function(){
@@ -468,7 +468,7 @@
     if(!confirm(naar?'Online afhalen weer AANZETTEN?':'Online afhalen UITZETTEN?\n\nKlanten kunnen dan online enkel nog laten leveren. De kassa blijft gewoon werken.')) return;
     api('POST','/api/admin/online-pickup',{on:naar}).then(function(r){
       if(!r.ok){ toast(r.data.error||'Fout'); return; }
-      showPickup(!!r.data.on); toast(r.data.on?'Online afhalen staat AAN':'Online afhalen staat UIT');
+      showPickup(!!r.data.on); toast(r.data.on?'Online afhalen staat AAN':'Online afhalen staat UIT'); loadOnline(); /* hoofdschakelaar gaat mee aan */
     });
   };
 
