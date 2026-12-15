@@ -1,5 +1,7 @@
 # Backlog — gesorteerd op verwachte bestellingen per uur werk
 
+0. **WEBSHOP STAAT UIT (15/12/2026)** — /api/menu meldt online:false, delivery:false. Geen code-fix: de eigenaar zet de schakelaar "online bestellen" in beheer/kassa weer aan, of bevestigt dat het bewust is. Tot dan heeft geen enkele SEO-stap effect op bestellingen.
+
 Bronnen: Search Console 4–31 okt 2026 (OpenSEO), GA4 (Windsor), OpenSEO-volumes 18/10, crawl 09/11.
 
 1. ~~**"beste pizza antwerpen"** — reviewblok + FAQ-antwoord op de homepage~~ **Gedaan 15/11/2026** (PR). Opvolgen: positie en klikken op "beste pizza antwerpen" bij de check van 1 december. De niet-verifieerbare kaart "Uber Eats · 4,4 · 100 reviews" is op vraag van de manager verwijderd (15/11).
